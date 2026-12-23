@@ -47,6 +47,7 @@ def score_file(answers_path: Path, spider: Path) -> dict:
     counts = Counter(score.outcome for score in scores)
     summary = {
         "model": settings["model"],
+        **({"adapter": settings["adapter"]} if "adapter" in settings else {}),
         "split": settings["split"],
         "prompt": settings["prompt"],
         "questions": len(examples),

@@ -80,6 +80,7 @@ def main() -> None:
     parser.add_argument("--prompt", choices=("simple", "strong"), required=True)
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--revision", default=REVISION)
+    parser.add_argument("--adapter", type=Path, help="folder with fine-tuned LoRA weights")
     parser.add_argument("--spider", type=Path, default=SPIDER)
     parser.add_argument("--out", type=Path, default=ROOT / "results" / "baseline")
     parser.add_argument("--batch-size", type=int, default=16)
@@ -107,6 +108,13 @@ def main() -> None:
         },
     }
 
+    if args.adapter:
+        weights = (args.adapter / "adapter_model.safetensors").read_bytes()
+        settings["adapter"] = {
+            "rank": json.loads((args.adapter / "adapter_config.json").read_text("utf-8"))["r"],
+            "sha256": hashlib.sha256(weights).hexdigest(),
+        }
+
     name = f"{args.prompt}_{args.split}"
     settings_path = args.out / f"{name}.settings.json"
     answers_path = args.out / f"{name}.answers.jsonl"
@@ -122,7 +130,7 @@ def main() -> None:
     # Similar lengths together means less padding. Longest first shows a memory problem at once.
     todo = sorted((id for id in texts if id not in done), key=lambda id: (-len(texts[id]), id))
     if todo:
-        model = load_model(args.model, args.revision)
+        model = load_model(args.model, args.revision, args.adapter)
     started = time.monotonic()
     with answers_path.open("a", encoding="utf-8") as file:
         for start in range(0, len(todo), args.batch_size):

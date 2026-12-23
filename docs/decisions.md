@@ -132,3 +132,40 @@ queries differently.
 Ten training steps on four examples brought the loss from 2.30 to 0.29, using 3.8 GB of the T4's
 memory ([`results/training_check.json`](../results/training_check.json)). This shows that training
 runs, not that it helps: the model was only repeating the same four examples.
+
+## Step 3: Training
+
+### QLoRA: train small add-on weights over a compressed model
+LoRA freezes the model and trains two small matrices beside each linear layer. QLoRA also stores the
+frozen part in 4 bits, so it needs far less memory. The result is a small adapter file, not a new
+copy of the model. The added matrices stay in full precision, because fp16 loses very small updates.
+**Cost:** the adapter is trained over the 4-bit model but scored over the fp16 one. The two differ
+slightly, but this keeps the comparison with the baseline fair.
+
+### Learn only from the SQL
+The loss counts the answer and ignores the prompt, so the model isn't trained to write schemas.
+Training uses the same code as evaluation to build the prompt. The reference SQL is put in one style:
+single spaces and no final semicolon. All 6,988 training and validation queries still return the same
+result after that change.
+
+### Never cut an example short
+The training library cuts examples at 1,024 tokens unless told otherwise. That would remove the SQL
+itself from the largest schemas, without an error. The limit is off; the longest prompt is 2,098 tokens.
+
+### Settings
+| Setting | Value | Why |
+|---|---|---|
+| Passes over the data | 2 | Spider often asks one question in two wordings, so more passes risk memorizing |
+| Examples per update | 16 | The paper's size for those models. 4 at a time, added up over 4 rounds, to fit in memory |
+| Learning rate | 0.0002, falling to 0 | What the [QLoRA paper](https://arxiv.org/abs/2305.14314) used for its smaller models, 7B and 13B |
+| LoRA rank | 16 first | The middle of the three ranks we compare in step 4 |
+| LoRA alpha | 2 x rank | Keeps the update's strength equal, so step 4 changes only the rank |
+| Layers | All linear layers | What the QLoRA paper recommends |
+
+These are common starting values, not tuned ones. We use the weights from the end of training and do
+not pick the best checkpoint. **Cost:** other settings might score higher.
+
+### Continue after an interruption
+A checkpoint is saved every 100 steps with the optimizer's state, and the same command continues from
+it. In a test with a tiny model, a run that was killed and resumed ended at the same validation loss
+as one that wasn't, to four decimals. The weights were very close but not identical.

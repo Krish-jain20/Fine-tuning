@@ -114,3 +114,16 @@ def strong_prompt(
 def pick_examples(train: list[Example]) -> list[Example]:
     by_id = {example.id: example for example in train}
     return [by_id[example_id] for example_id in FEW_SHOT_IDS]
+
+
+def training_messages(schema: str, example: Example) -> dict[str, list[Message]]:
+    """One training example: the simple prompt, and the SQL the model should answer with."""
+    return {
+        "prompt": simple_prompt(schema, example.question),
+        "completion": [{"role": "assistant", "content": target_sql(example)}],
+    }
+
+
+def target_sql(example: Example) -> str:
+    """The reference query in one consistent style: single spaces, no final semicolon."""
+    return squash(example.query).rstrip("; ")
