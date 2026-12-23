@@ -266,3 +266,36 @@ Krish reads the page and then makes it public, because a published mistake can b
 The adapter is public at
 [krishjain2020/qwen2.5-coder-1.5b-text-to-sql-lora](https://huggingface.co/krishjain2020/qwen2.5-coder-1.5b-text-to-sql-lora).
 We checked that its file has the same fingerprint as the model that took the final test.
+
+## Step 8: Website
+
+Built before step 7. Free Hugging Face accounts can host the live demo only once they are more than
+30 days old, and this one was created on 23 December 2026.
+
+### Replay saved answers, and say so
+The demo shows both models' real answers from the final test, labelled "Recorded". The question box
+searches those questions. **Cost:** visitors can't ask a new question until the live demo exists.
+
+### Show every question of three test databases
+`concert_singer`, `tvshow` and `world_1` were chosen because anyone understands their subject and they
+have few tables. All 227 questions are included, so failures aren't hidden, and each list of
+suggestions has one that the fine-tuned model gets wrong. On these, fine-tuning raised the score from
+126 to 146 correct (8.8 points, against 7.0 on the whole test). The page shows the score of the chosen
+database.
+
+### Keep every number tied to `results/`
+`scripts/build_site_data.py` copies the numbers and answers into `site/data/`. It runs each saved query
+again to get its rows, and stops if any outcome differs from the saved score. A test checks that the
+site's data still matches `results/`.
+
+### Light up the columns a query uses
+For a query that runs, SQLite itself reports which columns it reads. A rejected query has no such
+report, so its text is matched against the schema, and a column that doesn't exist is shown in the
+table where the model expected it.
+
+### Write the interface by hand
+The plan listed Kokonut UI and React Bits for the question box and small effects. The box is a search
+over saved questions, which their components don't cover, so only Motion is used.
+
+### Host on GitHub Pages
+It is free for a public repository, needs no card, and keeps the site beside the code.

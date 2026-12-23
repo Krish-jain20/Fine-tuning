@@ -80,6 +80,18 @@ test set and writes `results/final/report.json`.
 [`notebooks/06_publish.ipynb`](notebooks/06_publish.ipynb) uploads the adapter and its model card to
 Hugging Face. [`examples/ask.py`](examples/ask.py) shows how to use it.
 
+## Website
+
+[`site/`](site) is one page that replays both models' saved answers and shows the results. It needs
+Node.js 22 and no GPU.
+
+```bash
+python -m scripts.build_site_data   # after a change in results/; needs the databases
+cd site && npm ci && npm run dev
+```
+
+A push to `main` that changes `site/` publishes it with GitHub Pages.
+
 ## Run the tests
 
 ```bash
@@ -89,5 +101,5 @@ python -m pytest
 
 ## License
 
-The files in `data/` are adapted from Spider and licensed under CC BY-SA 4.0. See
+The files in `data/` and `site/data/runs/` are adapted from Spider and licensed under CC BY-SA 4.0. See
 [`data/README.md`](data/README.md).

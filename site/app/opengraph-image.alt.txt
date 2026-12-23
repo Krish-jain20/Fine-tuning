@@ -1,0 +1,1 @@
+Two versions of a small AI model answering the same database question, with the tables each one used
