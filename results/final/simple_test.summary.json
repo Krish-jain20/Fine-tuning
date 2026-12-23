@@ -1,0 +1,21 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "adapter": {
+    "rank": 16,
+    "sha256": "193a06d5f7d344b7301283d5a132942aa3759a734b29233421a77a1aad177df3"
+  },
+  "split": "test",
+  "prompt": "simple",
+  "questions": 1034,
+  "correct": 746,
+  "execution_accuracy": 0.7215,
+  "outcomes": {
+    "correct": 746,
+    "wrong_result": 211,
+    "sql_error": 77,
+    "timed_out": 0,
+    "no_sql": 0
+  },
+  "answers_cut_off": 0,
+  "sqlite_version": "3.55.0"
+}

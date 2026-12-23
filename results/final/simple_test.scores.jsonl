@@ -1,0 +1,1034 @@
+{"id": "dev-00000", "outcome": "correct", "sql": "SELECT count(*) FROM singer", "error": null}
+{"id": "dev-00001", "outcome": "correct", "sql": "SELECT count(*) FROM singer", "error": null}
+{"id": "dev-00002", "outcome": "correct", "sql": "SELECT name , country , age FROM singer ORDER BY age DESC", "error": null}
+{"id": "dev-00003", "outcome": "correct", "sql": "SELECT name , country , age FROM singer ORDER BY age DESC", "error": null}
+{"id": "dev-00004", "outcome": "correct", "sql": "SELECT avg(age) , min(age) , max(age) FROM singer WHERE country = 'France'", "error": null}
+{"id": "dev-00005", "outcome": "correct", "sql": "SELECT avg(age) , min(age) , max(age) FROM singer WHERE country = \"France\"", "error": null}
+{"id": "dev-00006", "outcome": "sql_error", "sql": "SELECT T2.song_name , T2.song_release_year FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.singer_id = T2.singer_id JOIN concert AS T3 ON T3.concert_id = T2.concert_id ORDER BY T1.age LIMIT 1", "error": "no such column: T2.song_name"}
+{"id": "dev-00007", "outcome": "correct", "sql": "SELECT song_name , song_release_year FROM singer ORDER BY age LIMIT 1", "error": null}
+{"id": "dev-00008", "outcome": "correct", "sql": "SELECT DISTINCT country FROM singer WHERE age > 20", "error": null}
+{"id": "dev-00009", "outcome": "correct", "sql": "SELECT DISTINCT country FROM singer WHERE age > 20", "error": null}
+{"id": "dev-00010", "outcome": "correct", "sql": "SELECT country , count(*) FROM singer GROUP BY country", "error": null}
+{"id": "dev-00011", "outcome": "correct", "sql": "SELECT count(*) , country FROM singer GROUP BY country", "error": null}
+{"id": "dev-00012", "outcome": "correct", "sql": "SELECT song_name FROM singer WHERE age > (SELECT avg(age) FROM singer)", "error": null}
+{"id": "dev-00013", "outcome": "correct", "sql": "SELECT song_name FROM singer WHERE age > (SELECT avg(age) FROM singer)", "error": null}
+{"id": "dev-00014", "outcome": "correct", "sql": "SELECT LOCATION , name FROM stadium WHERE capacity BETWEEN 5000 AND 10000", "error": null}
+{"id": "dev-00015", "outcome": "correct", "sql": "SELECT LOCATION , Name FROM stadium WHERE capacity BETWEEN 5000 AND 10000", "error": null}
+{"id": "dev-00016", "outcome": "wrong_result", "sql": "SELECT max(capacity) , avg(capacity) FROM stadium", "error": null}
+{"id": "dev-00017", "outcome": "correct", "sql": "SELECT avg(capacity) , max(capacity) FROM stadium", "error": null}
+{"id": "dev-00018", "outcome": "wrong_result", "sql": "SELECT name , capacity FROM stadium ORDER BY average LIMIT 1", "error": null}
+{"id": "dev-00019", "outcome": "correct", "sql": "SELECT name , capacity FROM stadium ORDER BY average DESC LIMIT 1", "error": null}
+{"id": "dev-00020", "outcome": "correct", "sql": "SELECT count(*) FROM concert WHERE YEAR = 2014 OR YEAR = 2015", "error": null}
+{"id": "dev-00021", "outcome": "correct", "sql": "SELECT count(*) FROM concert WHERE YEAR = 2014 OR YEAR = 2015", "error": null}
+{"id": "dev-00022", "outcome": "correct", "sql": "SELECT T2.name , count(*) FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id = T2.stadium_id GROUP BY T1.stadium_id", "error": null}
+{"id": "dev-00023", "outcome": "wrong_result", "sql": "SELECT count(*) , stadium_id FROM concert GROUP BY stadium_id", "error": null}
+{"id": "dev-00024", "outcome": "correct", "sql": "SELECT T2.name , T2.capacity FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id = T2.stadium_id WHERE T1.year >= 2014 GROUP BY T1.stadium_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00025", "outcome": "correct", "sql": "SELECT T1.name , T1.capacity FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id = T2.stadium_id WHERE T2.year > 2013 GROUP BY T1.stadium_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00026", "outcome": "correct", "sql": "SELECT YEAR FROM concert GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00027", "outcome": "correct", "sql": "SELECT YEAR FROM concert GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00028", "outcome": "correct", "sql": "SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert)", "error": null}
+{"id": "dev-00029", "outcome": "correct", "sql": "SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert)", "error": null}
+{"id": "dev-00030", "outcome": "correct", "sql": "SELECT country FROM singer WHERE age > 40 INTERSECT SELECT country FROM singer WHERE age < 30", "error": null}
+{"id": "dev-00031", "outcome": "correct", "sql": "SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert WHERE YEAR = 2014)", "error": null}
+{"id": "dev-00032", "outcome": "correct", "sql": "SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert WHERE YEAR = 2014)", "error": null}
+{"id": "dev-00033", "outcome": "correct", "sql": "SELECT T1.concert_name , T1.theme , count(*) FROM concert AS T1 JOIN singer_in_concert AS T2 ON T1.concert_id = T2.concert_id GROUP BY T1.concert_id", "error": null}
+{"id": "dev-00034", "outcome": "correct", "sql": "SELECT T1.concert_name , T1.theme , count(*) FROM concert AS T1 JOIN singer_in_concert AS T2 ON T1.concert_id = T2.concert_id GROUP BY T1.concert_id", "error": null}
+{"id": "dev-00035", "outcome": "correct", "sql": "SELECT T2.Name , COUNT(*) FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.Singer_ID = T2.Singer_ID GROUP BY T2.Name", "error": null}
+{"id": "dev-00036", "outcome": "correct", "sql": "SELECT T2.Name , COUNT(*) FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.Singer_ID = T2.Singer_ID GROUP BY T2.Name", "error": null}
+{"id": "dev-00037", "outcome": "correct", "sql": "SELECT T3.Name FROM concert AS T1 JOIN singer_in_concert AS T2 ON T1.concert_ID = T2.concert_ID JOIN singer AS T3 ON T2.Singer_ID = T3.Singer_ID WHERE T1.year = 2014", "error": null}
+{"id": "dev-00038", "outcome": "correct", "sql": "SELECT T3.Name FROM concert AS T1 JOIN singer_in_concert AS T2 ON T1.concert_ID = T2.concert_ID JOIN singer AS T3 ON T2.Singer_ID = T3.Singer_ID WHERE T1.year = 2014", "error": null}
+{"id": "dev-00039", "outcome": "correct", "sql": "SELECT name , country FROM singer WHERE song_name LIKE '%Hey%'", "error": null}
+{"id": "dev-00040", "outcome": "correct", "sql": "SELECT name , country FROM singer WHERE song_name LIKE '%Hey%'", "error": null}
+{"id": "dev-00041", "outcome": "correct", "sql": "SELECT T1.name , T1.location FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id = T2.stadium_id WHERE T2.year = 2014 INTERSECT SELECT T1.name , T1.location FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id = T2.stadium_id WHERE T2.year = 2015", "error": null}
+{"id": "dev-00042", "outcome": "correct", "sql": "SELECT T1.name , T1.location FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id = T2.stadium_id WHERE T2.year = 2014 INTERSECT SELECT T1.name , T1.location FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id = T2.stadium_id WHERE T2.year = 2015", "error": null}
+{"id": "dev-00043", "outcome": "wrong_result", "sql": "SELECT count(*) FROM stadium WHERE capacity = (SELECT max(capacity) FROM stadium)", "error": null}
+{"id": "dev-00044", "outcome": "wrong_result", "sql": "SELECT count(*) FROM stadium WHERE capacity = (SELECT max(capacity) FROM stadium)", "error": null}
+{"id": "dev-00045", "outcome": "correct", "sql": "SELECT count(*) FROM Pets WHERE weight > 10", "error": null}
+{"id": "dev-00046", "outcome": "correct", "sql": "SELECT count(*) FROM Pets WHERE weight > 10", "error": null}
+{"id": "dev-00047", "outcome": "correct", "sql": "SELECT weight FROM Pets WHERE pet_age = (SELECT min(pet_age) FROM Pets WHERE PetType = \"dog\") AND PetType = \"dog\"", "error": null}
+{"id": "dev-00048", "outcome": "sql_error", "sql": "SELECT avg(T1.weight) FROM Pets AS T1 JOIN Student AS T2 ON T1.PetID = T2.StuID WHERE T2.sex = 'F' AND T1.pet_type = 'Dog' AND T2.age = (SELECT min(age) FROM Student WHERE sex = 'F' AND pet_type = 'Dog')", "error": "no such column: T1.pet_type"}
+{"id": "dev-00049", "outcome": "sql_error", "sql": "SELECT pet_type , max(weight) FROM Pets GROUP BY pet_type", "error": "no such column: pet_type"}
+{"id": "dev-00050", "outcome": "sql_error", "sql": "SELECT max(weight) , pet_type FROM Pets GROUP BY pet_type", "error": "no such column: pet_type"}
+{"id": "dev-00051", "outcome": "correct", "sql": "SELECT count(*) FROM Pets AS T1 JOIN Has_Pet AS T2 ON T1.PetID = T2.PetID JOIN Student AS T3 ON T2.StuID = T3.StuID WHERE T3.age > 20", "error": null}
+{"id": "dev-00052", "outcome": "correct", "sql": "SELECT count(*) FROM has_pet AS T1 JOIN pets AS T2 ON T1.petid = T2.petid JOIN student AS T3 ON T1.stuid = T3.stuid WHERE T3.age > 20", "error": null}
+{"id": "dev-00053", "outcome": "wrong_result", "sql": "SELECT count(*) FROM Pets AS T1 JOIN Student AS T2 ON T1.PetID = T2.StuID WHERE T2.sex = 'F' AND T1.pettype = 'dog'", "error": null}
+{"id": "dev-00054", "outcome": "wrong_result", "sql": "SELECT count(*) FROM Pets AS T1 JOIN Student AS T2 ON T1.PetID = T2.StuID WHERE T2.sex = 'F' AND T1.pettype = 'dog'", "error": null}
+{"id": "dev-00055", "outcome": "correct", "sql": "SELECT count(DISTINCT pettype) FROM Pets", "error": null}
+{"id": "dev-00056", "outcome": "correct", "sql": "SELECT count(DISTINCT pettype) FROM Pets", "error": null}
+{"id": "dev-00057", "outcome": "sql_error", "sql": "SELECT T1.Fname FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.pet_type = 'cat' OR T3.pet_type = 'dog'", "error": "no such column: T3.pet_type"}
+{"id": "dev-00058", "outcome": "sql_error", "sql": "SELECT DISTINCT T1.Fname FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.pet_type = \"Cat\" OR T3.pet_type = \"Dog\"", "error": "no such column: T3.pet_type"}
+{"id": "dev-00059", "outcome": "correct", "sql": "SELECT T1.Fname FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = 'cat' INTERSECT SELECT T1.Fname FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = 'dog'", "error": null}
+{"id": "dev-00060", "outcome": "sql_error", "sql": "SELECT DISTINCT T1.Fname FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.pet_type = \"cat\" INTERSECT SELECT DISTINCT T1.Fname FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.pet_type = \"dog\"", "error": "no such column: T3.pet_type"}
+{"id": "dev-00061", "outcome": "wrong_result", "sql": "SELECT major , age FROM student WHERE StuID NOT IN (SELECT StuID FROM has_pet WHERE PetID IN (SELECT PetID FROM Pets WHERE PetType = 'Cat'))", "error": null}
+{"id": "dev-00062", "outcome": "wrong_result", "sql": "SELECT major , age FROM student WHERE StuID NOT IN (SELECT StuID FROM has_pet WHERE PetID IN (SELECT PetID FROM Pets WHERE PetType = 'Cat'))", "error": null}
+{"id": "dev-00063", "outcome": "wrong_result", "sql": "SELECT StuID FROM Student EXCEPT SELECT StuID FROM Has_Pet WHERE PetID IN (SELECT PetID FROM Pets WHERE PetType = 'Cat')", "error": null}
+{"id": "dev-00064", "outcome": "wrong_result", "sql": "SELECT StuID FROM Student EXCEPT SELECT StuID FROM Has_Pet WHERE PetID IN (SELECT PetID FROM Pets WHERE PetType = \"Cat\")", "error": null}
+{"id": "dev-00065", "outcome": "wrong_result", "sql": "SELECT T1.Fname , T1.age FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = \"Dog\" EXCEPT SELECT T1.Fname , T1.age FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = \"Cat\"", "error": null}
+{"id": "dev-00066", "outcome": "wrong_result", "sql": "SELECT DISTINCT T1.Fname FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = \"Dog\" EXCEPT SELECT DISTINCT T1.Fname FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = \"Cat\"", "error": null}
+{"id": "dev-00067", "outcome": "correct", "sql": "SELECT pettype , weight FROM Pets ORDER BY pet_age ASC LIMIT 1", "error": null}
+{"id": "dev-00068", "outcome": "correct", "sql": "SELECT pettype , weight FROM Pets ORDER BY pet_age ASC LIMIT 1", "error": null}
+{"id": "dev-00069", "outcome": "correct", "sql": "SELECT petid , weight FROM Pets WHERE pet_age > 1", "error": null}
+{"id": "dev-00070", "outcome": "correct", "sql": "SELECT petid , weight FROM Pets WHERE pet_age > 1", "error": null}
+{"id": "dev-00071", "outcome": "correct", "sql": "SELECT pettype , avg(pet_age) , max(pet_age) FROM pets GROUP BY pettype", "error": null}
+{"id": "dev-00072", "outcome": "sql_error", "sql": "SELECT pet_type , avg(pet_age) , max(pet_age) FROM Pets GROUP BY pet_type", "error": "no such column: pet_type"}
+{"id": "dev-00073", "outcome": "sql_error", "sql": "SELECT pet_type , avg(weight) FROM Pets GROUP BY pet_type", "error": "no such column: pet_type"}
+{"id": "dev-00074", "outcome": "correct", "sql": "SELECT pettype , avg(weight) FROM Pets GROUP BY pettype", "error": null}
+{"id": "dev-00075", "outcome": "wrong_result", "sql": "SELECT T1.Fname , T1.Age FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID", "error": null}
+{"id": "dev-00076", "outcome": "correct", "sql": "SELECT DISTINCT T1.Fname , T1.Age FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID", "error": null}
+{"id": "dev-00077", "outcome": "correct", "sql": "SELECT T2.PetID FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID WHERE T1.LName = 'Smith'", "error": null}
+{"id": "dev-00078", "outcome": "correct", "sql": "SELECT T2.PetID FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID WHERE T1.LName = 'Smith'", "error": null}
+{"id": "dev-00079", "outcome": "correct", "sql": "SELECT count(*) , T1.StuID FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID GROUP BY T1.StuID", "error": null}
+{"id": "dev-00080", "outcome": "correct", "sql": "SELECT StuID , count(*) FROM Has_Pet GROUP BY StuID", "error": null}
+{"id": "dev-00081", "outcome": "correct", "sql": "SELECT T1.Fname , T1.sex FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID GROUP BY T1.StuID HAVING count(*) > 1", "error": null}
+{"id": "dev-00082", "outcome": "correct", "sql": "SELECT T1.Fname , T1.sex FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID GROUP BY T1.StuID HAVING count(*) > 1", "error": null}
+{"id": "dev-00083", "outcome": "wrong_result", "sql": "SELECT T1.LName FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = 'Cat' AND T3.pet_age = 3", "error": null}
+{"id": "dev-00084", "outcome": "wrong_result", "sql": "SELECT T1.LName FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = \"Cat\" AND T3.pet_age = 3", "error": null}
+{"id": "dev-00085", "outcome": "correct", "sql": "SELECT avg(age) FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet)", "error": null}
+{"id": "dev-00086", "outcome": "correct", "sql": "SELECT avg(age) FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet)", "error": null}
+{"id": "dev-00087", "outcome": "correct", "sql": "SELECT count(*) FROM continents", "error": null}
+{"id": "dev-00088", "outcome": "correct", "sql": "SELECT count(*) FROM continents", "error": null}
+{"id": "dev-00089", "outcome": "correct", "sql": "SELECT T1.contid , T1.continent , count(*) FROM continents AS T1 JOIN countries AS T2 ON T1.contid = T2.continent GROUP BY T1.contid", "error": null}
+{"id": "dev-00090", "outcome": "sql_error", "sql": "SELECT continent , count(*) , continentid FROM countries GROUP BY continent", "error": "no such column: continentid"}
+{"id": "dev-00091", "outcome": "correct", "sql": "SELECT count(*) FROM countries", "error": null}
+{"id": "dev-00092", "outcome": "correct", "sql": "SELECT count(*) FROM countries", "error": null}
+{"id": "dev-00093", "outcome": "correct", "sql": "SELECT T1.FullName , T1.id , count(*) FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.Maker GROUP BY T1.id", "error": null}
+{"id": "dev-00094", "outcome": "correct", "sql": "SELECT T1.FullName , T1.id , count(*) FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.Maker GROUP BY T1.id", "error": null}
+{"id": "dev-00095", "outcome": "sql_error", "sql": "SELECT model FROM model_list ORDER BY horsepower LIMIT 1", "error": "no such column: horsepower"}
+{"id": "dev-00096", "outcome": "correct", "sql": "SELECT T2.Model FROM cars_data AS T1 JOIN car_names AS T2 ON T1.Id = T2.MakeId ORDER BY T1.Horsepower LIMIT 1", "error": null}
+{"id": "dev-00097", "outcome": "correct", "sql": "SELECT T2.Model FROM cars_data AS T1 JOIN car_names AS T2 ON T1.Id = T2.MakeId WHERE T1.Weight < (SELECT avg(Weight) FROM cars_data)", "error": null}
+{"id": "dev-00098", "outcome": "correct", "sql": "SELECT T2.Model FROM cars_data AS T1 JOIN car_names AS T2 ON T1.Id = T2.MakeId WHERE T1.Weight < (SELECT avg(weight) FROM cars_data)", "error": null}
+{"id": "dev-00099", "outcome": "sql_error", "sql": "SELECT T1.FullName FROM car_makers AS T1 JOIN cars_data AS T2 ON T1.id = T2.makeid WHERE T2.year = 1970", "error": "no such column: T2.makeid"}
+{"id": "dev-00100", "outcome": "sql_error", "sql": "SELECT DISTINCT T1.FullName FROM car_makers AS T1 JOIN cars_data AS T2 ON T1.id = T2.makeid WHERE T2.year = 1970", "error": "no such column: T2.makeid"}
+{"id": "dev-00101", "outcome": "sql_error", "sql": "SELECT T1.Make , T1.Year FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.Id ORDER BY T2.Year ASC LIMIT 1", "error": "no such column: T1.Year"}
+{"id": "dev-00102", "outcome": "wrong_result", "sql": "SELECT T1.FullName , T2.Year FROM car_makers AS T1 JOIN cars_data AS T2 ON T1.id = T2.year ORDER BY T2.year LIMIT 1", "error": null}
+{"id": "dev-00103", "outcome": "correct", "sql": "SELECT DISTINCT T1.Model FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.Id WHERE T2.Year > 1980", "error": null}
+{"id": "dev-00104", "outcome": "correct", "sql": "SELECT DISTINCT T2.Model FROM cars_data AS T1 JOIN car_names AS T2 ON T1.Id = T2.MakeId WHERE T1.Year > 1980", "error": null}
+{"id": "dev-00105", "outcome": "sql_error", "sql": "SELECT T1.continent , count(*) FROM continents AS T1 JOIN car_makers AS T2 ON T1.Country = T2.Country GROUP BY T1.continent", "error": "no such column: T1.Country"}
+{"id": "dev-00106", "outcome": "wrong_result", "sql": "SELECT T1.continent , count(*) FROM continents AS T1 JOIN car_makers AS T2 ON T1.contid = T2.country GROUP BY T1.continent", "error": null}
+{"id": "dev-00107", "outcome": "correct", "sql": "SELECT T1.CountryName FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country GROUP BY T1.CountryName ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00108", "outcome": "sql_error", "sql": "SELECT T1.CountryName FROM countries AS T1 JOIN car_makers AS T2 ON T1.Country = T2.Country GROUP BY T1.CountryName ORDER BY count(*) DESC LIMIT 1", "error": "no such column: T1.Country"}
+{"id": "dev-00109", "outcome": "correct", "sql": "SELECT count(*) , T1.FullName FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.Maker GROUP BY T1.FullName", "error": null}
+{"id": "dev-00110", "outcome": "correct", "sql": "SELECT count(*) , T1.id , T1.FullName FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.Maker GROUP BY T1.id", "error": null}
+{"id": "dev-00111", "outcome": "sql_error", "sql": "SELECT T1.Accelerate FROM cars_data AS T1 JOIN car_names AS T2 ON T1.Id = T2.MakeId WHERE T2.Make = \"amc\" AND T2.Model = \"hornet sportabout\" AND T2.Country = \"sw\"", "error": "no such column: T2.Country"}
+{"id": "dev-00112", "outcome": "sql_error", "sql": "SELECT T1.Accelerate FROM cars_data AS T1 JOIN car_names AS T2 ON T1.Id = T2.MakeId WHERE T2.Make = \"amc\" AND T2.Model = \"hornet sportabout\" AND T2.Country = \"sw\"", "error": "no such column: T2.Country"}
+{"id": "dev-00113", "outcome": "wrong_result", "sql": "SELECT count(*) FROM car_makers AS T1 JOIN countries AS T2 ON T1.Country = T2.CountryId WHERE T2.CountryName = \"France\"", "error": null}
+{"id": "dev-00114", "outcome": "wrong_result", "sql": "SELECT count(*) FROM car_makers AS T1 JOIN countries AS T2 ON T1.Country = T2.CountryId WHERE T2.CountryName = 'France'", "error": null}
+{"id": "dev-00115", "outcome": "wrong_result", "sql": "SELECT count(*) FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.maker WHERE T1.country = 'USA'", "error": null}
+{"id": "dev-00116", "outcome": "wrong_result", "sql": "SELECT count(*) FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.maker JOIN car_names AS T3 ON T2.model = T3.make WHERE T1.country = 'United States'", "error": null}
+{"id": "dev-00117", "outcome": "correct", "sql": "SELECT avg(MPG) FROM cars_data WHERE Cylinders = 4", "error": null}
+{"id": "dev-00118", "outcome": "correct", "sql": "SELECT avg(MPG) FROM cars_data WHERE Cylinders = 4", "error": null}
+{"id": "dev-00119", "outcome": "correct", "sql": "SELECT min(weight) FROM cars_data WHERE cylinders = 8 AND YEAR = 1974", "error": null}
+{"id": "dev-00120", "outcome": "correct", "sql": "SELECT min(weight) FROM cars_data WHERE cylinders = 8 AND YEAR = 1974", "error": null}
+{"id": "dev-00121", "outcome": "wrong_result", "sql": "SELECT T1.Maker , T1.Model FROM model_list AS T1 JOIN car_makers AS T2 ON T1.Maker = T2.Id", "error": null}
+{"id": "dev-00122", "outcome": "wrong_result", "sql": "SELECT T1.FullName , T2.Model FROM car_makers AS T1 JOIN model_list AS T2 ON T1.Id = T2.Maker", "error": null}
+{"id": "dev-00123", "outcome": "correct", "sql": "SELECT T1.CountryName , T1.CountryId FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country GROUP BY T1.CountryId HAVING COUNT(*) >= 1", "error": null}
+{"id": "dev-00124", "outcome": "correct", "sql": "SELECT T1.CountryName , T1.CountryId FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country GROUP BY T1.CountryId HAVING COUNT(*) >= 1", "error": null}
+{"id": "dev-00125", "outcome": "correct", "sql": "SELECT count(*) FROM cars_data WHERE horsepower > 150", "error": null}
+{"id": "dev-00126", "outcome": "correct", "sql": "SELECT count(*) FROM cars_data WHERE horsepower > 150", "error": null}
+{"id": "dev-00127", "outcome": "correct", "sql": "SELECT avg(weight) , YEAR FROM cars_data GROUP BY YEAR", "error": null}
+{"id": "dev-00128", "outcome": "correct", "sql": "SELECT avg(weight) , avg(year) FROM cars_data GROUP BY YEAR", "error": null}
+{"id": "dev-00129", "outcome": "sql_error", "sql": "SELECT T1.CountryName FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country GROUP BY T1.CountryName HAVING COUNT(*) >= 3 WHERE T1.Continent = \"Europe\"", "error": "near \"WHERE\": syntax error"}
+{"id": "dev-00130", "outcome": "wrong_result", "sql": "SELECT T1.CountryName FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country GROUP BY T1.CountryName HAVING COUNT(*) >= 3 AND T1.Continent = \"Europe\"", "error": null}
+{"id": "dev-00131", "outcome": "correct", "sql": "SELECT max(T1.Horsepower) , T2.Make FROM cars_data AS T1 JOIN car_names AS T2 ON T1.Id = T2.MakeId WHERE T1.Cylinders = 3", "error": null}
+{"id": "dev-00132", "outcome": "sql_error", "sql": "SELECT max(T1.Horsepower) , T2.Make FROM cars_data AS T1 JOIN car_names AS T2 ON T1.MakeId = T2.MakeId WHERE T1.Cylinders = 3", "error": "no such column: T1.MakeId"}
+{"id": "dev-00133", "outcome": "sql_error", "sql": "SELECT model FROM cars_data ORDER BY MPG DESC LIMIT 1", "error": "no such column: model"}
+{"id": "dev-00134", "outcome": "correct", "sql": "SELECT T2.Model FROM cars_data AS T1 JOIN car_names AS T2 ON T1.Id = T2.MakeId ORDER BY T1.MPG DESC LIMIT 1", "error": null}
+{"id": "dev-00135", "outcome": "correct", "sql": "SELECT avg(Horsepower) FROM cars_data WHERE YEAR < 1980", "error": null}
+{"id": "dev-00136", "outcome": "correct", "sql": "SELECT avg(Horsepower) FROM cars_data WHERE YEAR < 1980", "error": null}
+{"id": "dev-00137", "outcome": "sql_error", "sql": "SELECT avg(T1.Edispl) FROM cars_data AS T1 JOIN car_names AS T2 ON T1.MakeId = T2.MakeId JOIN model_list AS T3 ON T3.Model = T2.Model WHERE T3.Maker = \"Volvo\"", "error": "no such column: T1.MakeId"}
+{"id": "dev-00138", "outcome": "sql_error", "sql": "SELECT avg(T1.Edispl) FROM cars_data AS T1 JOIN car_names AS T2 ON T1.MakeId = T2.MakeId JOIN model_list AS T3 ON T3.Model = T2.Model WHERE T3.Maker = \"Volvo\"", "error": "no such column: T1.MakeId"}
+{"id": "dev-00139", "outcome": "correct", "sql": "SELECT max(accelerate) , cylinders FROM cars_data GROUP BY cylinders", "error": null}
+{"id": "dev-00140", "outcome": "correct", "sql": "SELECT max(accelerate) , cylinders FROM cars_data GROUP BY cylinders", "error": null}
+{"id": "dev-00141", "outcome": "correct", "sql": "SELECT model FROM car_names GROUP BY model ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00142", "outcome": "wrong_result", "sql": "SELECT model FROM model_list GROUP BY model ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00143", "outcome": "correct", "sql": "SELECT count(*) FROM cars_data WHERE Cylinders > 4", "error": null}
+{"id": "dev-00144", "outcome": "correct", "sql": "SELECT count(*) FROM cars_data WHERE Cylinders > 4", "error": null}
+{"id": "dev-00145", "outcome": "correct", "sql": "SELECT count(*) FROM cars_data WHERE YEAR = 1980", "error": null}
+{"id": "dev-00146", "outcome": "correct", "sql": "SELECT count(*) FROM cars_data WHERE YEAR = 1980", "error": null}
+{"id": "dev-00147", "outcome": "correct", "sql": "SELECT count(*) FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.maker WHERE T1.fullname = \"American Motor Company\"", "error": null}
+{"id": "dev-00148", "outcome": "wrong_result", "sql": "SELECT count(*) FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.maker WHERE T1.Maker = \"American Motor Company\"", "error": null}
+{"id": "dev-00149", "outcome": "correct", "sql": "SELECT T1.FullName , T1.id FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.Maker GROUP BY T1.id HAVING count(*) > 3", "error": null}
+{"id": "dev-00150", "outcome": "correct", "sql": "SELECT T1.FullName , T1.id FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.Maker GROUP BY T1.id HAVING count(*) > 3", "error": null}
+{"id": "dev-00151", "outcome": "sql_error", "sql": "SELECT T1.Model FROM model_list AS T1 JOIN car_names AS T2 ON T1.Model = T2.Model WHERE T2.Weight > 3500 AND T1.Maker = (SELECT Id FROM car_makers WHERE FullName = \"General Motors\")", "error": "no such column: T2.Weight"}
+{"id": "dev-00152", "outcome": "sql_error", "sql": "SELECT DISTINCT T2.Model FROM car_names AS T1 JOIN model_list AS T2 ON T1.Model = T2.Model JOIN cars_data AS T3 ON T1.MakeId = T3.Id WHERE T3.Weight > 3500 OR T1.Country = \"General Motors\"", "error": "no such column: T1.Country"}
+{"id": "dev-00153", "outcome": "wrong_result", "sql": "SELECT YEAR FROM cars_data WHERE Weight BETWEEN 3000 AND 4000", "error": null}
+{"id": "dev-00154", "outcome": "correct", "sql": "SELECT DISTINCT YEAR FROM cars_data WHERE Weight < 4000 INTERSECT SELECT DISTINCT YEAR FROM cars_data WHERE Weight > 3000", "error": null}
+{"id": "dev-00155", "outcome": "correct", "sql": "SELECT Horsepower FROM cars_data ORDER BY Accelerate DESC LIMIT 1", "error": null}
+{"id": "dev-00156", "outcome": "correct", "sql": "SELECT Horsepower FROM cars_data ORDER BY Accelerate DESC LIMIT 1", "error": null}
+{"id": "dev-00157", "outcome": "correct", "sql": "SELECT T1.Cylinders FROM cars_data AS T1 JOIN car_names AS T2 ON T1.Id = T2.MakeId JOIN model_list AS T3 ON T2.Model = T3.Model WHERE T3.Model = \"volvo\" ORDER BY T1.Accelerate LIMIT 1", "error": null}
+{"id": "dev-00158", "outcome": "wrong_result", "sql": "SELECT T1.Cylinders FROM cars_data AS T1 JOIN car_names AS T2 ON T1.Id = T2.MakeId JOIN model_list AS T3 ON T2.Model = T3.Model WHERE T3.Maker = \"Volvo\" ORDER BY T1.Accelerate LIMIT 1", "error": null}
+{"id": "dev-00159", "outcome": "wrong_result", "sql": "SELECT count(*) FROM cars_data WHERE accelerate > (SELECT max(accelerate) FROM cars_data)", "error": null}
+{"id": "dev-00160", "outcome": "wrong_result", "sql": "SELECT count(*) FROM cars_data WHERE accelerate > (SELECT max(accelerate) FROM cars_data)", "error": null}
+{"id": "dev-00161", "outcome": "correct", "sql": "SELECT count(*) FROM car_makers AS T1 JOIN countries AS T2 ON T1.Country = T2.CountryId GROUP BY T2.CountryId HAVING count(*) > 2", "error": null}
+{"id": "dev-00162", "outcome": "wrong_result", "sql": "SELECT count(*) FROM countries WHERE countryid IN (SELECT country FROM car_makers GROUP BY country HAVING count(*) > 2)", "error": null}
+{"id": "dev-00163", "outcome": "correct", "sql": "SELECT count(*) FROM cars_data WHERE Cylinders > 6", "error": null}
+{"id": "dev-00164", "outcome": "correct", "sql": "SELECT count(*) FROM cars_data WHERE Cylinders > 6", "error": null}
+{"id": "dev-00165", "outcome": "correct", "sql": "SELECT T2.Model FROM cars_data AS T1 JOIN car_names AS T2 ON T1.Id = T2.MakeId WHERE T1.Cylinders = 4 ORDER BY T1.Horsepower DESC LIMIT 1", "error": null}
+{"id": "dev-00166", "outcome": "sql_error", "sql": "SELECT T2.Model FROM cars_data AS T1 JOIN car_names AS T2 ON T1.MakeId = T2.MakeId WHERE T1.Cylinders = 4 ORDER BY T1.Horsepower DESC LIMIT 1", "error": "no such column: T1.MakeId"}
+{"id": "dev-00167", "outcome": "wrong_result", "sql": "SELECT T1.MakeId , T1.Make FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.Id WHERE T2.Horsepower > (SELECT min(Horsepower) FROM cars_data) AND T2.Cylinders != 3", "error": null}
+{"id": "dev-00168", "outcome": "wrong_result", "sql": "SELECT T1.MakeId , T1.Make FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.Id WHERE T2.Cylinders < 4 AND MPG != (SELECT min(MPG) FROM cars_data)", "error": null}
+{"id": "dev-00169", "outcome": "correct", "sql": "SELECT max(MPG) FROM cars_data WHERE Cylinders = 8 OR YEAR < 1980", "error": null}
+{"id": "dev-00170", "outcome": "correct", "sql": "SELECT max(MPG) FROM cars_data WHERE Cylinders = 8 OR YEAR < 1980", "error": null}
+{"id": "dev-00171", "outcome": "sql_error", "sql": "SELECT T2.Model FROM car_names AS T1 JOIN model_list AS T2 ON T1.Model = T2.Model WHERE T1.Weight < 3500 AND T2.Maker != 'Ford Motor Company'", "error": "no such column: T1.Weight"}
+{"id": "dev-00172", "outcome": "sql_error", "sql": "SELECT DISTINCT T1.Model FROM model_list AS T1 JOIN car_names AS T2 ON T1.Model = T2.Model WHERE T2.Weight < 3500 AND T1.Maker != (SELECT T1.FullName FROM car_makers AS T1 JOIN countries AS T2 ON T1.Country = T2.CountryId WHERE T2.CountryName = \"Ford Motor Company\")", "error": "no such column: T2.Weight"}
+{"id": "dev-00173", "outcome": "correct", "sql": "SELECT countryname FROM countries WHERE countryid NOT IN (SELECT country FROM car_makers)", "error": null}
+{"id": "dev-00174", "outcome": "correct", "sql": "SELECT CountryName FROM countries WHERE CountryId NOT IN (SELECT Country FROM car_makers)", "error": null}
+{"id": "dev-00175", "outcome": "wrong_result", "sql": "SELECT maker FROM model_list GROUP BY maker HAVING count(*) >= 2 INTERSECT SELECT id FROM car_makers GROUP BY id HAVING count(*) >= 3", "error": null}
+{"id": "dev-00176", "outcome": "wrong_result", "sql": "SELECT T1.id , T1.FullName FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.Maker GROUP BY T1.id HAVING count(*) >= 2 INTERSECT SELECT T1.id , T1.FullName FROM car_makers AS T1 JOIN car_names AS T2 ON T1.id = T2.MakeId GROUP BY T1.id HAVING count(*) >= 3", "error": null}
+{"id": "dev-00177", "outcome": "sql_error", "sql": "SELECT T1.CountryId , T1.CountryName FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country WHERE COUNT(*) > 3 UNION SELECT T1.CountryId , T1.CountryName FROM countries AS T1 JOIN model_list AS T2 ON T1.CountryId = T2.Country WHERE T2.Model = 'fiat'", "error": "no such column: T2.Country"}
+{"id": "dev-00178", "outcome": "sql_error", "sql": "SELECT T1.CountryId , T1.CountryName FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country WHERE COUNT(*) > 3 UNION SELECT T1.CountryId , T1.CountryName FROM countries AS T1 JOIN model_list AS T2 ON T1.CountryId = T2.Country WHERE T2.Maker = \"Fiat\"", "error": "no such column: T2.Country"}
+{"id": "dev-00179", "outcome": "correct", "sql": "SELECT Country FROM airlines WHERE Airline = \"JetBlue Airways\"", "error": null}
+{"id": "dev-00180", "outcome": "wrong_result", "sql": "SELECT Country FROM airlines WHERE Abbreviation = 'Jetblue Airways'", "error": null}
+{"id": "dev-00181", "outcome": "correct", "sql": "SELECT Abbreviation FROM airlines WHERE Airline = \"JetBlue Airways\"", "error": null}
+{"id": "dev-00182", "outcome": "wrong_result", "sql": "SELECT Abbreviation FROM airlines WHERE Airline = \"Jetblue Airways\"", "error": null}
+{"id": "dev-00183", "outcome": "correct", "sql": "SELECT Airline , Abbreviation FROM airlines WHERE Country = \"USA\"", "error": null}
+{"id": "dev-00184", "outcome": "correct", "sql": "SELECT Airline , Abbreviation FROM airlines WHERE Country = \"USA\"", "error": null}
+{"id": "dev-00185", "outcome": "correct", "sql": "SELECT AirportCode , AirportName FROM airports WHERE City = \"Anthony\"", "error": null}
+{"id": "dev-00186", "outcome": "correct", "sql": "SELECT AirportCode , AirportName FROM airports WHERE City = \"Anthony\"", "error": null}
+{"id": "dev-00187", "outcome": "correct", "sql": "SELECT count(*) FROM airlines", "error": null}
+{"id": "dev-00188", "outcome": "correct", "sql": "SELECT count(*) FROM airlines", "error": null}
+{"id": "dev-00189", "outcome": "correct", "sql": "SELECT count(*) FROM airports", "error": null}
+{"id": "dev-00190", "outcome": "correct", "sql": "SELECT count(*) FROM airports", "error": null}
+{"id": "dev-00191", "outcome": "correct", "sql": "SELECT count(*) FROM flights", "error": null}
+{"id": "dev-00192", "outcome": "correct", "sql": "SELECT count(*) FROM flights", "error": null}
+{"id": "dev-00193", "outcome": "correct", "sql": "SELECT Airline FROM airlines WHERE Abbreviation = 'UAL'", "error": null}
+{"id": "dev-00194", "outcome": "correct", "sql": "SELECT Airline FROM airlines WHERE Abbreviation = 'UAL'", "error": null}
+{"id": "dev-00195", "outcome": "correct", "sql": "SELECT count(*) FROM airlines WHERE country = 'USA'", "error": null}
+{"id": "dev-00196", "outcome": "correct", "sql": "SELECT count(*) FROM airlines WHERE country = 'USA'", "error": null}
+{"id": "dev-00197", "outcome": "correct", "sql": "SELECT city , country FROM airports WHERE airportname = 'Alton'", "error": null}
+{"id": "dev-00198", "outcome": "correct", "sql": "SELECT city , country FROM airports WHERE airportname = 'Alton'", "error": null}
+{"id": "dev-00199", "outcome": "correct", "sql": "SELECT AirportName FROM airports WHERE AirportCode = 'AKO'", "error": null}
+{"id": "dev-00200", "outcome": "correct", "sql": "SELECT AirportName FROM airports WHERE AirportCode = 'AKO'", "error": null}
+{"id": "dev-00201", "outcome": "correct", "sql": "SELECT AirportName FROM airports WHERE City = 'Aberdeen'", "error": null}
+{"id": "dev-00202", "outcome": "correct", "sql": "SELECT AirportName FROM airports WHERE City = \"Aberdeen\"", "error": null}
+{"id": "dev-00203", "outcome": "correct", "sql": "SELECT count(*) FROM flights WHERE SourceAirport = 'APG'", "error": null}
+{"id": "dev-00204", "outcome": "correct", "sql": "SELECT count(*) FROM flights WHERE SourceAirport = 'APG'", "error": null}
+{"id": "dev-00205", "outcome": "correct", "sql": "SELECT count(*) FROM flights WHERE DestAirport = 'ATO'", "error": null}
+{"id": "dev-00206", "outcome": "correct", "sql": "SELECT count(*) FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.AirportName = 'ATO'", "error": null}
+{"id": "dev-00207", "outcome": "correct", "sql": "SELECT count(*) FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode = T2.SourceAirport WHERE T1.City = \"Aberdeen\"", "error": null}
+{"id": "dev-00208", "outcome": "correct", "sql": "SELECT count(*) FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.City = \"Aberdeen\"", "error": null}
+{"id": "dev-00209", "outcome": "correct", "sql": "SELECT count(*) FROM flights AS T1 JOIN airports AS T2 ON T1.DestAirport = T2.AirportCode WHERE T2.City = \"Aberdeen\"", "error": null}
+{"id": "dev-00210", "outcome": "correct", "sql": "SELECT count(*) FROM flights AS T1 JOIN airports AS T2 ON T1.DestAirport = T2.AirportCode WHERE T2.City = \"Aberdeen\"", "error": null}
+{"id": "dev-00211", "outcome": "correct", "sql": "SELECT count(*) FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode = T2.SourceAirport WHERE T1.City = 'Aberdeen' AND T2.DestAirport IN (SELECT AirportCode FROM airports WHERE City = 'Ashley')", "error": null}
+{"id": "dev-00212", "outcome": "correct", "sql": "SELECT count(*) FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode JOIN airports AS T3 ON T1.DestAirport = T3.AirportCode WHERE T2.City = \"Aberdeen\" AND T3.City = \"Ashley\"", "error": null}
+{"id": "dev-00213", "outcome": "wrong_result", "sql": "SELECT count(*) FROM flights WHERE Airline = 'JetBlue Airways'", "error": null}
+{"id": "dev-00214", "outcome": "wrong_result", "sql": "SELECT count(*) FROM flights AS T1 JOIN airlines AS T2 ON T1.Airline = T2.uid WHERE T2.Abbreviation = \"Jetblue Airways\"", "error": null}
+{"id": "dev-00215", "outcome": "correct", "sql": "SELECT count(*) FROM flights AS T1 JOIN airports AS T2 ON T1.destairport = T2.airportcode WHERE T2.city = 'ASY' AND T1.Airline = (SELECT uid FROM airlines WHERE Airline = 'United Airlines')", "error": null}
+{"id": "dev-00216", "outcome": "correct", "sql": "SELECT count(*) FROM flights AS T1 JOIN airports AS T2 ON T1.destairport = T2.airportcode JOIN airlines AS T3 ON T1.airline = T3.uid WHERE T3.Airline = \"United Airlines\" AND T2.AirportName = \"ASY\"", "error": null}
+{"id": "dev-00217", "outcome": "correct", "sql": "SELECT count(*) FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.AirportName = 'AHD' AND T1.Airline = (SELECT uid FROM airlines WHERE Airline = 'United Airlines')", "error": null}
+{"id": "dev-00218", "outcome": "correct", "sql": "SELECT count(*) FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.AirportName = \"AHD\" AND T1.Airline = (SELECT uid FROM airlines WHERE Airline = \"United Airlines\")", "error": null}
+{"id": "dev-00219", "outcome": "correct", "sql": "SELECT count(*) FROM flights AS T1 JOIN airports AS T2 ON T1.destairport = T2.airportcode WHERE T2.city = 'Aberdeen' AND T1.Airline = (SELECT uid FROM airlines WHERE Airline = 'United Airlines')", "error": null}
+{"id": "dev-00220", "outcome": "correct", "sql": "SELECT count(*) FROM flights AS T1 JOIN airports AS T2 ON T1.destairport = T2.airportcode JOIN airlines AS T3 ON T1.airline = T3.uid WHERE T3.Airline = \"United Airlines\" AND T2.city = \"Aberdeen\"", "error": null}
+{"id": "dev-00221", "outcome": "correct", "sql": "SELECT T1.city FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode = T2.SourceAirport GROUP BY T1.city ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00222", "outcome": "correct", "sql": "SELECT T1.City FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode = T2.DestAirport GROUP BY T1.City ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00223", "outcome": "correct", "sql": "SELECT T1.city FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode = T2.SourceAirport GROUP BY T1.city ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00224", "outcome": "wrong_result", "sql": "SELECT city FROM airports GROUP BY city ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00225", "outcome": "correct", "sql": "SELECT T1.AirportCode FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode = T2.SourceAirport GROUP BY T1.AirportCode ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00226", "outcome": "wrong_result", "sql": "SELECT SourceAirport FROM flights GROUP BY SourceAirport ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00227", "outcome": "correct", "sql": "SELECT T1.AirportCode FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode = T2.SourceAirport GROUP BY T1.AirportCode ORDER BY count(*) ASC LIMIT 1", "error": null}
+{"id": "dev-00228", "outcome": "correct", "sql": "SELECT T1.AirportCode FROM airports AS T1 JOIN flights AS T2 ON T1.AirportCode = T2.SourceAirport GROUP BY T1.AirportCode ORDER BY count(*) ASC LIMIT 1", "error": null}
+{"id": "dev-00229", "outcome": "correct", "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline GROUP BY T1.Airline ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00230", "outcome": "correct", "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline GROUP BY T1.Airline ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00231", "outcome": "wrong_result", "sql": "SELECT T1.Abbreviation , T1.Country FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline GROUP BY T1.uid ORDER BY count(*) ASC LIMIT 1", "error": null}
+{"id": "dev-00232", "outcome": "wrong_result", "sql": "SELECT T1.Abbreviation , T1.Country FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline GROUP BY T1.uid ORDER BY count(*) ASC LIMIT 1", "error": null}
+{"id": "dev-00233", "outcome": "correct", "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.SourceAirport = 'AHD'", "error": null}
+{"id": "dev-00234", "outcome": "correct", "sql": "SELECT DISTINCT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.SourceAirport = 'AHD'", "error": null}
+{"id": "dev-00235", "outcome": "correct", "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.DestAirport = 'AHD'", "error": null}
+{"id": "dev-00236", "outcome": "correct", "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.DestAirport = 'AHD'", "error": null}
+{"id": "dev-00237", "outcome": "correct", "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.SourceAirport = 'APG' INTERSECT SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.DestAirport = 'CVO'", "error": null}
+{"id": "dev-00238", "outcome": "correct", "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.SourceAirport = 'APG' INTERSECT SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.SourceAirport = 'CVO'", "error": null}
+{"id": "dev-00239", "outcome": "correct", "sql": "SELECT DISTINCT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.SourceAirport = 'CVO' EXCEPT SELECT DISTINCT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.SourceAirport = 'APG'", "error": null}
+{"id": "dev-00240", "outcome": "correct", "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.SourceAirport = 'CVO' EXCEPT SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline WHERE T2.SourceAirport = 'APG'", "error": null}
+{"id": "dev-00241", "outcome": "correct", "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline GROUP BY T1.uid HAVING count(*) >= 10", "error": null}
+{"id": "dev-00242", "outcome": "correct", "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline GROUP BY T1.uid HAVING count(*) >= 10", "error": null}
+{"id": "dev-00243", "outcome": "correct", "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline GROUP BY T1.uid HAVING count(*) < 200", "error": null}
+{"id": "dev-00244", "outcome": "correct", "sql": "SELECT T1.Airline FROM airlines AS T1 JOIN flights AS T2 ON T1.uid = T2.Airline GROUP BY T1.Airline HAVING count(*) < 200", "error": null}
+{"id": "dev-00245", "outcome": "correct", "sql": "SELECT FlightNo FROM flights WHERE Airline = (SELECT uid FROM airlines WHERE Airline = \"United Airlines\")", "error": null}
+{"id": "dev-00246", "outcome": "correct", "sql": "SELECT FlightNo FROM flights WHERE Airline = (SELECT uid FROM airlines WHERE Airline = 'United Airlines')", "error": null}
+{"id": "dev-00247", "outcome": "correct", "sql": "SELECT FlightNo FROM flights WHERE SourceAirport = \"APG\"", "error": null}
+{"id": "dev-00248", "outcome": "correct", "sql": "SELECT FlightNo FROM flights WHERE SourceAirport = \"APG\"", "error": null}
+{"id": "dev-00249", "outcome": "correct", "sql": "SELECT FlightNo FROM flights WHERE DestAirport = \"APG\"", "error": null}
+{"id": "dev-00250", "outcome": "correct", "sql": "SELECT FlightNo FROM flights WHERE DestAirport = \"APG\"", "error": null}
+{"id": "dev-00251", "outcome": "correct", "sql": "SELECT FlightNo FROM flights WHERE SourceAirport IN (SELECT AirportCode FROM airports WHERE City = \"Aberdeen \")", "error": null}
+{"id": "dev-00252", "outcome": "correct", "sql": "SELECT FlightNo FROM flights WHERE SourceAirport = (SELECT AirportCode FROM airports WHERE City = 'Aberdeen')", "error": null}
+{"id": "dev-00253", "outcome": "correct", "sql": "SELECT T1.FlightNo FROM flights AS T1 JOIN airports AS T2 ON T1.DestAirport = T2.AirportCode WHERE T2.City = \"Aberdeen\"", "error": null}
+{"id": "dev-00254", "outcome": "correct", "sql": "SELECT FlightNo FROM flights WHERE DestAirport = (SELECT AirportCode FROM airports WHERE City = 'Aberdeen')", "error": null}
+{"id": "dev-00255", "outcome": "correct", "sql": "SELECT count(*) FROM flights AS T1 JOIN airports AS T2 ON T1.DestAirport = T2.AirportCode WHERE T2.City = 'Aberdeen' OR T2.City = 'Abilene'", "error": null}
+{"id": "dev-00256", "outcome": "correct", "sql": "SELECT count(*) FROM flights AS T1 JOIN airports AS T2 ON T1.DestAirport = T2.AirportCode WHERE T2.City = 'Aberdeen' OR T2.City = 'Abilene'", "error": null}
+{"id": "dev-00257", "outcome": "correct", "sql": "SELECT AirportName FROM airports WHERE AirportCode NOT IN (SELECT SourceAirport FROM flights) AND AirportCode NOT IN (SELECT DestAirport FROM flights)", "error": null}
+{"id": "dev-00258", "outcome": "correct", "sql": "SELECT AirportName FROM airports WHERE AirportCode NOT IN (SELECT SourceAirport FROM flights) AND AirportCode NOT IN (SELECT DestAirport FROM flights)", "error": null}
+{"id": "dev-00259", "outcome": "correct", "sql": "SELECT count(*) FROM employee", "error": null}
+{"id": "dev-00260", "outcome": "correct", "sql": "SELECT count(*) FROM employee", "error": null}
+{"id": "dev-00261", "outcome": "correct", "sql": "SELECT Name FROM employee ORDER BY Age ASC", "error": null}
+{"id": "dev-00262", "outcome": "correct", "sql": "SELECT Name FROM employee ORDER BY Age ASC", "error": null}
+{"id": "dev-00263", "outcome": "correct", "sql": "SELECT count(*) , city FROM employee GROUP BY city", "error": null}
+{"id": "dev-00264", "outcome": "correct", "sql": "SELECT count(*) , city FROM employee GROUP BY city", "error": null}
+{"id": "dev-00265", "outcome": "correct", "sql": "SELECT city FROM employee WHERE age < 30 GROUP BY city HAVING count(*) > 1", "error": null}
+{"id": "dev-00266", "outcome": "correct", "sql": "SELECT city FROM employee WHERE age < 30 GROUP BY city HAVING count(*) > 1", "error": null}
+{"id": "dev-00267", "outcome": "correct", "sql": "SELECT count(*) , LOCATION FROM shop GROUP BY LOCATION", "error": null}
+{"id": "dev-00268", "outcome": "correct", "sql": "SELECT count(*) , LOCATION FROM shop GROUP BY LOCATION", "error": null}
+{"id": "dev-00269", "outcome": "correct", "sql": "SELECT manager_name , district FROM shop ORDER BY number_products DESC LIMIT 1", "error": null}
+{"id": "dev-00270", "outcome": "sql_error", "sql": "SELECT T2.manager_name , T2.district FROM shop AS T1 JOIN employee AS T2 ON T1.manager_name = T2.name GROUP BY T1.manager_name ORDER BY sum(T1.number_products) DESC LIMIT 1", "error": "no such column: T2.manager_name"}
+{"id": "dev-00271", "outcome": "correct", "sql": "SELECT min(Number_products) , max(Number_products) FROM shop", "error": null}
+{"id": "dev-00272", "outcome": "correct", "sql": "SELECT min(Number_products) , max(Number_products) FROM shop", "error": null}
+{"id": "dev-00273", "outcome": "correct", "sql": "SELECT name , LOCATION , district FROM shop ORDER BY Number_products DESC", "error": null}
+{"id": "dev-00274", "outcome": "correct", "sql": "SELECT name , LOCATION , district FROM shop ORDER BY Number_products DESC", "error": null}
+{"id": "dev-00275", "outcome": "correct", "sql": "SELECT name FROM shop WHERE number_products > (SELECT avg(number_products) FROM shop)", "error": null}
+{"id": "dev-00276", "outcome": "correct", "sql": "SELECT name FROM shop WHERE Number_products > (SELECT avg(Number_products) FROM shop)", "error": null}
+{"id": "dev-00277", "outcome": "correct", "sql": "SELECT T1.Name FROM employee AS T1 JOIN evaluation AS T2 ON T1.Employee_ID = T2.Employee_ID GROUP BY T2.Employee_ID ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00278", "outcome": "correct", "sql": "SELECT T1.Name FROM employee AS T1 JOIN evaluation AS T2 ON T1.Employee_ID = T2.Employee_ID GROUP BY T2.Employee_ID ORDER BY SUM(T2.Bonus) DESC LIMIT 1", "error": null}
+{"id": "dev-00279", "outcome": "wrong_result", "sql": "SELECT T1.Name FROM employee AS T1 JOIN evaluation AS T2 ON T1.Employee_ID = T2.Employee_ID WHERE T2.year_awarded = 1 ORDER BY T2.bonus DESC LIMIT 1", "error": null}
+{"id": "dev-00280", "outcome": "correct", "sql": "SELECT T1.Name FROM employee AS T1 JOIN evaluation AS T2 ON T1.Employee_ID = T2.Employee_ID ORDER BY T2.Bonus DESC LIMIT 1", "error": null}
+{"id": "dev-00281", "outcome": "correct", "sql": "SELECT name FROM employee EXCEPT SELECT T1.name FROM employee AS T1 JOIN evaluation AS T2 ON T1.employee_id = T2.employee_id", "error": null}
+{"id": "dev-00282", "outcome": "correct", "sql": "SELECT name FROM employee WHERE employee_id NOT IN (SELECT employee_id FROM evaluation)", "error": null}
+{"id": "dev-00283", "outcome": "correct", "sql": "SELECT T2.name FROM hiring AS T1 JOIN shop AS T2 ON T1.shop_id = T2.shop_id GROUP BY T1.shop_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00284", "outcome": "correct", "sql": "SELECT T2.name FROM hiring AS T1 JOIN shop AS T2 ON T1.shop_id = T2.shop_id GROUP BY T1.shop_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00285", "outcome": "correct", "sql": "SELECT name FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM hiring)", "error": null}
+{"id": "dev-00286", "outcome": "correct", "sql": "SELECT name FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM hiring)", "error": null}
+{"id": "dev-00287", "outcome": "correct", "sql": "SELECT T2.Name , COUNT(*) FROM hiring AS T1 JOIN shop AS T2 ON T1.Shop_ID = T2.Shop_ID GROUP BY T2.Name", "error": null}
+{"id": "dev-00288", "outcome": "correct", "sql": "SELECT count(*) , T2.name FROM hiring AS T1 JOIN shop AS T2 ON T1.shop_id = T2.shop_id GROUP BY T1.shop_id", "error": null}
+{"id": "dev-00289", "outcome": "correct", "sql": "SELECT sum(bonus) FROM evaluation", "error": null}
+{"id": "dev-00290", "outcome": "correct", "sql": "SELECT sum(bonus) FROM evaluation", "error": null}
+{"id": "dev-00291", "outcome": "correct", "sql": "SELECT * FROM hiring", "error": null}
+{"id": "dev-00292", "outcome": "correct", "sql": "SELECT * FROM hiring", "error": null}
+{"id": "dev-00293", "outcome": "correct", "sql": "SELECT district FROM shop WHERE number_products < 3000 INTERSECT SELECT district FROM shop WHERE number_products > 10000", "error": null}
+{"id": "dev-00294", "outcome": "correct", "sql": "SELECT district FROM shop WHERE Number_products < 3000 INTERSECT SELECT district FROM shop WHERE Number_products > 10000", "error": null}
+{"id": "dev-00295", "outcome": "correct", "sql": "SELECT count(DISTINCT LOCATION) FROM shop", "error": null}
+{"id": "dev-00296", "outcome": "correct", "sql": "SELECT count(DISTINCT LOCATION) FROM shop", "error": null}
+{"id": "dev-00297", "outcome": "correct", "sql": "SELECT count(*) FROM Documents", "error": null}
+{"id": "dev-00298", "outcome": "correct", "sql": "SELECT count(*) FROM Documents", "error": null}
+{"id": "dev-00299", "outcome": "correct", "sql": "SELECT document_id , document_name , document_description FROM Documents", "error": null}
+{"id": "dev-00300", "outcome": "correct", "sql": "SELECT document_id , document_name , document_description FROM Documents", "error": null}
+{"id": "dev-00301", "outcome": "correct", "sql": "SELECT T1.document_name , T2.template_id FROM Documents AS T1 JOIN Templates AS T2 ON T1.template_id = T2.template_id WHERE T1.document_description LIKE '%w%'", "error": null}
+{"id": "dev-00302", "outcome": "correct", "sql": "SELECT document_name , template_id FROM Documents WHERE document_description LIKE '%w%'", "error": null}
+{"id": "dev-00303", "outcome": "sql_error", "sql": "SELECT T1.document_id , T1.template_id , T2.document_description FROM Documents AS T1 JOIN Templates AS T2 ON T1.template_id = T2.template_id WHERE T1.document_name = \"Robbin CV\"", "error": "no such column: T2.document_description"}
+{"id": "dev-00304", "outcome": "correct", "sql": "SELECT T1.document_id , T1.template_id , T2.document_description FROM Documents AS T1 JOIN Documents AS T2 ON T1.document_id = T2.document_id WHERE T1.document_name = \"Robbin CV\"", "error": null}
+{"id": "dev-00305", "outcome": "correct", "sql": "SELECT count(DISTINCT template_id) FROM Documents", "error": null}
+{"id": "dev-00306", "outcome": "correct", "sql": "SELECT count(DISTINCT template_id) FROM Documents", "error": null}
+{"id": "dev-00307", "outcome": "correct", "sql": "SELECT count(*) FROM Documents AS T1 JOIN Templates AS T2 ON T1.template_id = T2.template_id WHERE T2.template_type_code = 'PPT'", "error": null}
+{"id": "dev-00308", "outcome": "wrong_result", "sql": "SELECT count(*) FROM Documents AS T1 JOIN Templates AS T2 ON T1.template_id = T2.template_id JOIN Ref_Template_Types AS T3 ON T2.template_type_code = T3.template_type_code WHERE T3.template_type_description = \"PPT\"", "error": null}
+{"id": "dev-00309", "outcome": "correct", "sql": "SELECT template_id , count(*) FROM Documents GROUP BY template_id", "error": null}
+{"id": "dev-00310", "outcome": "correct", "sql": "SELECT template_id , count(*) FROM Documents GROUP BY template_id", "error": null}
+{"id": "dev-00311", "outcome": "correct", "sql": "SELECT T1.template_id , T1.template_type_code FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id GROUP BY T1.template_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00312", "outcome": "correct", "sql": "SELECT T1.template_id , T1.template_type_code FROM templates AS T1 JOIN Documents AS T2 ON T1.template_id = T2.template_id GROUP BY T1.template_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00313", "outcome": "correct", "sql": "SELECT T1.template_id FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id GROUP BY T1.template_id HAVING count(*) > 1", "error": null}
+{"id": "dev-00314", "outcome": "correct", "sql": "SELECT template_id FROM Documents GROUP BY template_id HAVING count(*) > 1", "error": null}
+{"id": "dev-00315", "outcome": "correct", "sql": "SELECT template_id FROM templates EXCEPT SELECT template_id FROM Documents", "error": null}
+{"id": "dev-00316", "outcome": "correct", "sql": "SELECT template_id FROM templates EXCEPT SELECT template_id FROM Documents", "error": null}
+{"id": "dev-00317", "outcome": "correct", "sql": "SELECT count(*) FROM templates", "error": null}
+{"id": "dev-00318", "outcome": "correct", "sql": "SELECT count(*) FROM templates", "error": null}
+{"id": "dev-00319", "outcome": "correct", "sql": "SELECT template_id , version_number , template_type_code FROM templates", "error": null}
+{"id": "dev-00320", "outcome": "correct", "sql": "SELECT template_id , version_number , template_type_code FROM templates", "error": null}
+{"id": "dev-00321", "outcome": "correct", "sql": "SELECT DISTINCT template_type_code FROM templates", "error": null}
+{"id": "dev-00322", "outcome": "correct", "sql": "SELECT DISTINCT template_type_code FROM templates", "error": null}
+{"id": "dev-00323", "outcome": "correct", "sql": "SELECT template_id FROM templates WHERE template_type_code = \"PP\" OR template_type_code = \"PPT\"", "error": null}
+{"id": "dev-00324", "outcome": "correct", "sql": "SELECT template_id FROM templates WHERE template_type_code = \"PP\" OR template_type_code = \"PPT\"", "error": null}
+{"id": "dev-00325", "outcome": "correct", "sql": "SELECT count(*) FROM templates WHERE template_type_code = \"CV\"", "error": null}
+{"id": "dev-00326", "outcome": "correct", "sql": "SELECT count(*) FROM templates WHERE template_type_code = \"CV\"", "error": null}
+{"id": "dev-00327", "outcome": "correct", "sql": "SELECT version_number , template_type_code FROM templates WHERE version_number > 5", "error": null}
+{"id": "dev-00328", "outcome": "correct", "sql": "SELECT version_number , template_type_code FROM templates WHERE version_number > 5", "error": null}
+{"id": "dev-00329", "outcome": "correct", "sql": "SELECT template_type_code , count(*) FROM templates GROUP BY template_type_code", "error": null}
+{"id": "dev-00330", "outcome": "correct", "sql": "SELECT template_type_code , count(*) FROM templates GROUP BY template_type_code", "error": null}
+{"id": "dev-00331", "outcome": "correct", "sql": "SELECT template_type_code FROM templates GROUP BY template_type_code ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00332", "outcome": "correct", "sql": "SELECT template_type_code FROM templates GROUP BY template_type_code ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00333", "outcome": "correct", "sql": "SELECT template_type_code FROM templates GROUP BY template_type_code HAVING count(*) < 3", "error": null}
+{"id": "dev-00334", "outcome": "correct", "sql": "SELECT template_type_code FROM templates GROUP BY template_type_code HAVING count(*) < 3", "error": null}
+{"id": "dev-00335", "outcome": "correct", "sql": "SELECT min(Version_Number) , template_type_code FROM Templates", "error": null}
+{"id": "dev-00336", "outcome": "correct", "sql": "SELECT min(version_number) , template_type_code FROM templates", "error": null}
+{"id": "dev-00337", "outcome": "correct", "sql": "SELECT T1.template_type_code FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id WHERE T2.document_name = \"Data base\"", "error": null}
+{"id": "dev-00338", "outcome": "correct", "sql": "SELECT T1.template_type_code FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id WHERE T2.document_name = \"Data base\"", "error": null}
+{"id": "dev-00339", "outcome": "correct", "sql": "SELECT T1.document_name FROM Documents AS T1 JOIN Templates AS T2 ON T1.template_id = T2.template_id WHERE T2.template_type_code = \"BK\"", "error": null}
+{"id": "dev-00340", "outcome": "correct", "sql": "SELECT T1.document_name FROM Documents AS T1 JOIN Templates AS T2 ON T1.template_id = T2.template_id WHERE T2.template_type_code = \"BK\"", "error": null}
+{"id": "dev-00341", "outcome": "sql_error", "sql": "SELECT T1.template_type_code , count(*) FROM Ref_Template_Types AS T1 JOIN Documents AS T2 ON T1.template_type_code = T2.template_type_code GROUP BY T1.template_type_code", "error": "no such column: T2.template_type_code"}
+{"id": "dev-00342", "outcome": "sql_error", "sql": "SELECT T1.template_type_code , count(*) FROM Ref_Template_Types AS T1 JOIN Documents AS T2 ON T1.template_type_code = T2.template_type_code GROUP BY T1.template_type_code", "error": "no such column: T2.template_type_code"}
+{"id": "dev-00343", "outcome": "wrong_result", "sql": "SELECT T1.template_type_code FROM Ref_Template_Types AS T1 JOIN Documents AS T2 ON T1.template_type_code = T2.template_id GROUP BY T1.template_type_code ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00344", "outcome": "correct", "sql": "SELECT T1.template_type_code FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id GROUP BY T1.template_type_code ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00345", "outcome": "sql_error", "sql": "SELECT template_type_code FROM templates EXCEPT SELECT template_type_code FROM documents", "error": "no such column: template_type_code"}
+{"id": "dev-00346", "outcome": "sql_error", "sql": "SELECT template_type_code FROM templates EXCEPT SELECT template_type_code FROM documents", "error": "no such column: template_type_code"}
+{"id": "dev-00347", "outcome": "correct", "sql": "SELECT template_type_code , template_type_description FROM Ref_template_types", "error": null}
+{"id": "dev-00348", "outcome": "correct", "sql": "SELECT template_type_code , template_type_description FROM Ref_template_types", "error": null}
+{"id": "dev-00349", "outcome": "correct", "sql": "SELECT template_type_description FROM Ref_template_types WHERE template_type_code = \"AD\"", "error": null}
+{"id": "dev-00350", "outcome": "correct", "sql": "SELECT template_type_description FROM Ref_template_types WHERE template_type_code = \"AD\"", "error": null}
+{"id": "dev-00351", "outcome": "correct", "sql": "SELECT template_type_code FROM Ref_template_types WHERE template_type_description = \"Book\"", "error": null}
+{"id": "dev-00352", "outcome": "correct", "sql": "SELECT template_type_code FROM Ref_template_types WHERE template_type_description = \"Book\"", "error": null}
+{"id": "dev-00353", "outcome": "correct", "sql": "SELECT DISTINCT T3.template_type_description FROM documents AS T1 JOIN templates AS T2 ON T1.template_id = T2.template_id JOIN ref_template_types AS T3 ON T2.template_type_code = T3.template_type_code", "error": null}
+{"id": "dev-00354", "outcome": "correct", "sql": "SELECT DISTINCT T1.template_type_description FROM Ref_Template_Types AS T1 JOIN Templates AS T2 ON T1.template_type_code = T2.template_type_code JOIN Documents AS T3 ON T2.template_id = T3.template_id", "error": null}
+{"id": "dev-00355", "outcome": "correct", "sql": "SELECT template_id FROM templates AS T1 JOIN ref_template_types AS T2 ON T1.template_type_code = T2.template_type_code WHERE T2.template_type_description = \"Presentation\"", "error": null}
+{"id": "dev-00356", "outcome": "wrong_result", "sql": "SELECT template_id FROM templates WHERE template_details = 'Presentation'", "error": null}
+{"id": "dev-00357", "outcome": "correct", "sql": "SELECT count(*) FROM Paragraphs", "error": null}
+{"id": "dev-00358", "outcome": "correct", "sql": "SELECT count(*) FROM Paragraphs", "error": null}
+{"id": "dev-00359", "outcome": "correct", "sql": "SELECT count(*) FROM paragraphs AS T1 JOIN documents AS T2 ON T1.document_id = T2.document_id WHERE T2.document_name = 'Summer Show'", "error": null}
+{"id": "dev-00360", "outcome": "correct", "sql": "SELECT count(*) FROM paragraphs AS T1 JOIN documents AS T2 ON T1.document_id = T2.document_id WHERE T2.document_name = 'Summer Show'", "error": null}
+{"id": "dev-00361", "outcome": "wrong_result", "sql": "SELECT Other_Details FROM Paragraphs WHERE Paragraph_Text = 'Korea '", "error": null}
+{"id": "dev-00362", "outcome": "wrong_result", "sql": "SELECT T1.Paragraph_Text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.Document_ID = T2.Document_ID WHERE T2.Document_Name LIKE '%Korea%'", "error": null}
+{"id": "dev-00363", "outcome": "correct", "sql": "SELECT T1.Paragraph_ID , T1.Paragraph_Text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.Document_ID = T2.Document_ID WHERE T2.Document_Name = 'Welcome to NY'", "error": null}
+{"id": "dev-00364", "outcome": "correct", "sql": "SELECT T1.paragraph_id , T1.paragraph_text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id = T2.document_id WHERE T2.document_name = 'Welcome to NY'", "error": null}
+{"id": "dev-00365", "outcome": "sql_error", "sql": "SELECT t3.paragraph_text FROM documents AS t1 JOIN paragraphs AS t2 ON t1.document_id = t2.document_id JOIN templates AS t3 ON t1.template_id = t3.template_id WHERE t1.document_name = \"Customer reviews\"", "error": "no such column: t3.paragraph_text"}
+{"id": "dev-00366", "outcome": "sql_error", "sql": "SELECT t3.paragraph_text FROM documents AS t1 JOIN paragraphs AS t2 ON t1.document_id = t2.document_id JOIN templates AS t3 ON t1.template_id = t3.template_id WHERE t1.document_name = 'Customer reviews'", "error": "no such column: t3.paragraph_text"}
+{"id": "dev-00367", "outcome": "correct", "sql": "SELECT document_id , count(*) FROM Paragraphs GROUP BY document_id ORDER BY document_id", "error": null}
+{"id": "dev-00368", "outcome": "correct", "sql": "SELECT document_id , count(*) FROM paragraphs GROUP BY document_id ORDER BY document_id", "error": null}
+{"id": "dev-00369", "outcome": "sql_error", "sql": "SELECT document_id , document_name , count(*) FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.document_id = T2.document_id GROUP BY document_id", "error": "ambiguous column name: document_id"}
+{"id": "dev-00370", "outcome": "wrong_result", "sql": "SELECT document_id , document_name , count(*) FROM Documents GROUP BY document_id", "error": null}
+{"id": "dev-00371", "outcome": "correct", "sql": "SELECT document_id FROM paragraphs GROUP BY document_id HAVING count(*) >= 2", "error": null}
+{"id": "dev-00372", "outcome": "correct", "sql": "SELECT document_id FROM paragraphs GROUP BY document_id HAVING count(*) >= 2", "error": null}
+{"id": "dev-00373", "outcome": "sql_error", "sql": "SELECT document_id , document_name FROM Documents ORDER BY count(*) DESC LIMIT 1", "error": "misuse of aggregate: count()"}
+{"id": "dev-00374", "outcome": "correct", "sql": "SELECT T1.document_id , T2.document_name FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id = T2.document_id GROUP BY T1.document_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00375", "outcome": "correct", "sql": "SELECT document_id FROM paragraphs GROUP BY document_id ORDER BY count(*) ASC LIMIT 1", "error": null}
+{"id": "dev-00376", "outcome": "correct", "sql": "SELECT document_id FROM paragraphs GROUP BY document_id ORDER BY count(*) ASC LIMIT 1", "error": null}
+{"id": "dev-00377", "outcome": "correct", "sql": "SELECT document_id FROM paragraphs GROUP BY document_id HAVING count(*) BETWEEN 1 AND 2", "error": null}
+{"id": "dev-00378", "outcome": "correct", "sql": "SELECT document_id FROM paragraphs GROUP BY document_id HAVING count(*) BETWEEN 1 AND 2", "error": null}
+{"id": "dev-00379", "outcome": "correct", "sql": "SELECT document_id FROM paragraphs WHERE paragraph_text = 'Brazil' INTERSECT SELECT document_id FROM paragraphs WHERE paragraph_text = 'Ireland'", "error": null}
+{"id": "dev-00380", "outcome": "correct", "sql": "SELECT document_id FROM paragraphs WHERE paragraph_text = 'Brazil' INTERSECT SELECT document_id FROM paragraphs WHERE paragraph_text = 'Ireland'", "error": null}
+{"id": "dev-00381", "outcome": "correct", "sql": "SELECT count(*) FROM teacher", "error": null}
+{"id": "dev-00382", "outcome": "correct", "sql": "SELECT count(*) FROM teacher", "error": null}
+{"id": "dev-00383", "outcome": "correct", "sql": "SELECT Name FROM teacher ORDER BY Age ASC", "error": null}
+{"id": "dev-00384", "outcome": "correct", "sql": "SELECT Name FROM teacher ORDER BY Age ASC", "error": null}
+{"id": "dev-00385", "outcome": "correct", "sql": "SELECT Age , Hometown FROM teacher", "error": null}
+{"id": "dev-00386", "outcome": "correct", "sql": "SELECT Age , Hometown FROM teacher", "error": null}
+{"id": "dev-00387", "outcome": "wrong_result", "sql": "SELECT Name FROM teacher WHERE Hometown != 'Little Lever Urban District'", "error": null}
+{"id": "dev-00388", "outcome": "wrong_result", "sql": "SELECT Name FROM teacher WHERE Hometown != 'Little Lever Urban District'", "error": null}
+{"id": "dev-00389", "outcome": "correct", "sql": "SELECT Name FROM teacher WHERE Age = 32 OR Age = 33", "error": null}
+{"id": "dev-00390", "outcome": "correct", "sql": "SELECT Name FROM teacher WHERE Age = 32 OR Age = 33", "error": null}
+{"id": "dev-00391", "outcome": "correct", "sql": "SELECT Hometown FROM teacher ORDER BY Age ASC LIMIT 1", "error": null}
+{"id": "dev-00392", "outcome": "correct", "sql": "SELECT Hometown FROM teacher ORDER BY Age ASC LIMIT 1", "error": null}
+{"id": "dev-00393", "outcome": "correct", "sql": "SELECT Hometown , COUNT(*) FROM teacher GROUP BY Hometown", "error": null}
+{"id": "dev-00394", "outcome": "correct", "sql": "SELECT count(*) , Hometown FROM teacher GROUP BY Hometown", "error": null}
+{"id": "dev-00395", "outcome": "correct", "sql": "SELECT Hometown FROM teacher GROUP BY Hometown ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00396", "outcome": "correct", "sql": "SELECT Hometown FROM teacher GROUP BY Hometown ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00397", "outcome": "correct", "sql": "SELECT Hometown FROM teacher GROUP BY Hometown HAVING COUNT(*) >= 2", "error": null}
+{"id": "dev-00398", "outcome": "correct", "sql": "SELECT Hometown FROM teacher GROUP BY Hometown HAVING COUNT(*) >= 2", "error": null}
+{"id": "dev-00399", "outcome": "correct", "sql": "SELECT T3.Name , T2.Course FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID = T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID = T3.Teacher_ID", "error": null}
+{"id": "dev-00400", "outcome": "correct", "sql": "SELECT T3.Name , T2.Course FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID = T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID = T3.Teacher_ID", "error": null}
+{"id": "dev-00401", "outcome": "correct", "sql": "SELECT T3.Name , T2.Course FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID = T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID = T3.Teacher_ID ORDER BY T3.Name ASC", "error": null}
+{"id": "dev-00402", "outcome": "sql_error", "sql": "SELECT T2.Name , T1.Course FROM course AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID ORDER BY T2.Name ASC", "error": "no such column: T1.Teacher_ID"}
+{"id": "dev-00403", "outcome": "wrong_result", "sql": "SELECT T3.Name FROM course AS T1 JOIN course_arrange AS T2 ON T1.Course_ID = T2.Course_ID JOIN teacher AS T3 ON T2.Teacher_ID = T3.Teacher_ID WHERE T1.Course = 'math'", "error": null}
+{"id": "dev-00404", "outcome": "correct", "sql": "SELECT T3.Name FROM course AS T1 JOIN course_arrange AS T2 ON T1.Course_ID = T2.Course_ID JOIN teacher AS T3 ON T2.Teacher_ID = T3.Teacher_ID WHERE T1.Course = 'Math'", "error": null}
+{"id": "dev-00405", "outcome": "correct", "sql": "SELECT T2.Name , COUNT(*) FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID GROUP BY T1.Teacher_ID", "error": null}
+{"id": "dev-00406", "outcome": "correct", "sql": "SELECT T2.Name , COUNT(*) FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID GROUP BY T1.Teacher_ID", "error": null}
+{"id": "dev-00407", "outcome": "correct", "sql": "SELECT T2.Name FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID GROUP BY T1.Teacher_ID HAVING COUNT(*) >= 2", "error": null}
+{"id": "dev-00408", "outcome": "correct", "sql": "SELECT T2.Name FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID = T2.Teacher_ID GROUP BY T1.Teacher_ID HAVING COUNT(*) >= 2", "error": null}
+{"id": "dev-00409", "outcome": "correct", "sql": "SELECT Name FROM teacher WHERE Teacher_ID NOT IN (SELECT Teacher_ID FROM course_arrange)", "error": null}
+{"id": "dev-00410", "outcome": "correct", "sql": "SELECT Name FROM teacher WHERE Teacher_ID NOT IN (SELECT Teacher_ID FROM course_arrange)", "error": null}
+{"id": "dev-00411", "outcome": "correct", "sql": "SELECT count(*) FROM visitor WHERE age < 30", "error": null}
+{"id": "dev-00412", "outcome": "correct", "sql": "SELECT Name FROM visitor WHERE Level_of_membership > 4 ORDER BY Level_of_membership DESC", "error": null}
+{"id": "dev-00413", "outcome": "correct", "sql": "SELECT avg(age) FROM visitor WHERE Level_of_membership <= 4", "error": null}
+{"id": "dev-00414", "outcome": "wrong_result", "sql": "SELECT name , level_of_membership FROM visitor WHERE level_of_membership > 4 ORDER BY age", "error": null}
+{"id": "dev-00415", "outcome": "correct", "sql": "SELECT museum_id , name FROM museum ORDER BY num_of_staff DESC LIMIT 1", "error": null}
+{"id": "dev-00416", "outcome": "correct", "sql": "SELECT avg(Num_of_Staff) FROM museum WHERE Open_Year < 2009", "error": null}
+{"id": "dev-00417", "outcome": "correct", "sql": "SELECT Open_Year , Num_of_Staff FROM museum WHERE Name = 'Plaza Museum'", "error": null}
+{"id": "dev-00418", "outcome": "correct", "sql": "SELECT name FROM museum WHERE num_of_staff > (SELECT min(num_of_staff) FROM museum WHERE open_year > 2010)", "error": null}
+{"id": "dev-00419", "outcome": "correct", "sql": "SELECT T1.id , T1.name , T1.age FROM visitor AS T1 JOIN visit AS T2 ON T1.id = T2.visitor_id GROUP BY T1.id HAVING count(*) > 1", "error": null}
+{"id": "dev-00420", "outcome": "wrong_result", "sql": "SELECT T1.id , T1.name , T1.Level_of_membership FROM visitor AS T1 JOIN visit AS T2 ON T1.id = T2.visitor_id GROUP BY T1.id ORDER BY sum(T2.Total_spent) DESC LIMIT 1", "error": null}
+{"id": "dev-00421", "outcome": "correct", "sql": "SELECT T2.Museum_ID , T2.Name FROM visit AS T1 JOIN museum AS T2 ON T1.Museum_ID = T2.Museum_ID GROUP BY T1.Museum_ID ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00422", "outcome": "correct", "sql": "SELECT name FROM museum WHERE museum_id NOT IN (SELECT museum_id FROM visit)", "error": null}
+{"id": "dev-00423", "outcome": "wrong_result", "sql": "SELECT T2.Name , T2.Age FROM visit AS T1 JOIN visitor AS T2 ON T1.visitor_ID = T2.ID GROUP BY T1.visitor_ID ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00424", "outcome": "correct", "sql": "SELECT avg(Num_of_Ticket) , max(Num_of_Ticket) FROM visit", "error": null}
+{"id": "dev-00425", "outcome": "correct", "sql": "SELECT sum(Total_spent) FROM visit WHERE visitor_ID IN (SELECT ID FROM visitor WHERE Level_of_membership = 1)", "error": null}
+{"id": "dev-00426", "outcome": "correct", "sql": "SELECT T2.Name FROM visit AS T1 JOIN visitor AS T2 ON T1.visitor_ID = T2.ID JOIN museum AS T3 ON T1.Museum_ID = T3.Museum_ID WHERE T3.Open_Year < 2009 INTERSECT SELECT T2.Name FROM visit AS T1 JOIN visitor AS T2 ON T1.visitor_ID = T2.ID JOIN museum AS T3 ON T1.Museum_ID = T3.Museum_ID WHERE T3.Open_Year > 2011", "error": null}
+{"id": "dev-00427", "outcome": "correct", "sql": "SELECT count(*) FROM visitor WHERE id NOT IN (SELECT T1.visitor_id FROM visit AS T1 JOIN museum AS T2 ON T1.museum_id = T2.museum_id WHERE T2.open_year > 2010)", "error": null}
+{"id": "dev-00428", "outcome": "correct", "sql": "SELECT count(*) FROM museum WHERE open_year > 2013 OR open_year < 2008", "error": null}
+{"id": "dev-00429", "outcome": "correct", "sql": "SELECT count(*) FROM players", "error": null}
+{"id": "dev-00430", "outcome": "correct", "sql": "SELECT count(*) FROM players", "error": null}
+{"id": "dev-00431", "outcome": "correct", "sql": "SELECT count(*) FROM matches", "error": null}
+{"id": "dev-00432", "outcome": "correct", "sql": "SELECT count(*) FROM matches", "error": null}
+{"id": "dev-00433", "outcome": "correct", "sql": "SELECT first_name , birth_date FROM players WHERE country_code = 'USA'", "error": null}
+{"id": "dev-00434", "outcome": "correct", "sql": "SELECT first_name , birth_date FROM players WHERE country_code = 'USA'", "error": null}
+{"id": "dev-00435", "outcome": "correct", "sql": "SELECT avg(T1.loser_age) , avg(T1.winner_age) FROM matches AS T1 JOIN players AS T2 ON T1.loser_id = T2.player_id JOIN players AS T3 ON T1.winner_id = T3.player_id", "error": null}
+{"id": "dev-00436", "outcome": "correct", "sql": "SELECT avg(T1.loser_age) , avg(T1.winner_age) FROM matches AS T1 JOIN players AS T2 ON T1.loser_id = T2.player_id JOIN players AS T3 ON T1.winner_id = T3.player_id", "error": null}
+{"id": "dev-00437", "outcome": "wrong_result", "sql": "SELECT avg(T2.ranking) FROM matches AS T1 JOIN rankings AS T2 ON T1.winner_id = T2.player_id", "error": null}
+{"id": "dev-00438", "outcome": "wrong_result", "sql": "SELECT avg(T2.ranking) FROM matches AS T1 JOIN rankings AS T2 ON T1.winner_id = T2.player_id", "error": null}
+{"id": "dev-00439", "outcome": "wrong_result", "sql": "SELECT max(loser_rank) FROM matches", "error": null}
+{"id": "dev-00440", "outcome": "wrong_result", "sql": "SELECT max(loser_rank) FROM matches", "error": null}
+{"id": "dev-00441", "outcome": "correct", "sql": "SELECT count(DISTINCT country_code) FROM players", "error": null}
+{"id": "dev-00442", "outcome": "correct", "sql": "SELECT count(DISTINCT country_code) FROM players", "error": null}
+{"id": "dev-00443", "outcome": "correct", "sql": "SELECT count(DISTINCT loser_name) FROM matches", "error": null}
+{"id": "dev-00444", "outcome": "correct", "sql": "SELECT count(DISTINCT loser_name) FROM matches", "error": null}
+{"id": "dev-00445", "outcome": "correct", "sql": "SELECT tourney_name FROM matches GROUP BY tourney_name HAVING count(*) > 10", "error": null}
+{"id": "dev-00446", "outcome": "correct", "sql": "SELECT tourney_name FROM matches GROUP BY tourney_name HAVING count(*) > 10", "error": null}
+{"id": "dev-00447", "outcome": "correct", "sql": "SELECT T1.winner_name FROM matches AS T1 JOIN players AS T2 ON T1.winner_id = T2.player_id WHERE T1.year = 2013 INTERSECT SELECT T1.winner_name FROM matches AS T1 JOIN players AS T2 ON T1.winner_id = T2.player_id WHERE T1.year = 2016", "error": null}
+{"id": "dev-00448", "outcome": "wrong_result", "sql": "SELECT T1.first_name , T1.last_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id WHERE T2.year = 2013 INTERSECT SELECT T1.first_name , T1.last_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id WHERE T2.year = 2016", "error": null}
+{"id": "dev-00449", "outcome": "correct", "sql": "SELECT count(*) FROM matches WHERE YEAR = 2013 OR YEAR = 2016", "error": null}
+{"id": "dev-00450", "outcome": "correct", "sql": "SELECT count(*) FROM matches WHERE YEAR = 2013 OR YEAR = 2016", "error": null}
+{"id": "dev-00451", "outcome": "correct", "sql": "SELECT T1.country_code , T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id WHERE T2.tourney_name = 'WTA Championships' INTERSECT SELECT T1.country_code , T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id WHERE T2.tourney_name = 'Australian Open'", "error": null}
+{"id": "dev-00452", "outcome": "correct", "sql": "SELECT T1.first_name , T1.country_code FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id WHERE T2.tourney_name = 'Australian Open' INTERSECT SELECT T1.first_name , T1.country_code FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id WHERE T2.tourney_name = 'WTA Championships'", "error": null}
+{"id": "dev-00453", "outcome": "wrong_result", "sql": "SELECT first_name , country_code FROM players ORDER BY birth_date DESC LIMIT 1", "error": null}
+{"id": "dev-00454", "outcome": "wrong_result", "sql": "SELECT first_name , country_code FROM players ORDER BY birth_date DESC LIMIT 1", "error": null}
+{"id": "dev-00455", "outcome": "correct", "sql": "SELECT first_name , last_name FROM players ORDER BY birth_date", "error": null}
+{"id": "dev-00456", "outcome": "correct", "sql": "SELECT first_name , last_name FROM players ORDER BY birth_date", "error": null}
+{"id": "dev-00457", "outcome": "correct", "sql": "SELECT first_name , last_name FROM players WHERE hand = 'L' ORDER BY birth_date", "error": null}
+{"id": "dev-00458", "outcome": "wrong_result", "sql": "SELECT first_name , last_name FROM players WHERE hand = 'left' ORDER BY birth_date", "error": null}
+{"id": "dev-00459", "outcome": "wrong_result", "sql": "SELECT T1.first_name , T1.country_code FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T2.player_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00460", "outcome": "wrong_result", "sql": "SELECT T1.first_name , T1.country_code FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T2.player_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00461", "outcome": "correct", "sql": "SELECT YEAR FROM matches GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00462", "outcome": "correct", "sql": "SELECT YEAR FROM matches GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00463", "outcome": "sql_error", "sql": "SELECT T1.winner_name , T1.winner_rank_points FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id GROUP BY T1.player_id ORDER BY count(*) DESC LIMIT 1", "error": "no such column: T1.winner_name"}
+{"id": "dev-00464", "outcome": "sql_error", "sql": "SELECT T1.winner_name , T2.ranking_points FROM matches AS T1 JOIN players AS T2 ON T1.winner_id = T2.player_id GROUP BY T1.winner_id ORDER BY count(*) DESC LIMIT 1", "error": "no such column: T2.ranking_points"}
+{"id": "dev-00465", "outcome": "sql_error", "sql": "SELECT T1.winner_name FROM matches AS T1 JOIN players AS T2 ON T1.winner_id = T2.player_id WHERE T1.tourney_name = 'Australian Open' ORDER BY T2.winner_rank_points DESC LIMIT 1", "error": "no such column: T2.winner_rank_points"}
+{"id": "dev-00466", "outcome": "sql_error", "sql": "SELECT T1.winner_name FROM matches AS T1 JOIN players AS T2 ON T1.winner_id = T2.player_id WHERE T1.tourney_name = 'Australian Open' ORDER BY T2.winner_rank_points DESC LIMIT 1", "error": "no such column: T2.winner_rank_points"}
+{"id": "dev-00467", "outcome": "correct", "sql": "SELECT T1.loser_name , T1.winner_name FROM matches AS T1 JOIN players AS T2 ON T1.loser_id = T2.player_id JOIN players AS T3 ON T1.winner_id = T3.player_id ORDER BY T1.minutes DESC LIMIT 1", "error": null}
+{"id": "dev-00468", "outcome": "correct", "sql": "SELECT T1.winner_name , T1.loser_name FROM matches AS T1 JOIN players AS T2 ON T1.winner_id = T2.player_id JOIN players AS T3 ON T1.loser_id = T3.player_id ORDER BY T1.minutes DESC LIMIT 1", "error": null}
+{"id": "dev-00469", "outcome": "wrong_result", "sql": "SELECT avg(ranking) , T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id", "error": null}
+{"id": "dev-00470", "outcome": "correct", "sql": "SELECT T1.first_name , avg(T2.ranking) FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.first_name", "error": null}
+{"id": "dev-00471", "outcome": "wrong_result", "sql": "SELECT sum(ranking_points) , T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id", "error": null}
+{"id": "dev-00472", "outcome": "wrong_result", "sql": "SELECT T1.first_name , sum(T2.ranking_points) FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id", "error": null}
+{"id": "dev-00473", "outcome": "correct", "sql": "SELECT count(*) , country_code FROM players GROUP BY country_code", "error": null}
+{"id": "dev-00474", "outcome": "correct", "sql": "SELECT country_code , count(*) FROM players GROUP BY country_code", "error": null}
+{"id": "dev-00475", "outcome": "correct", "sql": "SELECT country_code FROM players GROUP BY country_code ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00476", "outcome": "correct", "sql": "SELECT country_code FROM players GROUP BY country_code ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00477", "outcome": "correct", "sql": "SELECT country_code FROM players GROUP BY country_code HAVING count(*) > 50", "error": null}
+{"id": "dev-00478", "outcome": "correct", "sql": "SELECT country_code FROM players GROUP BY country_code HAVING count(*) > 50", "error": null}
+{"id": "dev-00479", "outcome": "wrong_result", "sql": "SELECT ranking_date , count(*) FROM rankings GROUP BY ranking_date", "error": null}
+{"id": "dev-00480", "outcome": "wrong_result", "sql": "SELECT ranking_date , count(*) FROM rankings GROUP BY ranking_date", "error": null}
+{"id": "dev-00481", "outcome": "correct", "sql": "SELECT count(*) , YEAR FROM matches GROUP BY YEAR", "error": null}
+{"id": "dev-00482", "outcome": "correct", "sql": "SELECT count(*) , YEAR FROM matches GROUP BY YEAR", "error": null}
+{"id": "dev-00483", "outcome": "wrong_result", "sql": "SELECT T1.winner_name , T1.winner_rank FROM matches AS T1 JOIN players AS T2 ON T1.winner_id = T2.player_id ORDER BY T2.birth_date ASC LIMIT 3", "error": null}
+{"id": "dev-00484", "outcome": "wrong_result", "sql": "SELECT T1.winner_name , T1.winner_rank FROM matches AS T1 JOIN players AS T2 ON T1.winner_id = T2.player_id ORDER BY T2.birth_date ASC LIMIT 3", "error": null}
+{"id": "dev-00485", "outcome": "wrong_result", "sql": "SELECT count(DISTINCT T1.winner_name) FROM matches AS T1 JOIN players AS T2 ON T1.winner_id = T2.player_id WHERE T2.hand = 'left' AND T1.tourney_name = 'WTA Championships'", "error": null}
+{"id": "dev-00486", "outcome": "wrong_result", "sql": "SELECT count(*) FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id WHERE T1.hand = 'left' AND T2.tourney_name = 'WTA Championships'", "error": null}
+{"id": "dev-00487", "outcome": "correct", "sql": "SELECT T1.first_name , T1.country_code , T1.birth_date FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id ORDER BY T2.winner_rank_points DESC LIMIT 1", "error": null}
+{"id": "dev-00488", "outcome": "correct", "sql": "SELECT T1.first_name , T1.country_code , T1.birth_date FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id GROUP BY T1.player_id ORDER BY sum(T2.winner_rank_points) DESC LIMIT 1", "error": null}
+{"id": "dev-00489", "outcome": "correct", "sql": "SELECT count(*) , hand FROM players GROUP BY hand", "error": null}
+{"id": "dev-00490", "outcome": "correct", "sql": "SELECT count(*) , hand FROM players GROUP BY hand", "error": null}
+{"id": "dev-00491", "outcome": "correct", "sql": "SELECT count(*) FROM ship WHERE disposition_of_ship = 'Captured'", "error": null}
+{"id": "dev-00492", "outcome": "correct", "sql": "SELECT name , tonnage FROM ship ORDER BY name DESC", "error": null}
+{"id": "dev-00493", "outcome": "wrong_result", "sql": "SELECT name , date , result FROM battle", "error": null}
+{"id": "dev-00494", "outcome": "wrong_result", "sql": "SELECT max(killed) , min(killed) FROM death GROUP BY caused_by_ship_id", "error": null}
+{"id": "dev-00495", "outcome": "correct", "sql": "SELECT avg(injured) FROM death", "error": null}
+{"id": "dev-00496", "outcome": "wrong_result", "sql": "SELECT T1.note , T1.killed , T1.injured FROM death AS T1 JOIN ship AS T2 ON T1.caused_by_ship_id = T2.id WHERE T2.tonnage = 't'", "error": null}
+{"id": "dev-00497", "outcome": "correct", "sql": "SELECT name , result FROM battle WHERE bulgarian_commander != 'Boril'", "error": null}
+{"id": "dev-00498", "outcome": "correct", "sql": "SELECT DISTINCT T1.id , T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2.ship_type = 'Brig'", "error": null}
+{"id": "dev-00499", "outcome": "wrong_result", "sql": "SELECT T1.id , T1.name FROM battle AS T1 JOIN death AS T2 ON T1.id = T2.caused_by_ship_id GROUP BY T1.id HAVING sum(T2.killed) > 10", "error": null}
+{"id": "dev-00500", "outcome": "wrong_result", "sql": "SELECT caused_by_ship_id , name FROM ship AS T1 JOIN death AS T2 ON T1.id = T2.caused_by_ship_id GROUP BY T2.caused_by_ship_id ORDER BY sum(T2.injured) DESC LIMIT 1", "error": null}
+{"id": "dev-00501", "outcome": "wrong_result", "sql": "SELECT DISTINCT name FROM battle WHERE bulgarian_commander BETWEEN 'Kaloyan' AND 'Baldwin I'", "error": null}
+{"id": "dev-00502", "outcome": "correct", "sql": "SELECT count(DISTINCT result) FROM battle", "error": null}
+{"id": "dev-00503", "outcome": "correct", "sql": "SELECT count(*) FROM battle WHERE id NOT IN (SELECT lost_in_battle FROM ship WHERE tonnage = '225')", "error": null}
+{"id": "dev-00504", "outcome": "correct", "sql": "SELECT T1.name , T1.date FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2.name = 'Lettice' INTERSECT SELECT T1.name , T1.date FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2.name = 'HMS Atalanta'", "error": null}
+{"id": "dev-00505", "outcome": "correct", "sql": "SELECT name , result , bulgarian_commander FROM battle WHERE id NOT IN (SELECT lost_in_battle FROM ship WHERE location = 'English Channel')", "error": null}
+{"id": "dev-00506", "outcome": "correct", "sql": "SELECT note FROM death WHERE note LIKE '%East%'", "error": null}
+{"id": "dev-00507", "outcome": "correct", "sql": "SELECT line_1 , line_2 FROM addresses", "error": null}
+{"id": "dev-00508", "outcome": "correct", "sql": "SELECT line_1 , line_2 FROM addresses", "error": null}
+{"id": "dev-00509", "outcome": "correct", "sql": "SELECT count(*) FROM courses", "error": null}
+{"id": "dev-00510", "outcome": "correct", "sql": "SELECT count(*) FROM courses", "error": null}
+{"id": "dev-00511", "outcome": "wrong_result", "sql": "SELECT course_description FROM courses WHERE course_name = \"Math\"", "error": null}
+{"id": "dev-00512", "outcome": "sql_error", "sql": "SELECT T1.course_description FROM courses AS T1 JOIN sections AS T2 ON T1.course_id = T2.course_id JOIN degrees_programs AS T3 ON T3.degree_program_id = T1.degree_program_id WHERE T3.department_id = (SELECT department_id FROM departments WHERE department_name = 'Math')", "error": "no such table: degrees_programs"}
+{"id": "dev-00513", "outcome": "correct", "sql": "SELECT zip_postcode FROM addresses WHERE city = \"Port Chelsea\"", "error": null}
+{"id": "dev-00514", "outcome": "correct", "sql": "SELECT zip_postcode FROM addresses WHERE city = \"Port Chelsea\"", "error": null}
+{"id": "dev-00515", "outcome": "correct", "sql": "SELECT T2.department_name , T1.department_id FROM degree_programs AS T1 JOIN departments AS T2 ON T1.department_id = T2.department_id GROUP BY T1.department_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00516", "outcome": "correct", "sql": "SELECT T2.department_name , T1.department_id FROM degree_programs AS T1 JOIN departments AS T2 ON T1.department_id = T2.department_id GROUP BY T1.department_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00517", "outcome": "wrong_result", "sql": "SELECT count(*) FROM degree_programs", "error": null}
+{"id": "dev-00518", "outcome": "correct", "sql": "SELECT count(DISTINCT department_id) FROM Degree_Programs", "error": null}
+{"id": "dev-00519", "outcome": "correct", "sql": "SELECT count(DISTINCT degree_summary_name) FROM Degree_Programs", "error": null}
+{"id": "dev-00520", "outcome": "wrong_result", "sql": "SELECT count(*) FROM Degree_Programs", "error": null}
+{"id": "dev-00521", "outcome": "correct", "sql": "SELECT count(*) FROM degree_programs AS T1 JOIN departments AS T2 ON T1.department_id = T2.department_id WHERE T2.department_name = \"Engineering\"", "error": null}
+{"id": "dev-00522", "outcome": "correct", "sql": "SELECT count(*) FROM degree_programs AS T1 JOIN departments AS T2 ON T1.department_id = T2.department_id WHERE T2.department_name = \"Engineering\"", "error": null}
+{"id": "dev-00523", "outcome": "correct", "sql": "SELECT section_name , section_description FROM Sections", "error": null}
+{"id": "dev-00524", "outcome": "correct", "sql": "SELECT section_name , section_description FROM Sections", "error": null}
+{"id": "dev-00525", "outcome": "correct", "sql": "SELECT T1.course_name , T1.course_id FROM courses AS T1 JOIN sections AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_id HAVING count(*) <= 2", "error": null}
+{"id": "dev-00526", "outcome": "wrong_result", "sql": "SELECT T1.course_name , T1.course_id FROM courses AS T1 JOIN sections AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_id HAVING count(*) < 2", "error": null}
+{"id": "dev-00527", "outcome": "correct", "sql": "SELECT section_name FROM sections ORDER BY section_name DESC", "error": null}
+{"id": "dev-00528", "outcome": "correct", "sql": "SELECT section_name FROM sections ORDER BY section_name DESC", "error": null}
+{"id": "dev-00529", "outcome": "correct", "sql": "SELECT T1.semester_name , T1.semester_id FROM semesters AS T1 JOIN student_enrolment AS T2 ON T1.semester_id = T2.semester_id GROUP BY T1.semester_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00530", "outcome": "wrong_result", "sql": "SELECT T1.semester_name , T1.semester_id FROM semesters AS T1 JOIN students AS T2 ON T1.semester_id = T2.date_first_registered GROUP BY T1.semester_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00531", "outcome": "wrong_result", "sql": "SELECT department_description FROM departments WHERE department_name LIKE '%the computer%'", "error": null}
+{"id": "dev-00532", "outcome": "correct", "sql": "SELECT department_description FROM departments WHERE department_name LIKE '%computer%'", "error": null}
+{"id": "dev-00533", "outcome": "sql_error", "sql": "SELECT T1.first_name , T1.middle_name , T1.last_name , T1.student_id FROM students AS T1 JOIN student_enrolment AS T2 ON T1.student_id = T2.student_id JOIN degree_programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE count(*) = 2", "error": "misuse of aggregate function count()"}
+{"id": "dev-00534", "outcome": "wrong_result", "sql": "SELECT T1.first_name , T1.middle_name , T1.last_name , T1.student_id FROM students AS T1 JOIN student_enrolment AS T2 ON T1.student_id = T2.student_id JOIN degree_programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE T2.semester_id = 1 GROUP BY T2.student_id HAVING count(*) = 2", "error": null}
+{"id": "dev-00535", "outcome": "wrong_result", "sql": "SELECT T1.first_name , T1.middle_name , T1.last_name FROM students AS T1 JOIN student_enrolment AS T2 ON T1.student_id = T2.student_id JOIN degree_programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE T3.degree_summary_name = \"Bachelor\"", "error": null}
+{"id": "dev-00536", "outcome": "wrong_result", "sql": "SELECT T1.first_name , T1.middle_name , T1.last_name FROM students AS T1 JOIN student_enrolment AS T2 ON T1.student_id = T2.student_id JOIN degree_programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE T3.degree_summary_name = \"Bachelors\"", "error": null}
+{"id": "dev-00537", "outcome": "sql_error", "sql": "SELECT T1.degree_summary_name FROM degree_programs AS T1 JOIN student_enrolment_courses AS T2 ON T1.degree_program_id = T2.degree_program_id GROUP BY T1.degree_summary_name ORDER BY count(*) DESC LIMIT 1", "error": "no such column: T2.degree_program_id"}
+{"id": "dev-00538", "outcome": "sql_error", "sql": "SELECT T1.degree_summary_name FROM degree_programs AS T1 JOIN student_enrolment_courses AS T2 ON T1.degree_program_id = T2.degree_program_id GROUP BY T1.degree_summary_name ORDER BY count(*) DESC LIMIT 1", "error": "no such column: T2.degree_program_id"}
+{"id": "dev-00539", "outcome": "sql_error", "sql": "SELECT T1.degree_program_id , T1.degree_summary_name FROM degree_programs AS T1 JOIN student_enrolment_courses AS T2 ON T1.degree_program_id = T2.degree_program_id GROUP BY T1.degree_program_id ORDER BY count(*) DESC LIMIT 1", "error": "no such column: T2.degree_program_id"}
+{"id": "dev-00540", "outcome": "sql_error", "sql": "SELECT T1.degree_program_id , T2.degree_summary_name FROM student_enrolment_courses AS T1 JOIN degree_programs AS T2 ON T1.degree_program_id = T2.degree_program_id GROUP BY T1.degree_program_id ORDER BY count(*) DESC LIMIT 1", "error": "no such column: T1.degree_program_id"}
+{"id": "dev-00541", "outcome": "correct", "sql": "SELECT T1.student_id , T1.first_name , T1.middle_name , T1.last_name , count(*) , T1.student_id FROM STUDENTS AS T1 JOIN STUDENT_ENROLMENT AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00542", "outcome": "wrong_result", "sql": "SELECT T1.first_name , T1.middle_name , T1.last_name , T1.student_id , count(*) FROM students AS T1 JOIN student_enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00543", "outcome": "correct", "sql": "SELECT semester_name FROM semesters WHERE semester_id NOT IN (SELECT semester_id FROM student_enrolment)", "error": null}
+{"id": "dev-00544", "outcome": "correct", "sql": "SELECT semester_name FROM semesters WHERE semester_id NOT IN (SELECT semester_id FROM student_enrolment)", "error": null}
+{"id": "dev-00545", "outcome": "wrong_result", "sql": "SELECT T1.course_name FROM courses AS T1 JOIN student_enrolment_courses AS T2 ON T1.course_id = T2.course_id", "error": null}
+{"id": "dev-00546", "outcome": "wrong_result", "sql": "SELECT T1.course_name FROM courses AS T1 JOIN student_enrolment_courses AS T2 ON T1.course_id = T2.course_id", "error": null}
+{"id": "dev-00547", "outcome": "wrong_result", "sql": "SELECT T1.course_name FROM courses AS T1 JOIN student_enrolment_courses AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00548", "outcome": "wrong_result", "sql": "SELECT T1.course_name FROM courses AS T1 JOIN student_enrolment_courses AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00549", "outcome": "wrong_result", "sql": "SELECT last_name FROM students WHERE current_address_id IN (SELECT address_id FROM addresses WHERE state_province_county = \"North Carolina\") AND student_id NOT IN (SELECT student_id FROM student_enrolment)", "error": null}
+{"id": "dev-00550", "outcome": "wrong_result", "sql": "SELECT T1.last_name FROM students AS T1 JOIN addresses AS T2 ON T1.current_address_id = T2.address_id WHERE T2.country = 'North Carolina' EXCEPT SELECT T3.last_name FROM students AS T3 JOIN student_enrolment AS T4 ON T3.student_id = T4.student_id JOIN degree_programs AS T5 ON T4.degree_program_id = T5.degree_program_id", "error": null}
+{"id": "dev-00551", "outcome": "correct", "sql": "SELECT T1.transcript_date , T1.transcript_id FROM transcripts AS T1 JOIN transcript_contents AS T2 ON T1.transcript_id = T2.transcript_id GROUP BY T1.transcript_id HAVING count(*) >= 2", "error": null}
+{"id": "dev-00552", "outcome": "correct", "sql": "SELECT T1.transcript_date , T1.transcript_id FROM transcripts AS T1 JOIN transcript_contents AS T2 ON T1.transcript_id = T2.transcript_id GROUP BY T1.transcript_id HAVING count(*) >= 2", "error": null}
+{"id": "dev-00553", "outcome": "correct", "sql": "SELECT cell_mobile_number FROM students WHERE first_name = \"Timmothy\" AND last_name = \"Ward\"", "error": null}
+{"id": "dev-00554", "outcome": "wrong_result", "sql": "SELECT cell_mobile_number FROM students WHERE first_name = \"Timmothy\" AND last_name = \"Ward\"", "error": null}
+{"id": "dev-00555", "outcome": "correct", "sql": "SELECT first_name , middle_name , last_name FROM students ORDER BY date_first_registered LIMIT 1", "error": null}
+{"id": "dev-00556", "outcome": "correct", "sql": "SELECT first_name , middle_name , last_name FROM students ORDER BY date_first_registered LIMIT 1", "error": null}
+{"id": "dev-00557", "outcome": "sql_error", "sql": "SELECT T1.first_name , T1.middle_name , T1.last_name FROM students AS T1 JOIN student_enrolment AS T2 ON T1.student_id = T2.student_id JOIN degree_programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE T3.degree_summary_name = \"Graduate\" ORDER BY T2.date_left ASC LIMIT 1", "error": "no such column: T2.date_left"}
+{"id": "dev-00558", "outcome": "sql_error", "sql": "SELECT T1.first_name , T1.middle_name , T1.last_name FROM students AS T1 JOIN student_enrolment AS T2 ON T1.student_id = T2.student_id JOIN degree_programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE T3.degree_summary_name = \"School Graduate\" ORDER BY T2.date_first_registered ASC LIMIT 1", "error": "no such column: T2.date_first_registered"}
+{"id": "dev-00559", "outcome": "correct", "sql": "SELECT first_name FROM students WHERE permanent_address_id != current_address_id", "error": null}
+{"id": "dev-00560", "outcome": "correct", "sql": "SELECT first_name FROM students WHERE permanent_address_id != current_address_id", "error": null}
+{"id": "dev-00561", "outcome": "wrong_result", "sql": "SELECT T1.address_id , T1.line_1 , T1.line_2 , T1.line_3 , T1.city , T1.zip_postcode , T1.state_province_county , T1.country FROM addresses AS T1 JOIN students AS T2 ON T1.address_id = T2.current_address_id GROUP BY T1.address_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00562", "outcome": "correct", "sql": "SELECT T1.address_id , T1.line_1 , T1.line_2 FROM addresses AS T1 JOIN students AS T2 ON T1.address_id = T2.current_address_id GROUP BY T1.address_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00563", "outcome": "correct", "sql": "SELECT avg(transcript_date) FROM transcripts", "error": null}
+{"id": "dev-00564", "outcome": "correct", "sql": "SELECT avg(transcript_date) FROM transcripts", "error": null}
+{"id": "dev-00565", "outcome": "sql_error", "sql": "SELECT T1.transcript_date , T1.other_details FROM transcripts AS T1 JOIN student_transcript_contents AS T2 ON T1.transcript_id = T2.transcript_id ORDER BY T2.student_course_id LIMIT 1", "error": "no such table: student_transcript_contents"}
+{"id": "dev-00566", "outcome": "correct", "sql": "SELECT min(transcript_date) , other_details FROM transcripts", "error": null}
+{"id": "dev-00567", "outcome": "correct", "sql": "SELECT count(*) FROM transcripts", "error": null}
+{"id": "dev-00568", "outcome": "correct", "sql": "SELECT count(*) FROM transcripts", "error": null}
+{"id": "dev-00569", "outcome": "correct", "sql": "SELECT max(transcript_date) FROM transcripts", "error": null}
+{"id": "dev-00570", "outcome": "correct", "sql": "SELECT max(transcript_date) FROM transcripts", "error": null}
+{"id": "dev-00571", "outcome": "wrong_result", "sql": "SELECT count(*) , student_course_id FROM student_enrolment_courses GROUP BY student_course_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00572", "outcome": "wrong_result", "sql": "SELECT T1.course_id , count(*) FROM courses AS T1 JOIN student_enrolment_courses AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00573", "outcome": "wrong_result", "sql": "SELECT T1.transcript_date , count(*) FROM transcripts AS T1 JOIN transcript_contents AS T2 ON T1.transcript_id = T2.transcript_id GROUP BY T1.transcript_date ORDER BY count(*) LIMIT 1", "error": null}
+{"id": "dev-00574", "outcome": "correct", "sql": "SELECT T1.transcript_date , T1.transcript_id FROM transcripts AS T1 JOIN transcript_contents AS T2 ON T1.transcript_id = T2.transcript_id GROUP BY T1.transcript_id ORDER BY count(*) ASC LIMIT 1", "error": null}
+{"id": "dev-00575", "outcome": "wrong_result", "sql": "SELECT T1.semester_name FROM semesters AS T1 JOIN student_enrolment AS T2 ON T1.semester_id = T2.semester_id WHERE T2.degree_program_id = 1 INTERSECT SELECT T1.semester_name FROM semesters AS T1 JOIN student_enrolment AS T2 ON T1.semester_id = T2.semester_id WHERE T2.degree_program_id = 2", "error": null}
+{"id": "dev-00576", "outcome": "wrong_result", "sql": "SELECT T1.semester_id FROM semesters AS T1 JOIN student_enrolment AS T2 ON T1.semester_id = T2.semester_id JOIN degree_programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE T3.degree_summary_name = \"Masters\" INTERSECT SELECT T1.semester_id FROM semesters AS T1 JOIN student_enrolment AS T2 ON T1.semester_id = T2.semester_id JOIN degree_programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE T3.degree_summary_name = \"Bachelors\"", "error": null}
+{"id": "dev-00577", "outcome": "correct", "sql": "SELECT count(DISTINCT current_address_id) FROM students", "error": null}
+{"id": "dev-00578", "outcome": "wrong_result", "sql": "SELECT DISTINCT T1.address_id , T1.line_1 FROM addresses AS T1 JOIN students AS T2 ON T1.address_id = T2.current_address_id", "error": null}
+{"id": "dev-00579", "outcome": "correct", "sql": "SELECT other_student_details FROM students ORDER BY other_student_details DESC", "error": null}
+{"id": "dev-00580", "outcome": "wrong_result", "sql": "SELECT other_student_details FROM students ORDER BY last_name DESC", "error": null}
+{"id": "dev-00581", "outcome": "wrong_result", "sql": "SELECT section_name FROM sections WHERE section_name = \"h\"", "error": null}
+{"id": "dev-00582", "outcome": "correct", "sql": "SELECT section_description FROM sections WHERE section_name = \"h\"", "error": null}
+{"id": "dev-00583", "outcome": "wrong_result", "sql": "SELECT T1.first_name FROM students AS T1 JOIN addresses AS T2 ON T1.permanent_address_id = T2.address_id WHERE T2.country = \"Haiti\" OR T1.cell_mobile_number = \"09700166582\"", "error": null}
+{"id": "dev-00584", "outcome": "wrong_result", "sql": "SELECT T1.first_name FROM students AS T1 JOIN addresses AS T2 ON T1.permanent_address_id = T2.address_id WHERE T2.country = \"Haiti\" OR T1.cell_mobile_number = \"09700166582\"", "error": null}
+{"id": "dev-00585", "outcome": "correct", "sql": "SELECT title FROM cartoon ORDER BY title", "error": null}
+{"id": "dev-00586", "outcome": "correct", "sql": "SELECT Title FROM Cartoon ORDER BY Title", "error": null}
+{"id": "dev-00587", "outcome": "correct", "sql": "SELECT title FROM cartoon WHERE directed_by = \"Ben Jones\"", "error": null}
+{"id": "dev-00588", "outcome": "correct", "sql": "SELECT title FROM cartoon WHERE directed_by = \"Ben Jones\"", "error": null}
+{"id": "dev-00589", "outcome": "correct", "sql": "SELECT count(*) FROM Cartoon WHERE Written_by = \"Joseph Kuhr\"", "error": null}
+{"id": "dev-00590", "outcome": "correct", "sql": "SELECT count(*) FROM Cartoon WHERE Written_by = \"Joseph Kuhr\"", "error": null}
+{"id": "dev-00591", "outcome": "correct", "sql": "SELECT title , directed_by FROM cartoon ORDER BY original_air_date", "error": null}
+{"id": "dev-00592", "outcome": "correct", "sql": "SELECT Title , Directed_by FROM Cartoon ORDER BY Original_air_date", "error": null}
+{"id": "dev-00593", "outcome": "correct", "sql": "SELECT title FROM cartoon WHERE directed_by = \"Ben Jones\" OR directed_by = \"Brandon Vietti\"", "error": null}
+{"id": "dev-00594", "outcome": "correct", "sql": "SELECT title FROM cartoon WHERE directed_by = \"Ben Jones\" OR directed_by = \"Brandon Vietti\"", "error": null}
+{"id": "dev-00595", "outcome": "correct", "sql": "SELECT country , count(*) FROM TV_channel GROUP BY country ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00596", "outcome": "correct", "sql": "SELECT country , count(*) FROM TV_channel GROUP BY country ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00597", "outcome": "correct", "sql": "SELECT count(DISTINCT series_name) , count(DISTINCT content) FROM TV_Channel", "error": null}
+{"id": "dev-00598", "outcome": "correct", "sql": "SELECT count(DISTINCT series_name) , count(DISTINCT Content) FROM TV_Channel", "error": null}
+{"id": "dev-00599", "outcome": "correct", "sql": "SELECT content FROM TV_channel WHERE series_name = \"Sky Radio\"", "error": null}
+{"id": "dev-00600", "outcome": "correct", "sql": "SELECT content FROM TV_channel WHERE series_name = 'Sky Radio'", "error": null}
+{"id": "dev-00601", "outcome": "correct", "sql": "SELECT Package_Option FROM TV_Channel WHERE series_name = \"Sky Radio\"", "error": null}
+{"id": "dev-00602", "outcome": "correct", "sql": "SELECT Package_Option FROM TV_Channel WHERE series_name = \"Sky Radio\"", "error": null}
+{"id": "dev-00603", "outcome": "correct", "sql": "SELECT count(*) FROM TV_channel WHERE Language = \"English\"", "error": null}
+{"id": "dev-00604", "outcome": "correct", "sql": "SELECT count(*) FROM TV_channel WHERE Language = \"English\"", "error": null}
+{"id": "dev-00605", "outcome": "correct", "sql": "SELECT Language , COUNT(*) FROM TV_Channel GROUP BY Language ORDER BY COUNT(*) ASC LIMIT 1", "error": null}
+{"id": "dev-00606", "outcome": "correct", "sql": "SELECT Language , count(*) FROM TV_Channel GROUP BY Language ORDER BY count(*) ASC LIMIT 1", "error": null}
+{"id": "dev-00607", "outcome": "correct", "sql": "SELECT Language , COUNT(*) FROM TV_Channel GROUP BY Language", "error": null}
+{"id": "dev-00608", "outcome": "correct", "sql": "SELECT Language , count(*) FROM TV_Channel GROUP BY Language", "error": null}
+{"id": "dev-00609", "outcome": "correct", "sql": "SELECT T1.series_name FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.channel WHERE T2.Title = \"The Rise of the Blue Beetle!\"", "error": null}
+{"id": "dev-00610", "outcome": "wrong_result", "sql": "SELECT T1.series_name FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.channel WHERE T2.title = \"The Rise of the Blue Beetle\"", "error": null}
+{"id": "dev-00611", "outcome": "correct", "sql": "SELECT T2.Title FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T1.series_name = \"Sky Radio\"", "error": null}
+{"id": "dev-00612", "outcome": "correct", "sql": "SELECT T2.Title FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T1.series_name = \"Sky Radio\"", "error": null}
+{"id": "dev-00613", "outcome": "correct", "sql": "SELECT Episode FROM TV_series ORDER BY Rating", "error": null}
+{"id": "dev-00614", "outcome": "correct", "sql": "SELECT Episode FROM TV_series ORDER BY Rating", "error": null}
+{"id": "dev-00615", "outcome": "correct", "sql": "SELECT Episode , Rating FROM TV_series ORDER BY Rating DESC LIMIT 3", "error": null}
+{"id": "dev-00616", "outcome": "correct", "sql": "SELECT Episode , Rating FROM TV_series ORDER BY Rating DESC LIMIT 3", "error": null}
+{"id": "dev-00617", "outcome": "correct", "sql": "SELECT min(Share) , max(Share) FROM TV_series", "error": null}
+{"id": "dev-00618", "outcome": "correct", "sql": "SELECT max(Share) , min(Share) FROM TV_series", "error": null}
+{"id": "dev-00619", "outcome": "correct", "sql": "SELECT Air_Date FROM TV_series WHERE Episode = \"A Love of a Lifetime\"", "error": null}
+{"id": "dev-00620", "outcome": "correct", "sql": "SELECT Air_Date FROM TV_series WHERE Episode = \"A Love of a Lifetime\"", "error": null}
+{"id": "dev-00621", "outcome": "correct", "sql": "SELECT Weekly_Rank FROM TV_series WHERE Episode = \"A Love of a Lifetime\"", "error": null}
+{"id": "dev-00622", "outcome": "correct", "sql": "SELECT Weekly_Rank FROM TV_series WHERE Episode = \"A Love of a Lifetime\"", "error": null}
+{"id": "dev-00623", "outcome": "correct", "sql": "SELECT T1.series_name FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel WHERE T2.Episode = \"A Love of a Lifetime\"", "error": null}
+{"id": "dev-00624", "outcome": "correct", "sql": "SELECT T2.series_name FROM TV_series AS T1 JOIN TV_Channel AS T2 ON T1.channel = T2.id WHERE T1.Episode = \"A Love of a Lifetime\"", "error": null}
+{"id": "dev-00625", "outcome": "correct", "sql": "SELECT T2.Episode FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel WHERE T1.series_name = \"Sky Radio\"", "error": null}
+{"id": "dev-00626", "outcome": "correct", "sql": "SELECT T1.Episode FROM TV_series AS T1 JOIN TV_Channel AS T2 ON T1.Channel = T2.id WHERE T2.series_name = \"Sky Radio\"", "error": null}
+{"id": "dev-00627", "outcome": "correct", "sql": "SELECT directed_by , count(*) FROM Cartoon GROUP BY directed_by", "error": null}
+{"id": "dev-00628", "outcome": "correct", "sql": "SELECT directed_by , count(*) FROM Cartoon GROUP BY directed_by", "error": null}
+{"id": "dev-00629", "outcome": "correct", "sql": "SELECT production_code , channel FROM cartoon ORDER BY original_air_date DESC LIMIT 1", "error": null}
+{"id": "dev-00630", "outcome": "correct", "sql": "SELECT production_code , channel FROM cartoon ORDER BY original_air_date DESC LIMIT 1", "error": null}
+{"id": "dev-00631", "outcome": "wrong_result", "sql": "SELECT package_option , series_name FROM TV_channel WHERE Hight_definition_TV = 'Yes'", "error": null}
+{"id": "dev-00632", "outcome": "sql_error", "sql": "SELECT T1.Package_Option , T2.series_name FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel WHERE T1.Hight_definition_TV = 'Yes'", "error": "no such column: T2.series_name"}
+{"id": "dev-00633", "outcome": "correct", "sql": "SELECT T1.Country FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T2.Written_by = \"Todd Casey\"", "error": null}
+{"id": "dev-00634", "outcome": "correct", "sql": "SELECT T1.Country FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T2.Written_by = \"Todd Casey\"", "error": null}
+{"id": "dev-00635", "outcome": "wrong_result", "sql": "SELECT country FROM TV_channel WHERE id NOT IN (SELECT channel FROM cartoon WHERE written_by = 'Todd Casey')", "error": null}
+{"id": "dev-00636", "outcome": "wrong_result", "sql": "SELECT country FROM TV_channel WHERE id NOT IN (SELECT channel FROM cartoon WHERE written_by = 'Todd Casey')", "error": null}
+{"id": "dev-00637", "outcome": "wrong_result", "sql": "SELECT T1.series_name , T1.country FROM TV_channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.channel WHERE T2.directed_by = \"Ben Jones\" AND T2.directed_by = \"Michael Chang\"", "error": null}
+{"id": "dev-00638", "outcome": "correct", "sql": "SELECT T1.series_name , T1.Country FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.channel WHERE T2.directed_by = 'Ben Jones' INTERSECT SELECT T1.series_name , T1.Country FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.channel WHERE T2.directed_by = 'Michael Chang'", "error": null}
+{"id": "dev-00639", "outcome": "correct", "sql": "SELECT Pixel_aspect_ratio_PAR , Country FROM TV_Channel WHERE Language != \"English\"", "error": null}
+{"id": "dev-00640", "outcome": "correct", "sql": "SELECT Pixel_aspect_ratio_PAR , Country FROM TV_Channel WHERE Language != \"English\"", "error": null}
+{"id": "dev-00641", "outcome": "correct", "sql": "SELECT id FROM TV_Channel GROUP BY Country HAVING count(*) > 2", "error": null}
+{"id": "dev-00642", "outcome": "wrong_result", "sql": "SELECT id FROM TV_Channel GROUP BY id HAVING count(*) > 2", "error": null}
+{"id": "dev-00643", "outcome": "correct", "sql": "SELECT id FROM TV_channel WHERE id NOT IN (SELECT channel FROM cartoon WHERE directed_by = 'Ben Jones')", "error": null}
+{"id": "dev-00644", "outcome": "correct", "sql": "SELECT id FROM TV_channel WHERE id NOT IN (SELECT channel FROM cartoon WHERE directed_by = 'Ben Jones')", "error": null}
+{"id": "dev-00645", "outcome": "correct", "sql": "SELECT package_option FROM TV_channel WHERE id NOT IN (SELECT channel FROM cartoon WHERE directed_by = 'Ben Jones')", "error": null}
+{"id": "dev-00646", "outcome": "correct", "sql": "SELECT package_option FROM TV_channel WHERE id NOT IN (SELECT channel FROM cartoon WHERE directed_by = \"Ben Jones\")", "error": null}
+{"id": "dev-00647", "outcome": "correct", "sql": "SELECT count(*) FROM poker_player", "error": null}
+{"id": "dev-00648", "outcome": "correct", "sql": "SELECT count(*) FROM poker_player", "error": null}
+{"id": "dev-00649", "outcome": "correct", "sql": "SELECT Earnings FROM poker_player ORDER BY Earnings DESC", "error": null}
+{"id": "dev-00650", "outcome": "correct", "sql": "SELECT Earnings FROM poker_player ORDER BY Earnings DESC", "error": null}
+{"id": "dev-00651", "outcome": "correct", "sql": "SELECT Final_Table_Made , Best_Finish FROM poker_player", "error": null}
+{"id": "dev-00652", "outcome": "correct", "sql": "SELECT Final_Table_Made , Best_Finish FROM poker_player", "error": null}
+{"id": "dev-00653", "outcome": "correct", "sql": "SELECT avg(Earnings) FROM poker_player", "error": null}
+{"id": "dev-00654", "outcome": "correct", "sql": "SELECT avg(Earnings) FROM poker_player", "error": null}
+{"id": "dev-00655", "outcome": "correct", "sql": "SELECT Money_Rank FROM poker_player ORDER BY Earnings DESC LIMIT 1", "error": null}
+{"id": "dev-00656", "outcome": "correct", "sql": "SELECT Money_Rank FROM poker_player ORDER BY Earnings DESC LIMIT 1", "error": null}
+{"id": "dev-00657", "outcome": "correct", "sql": "SELECT max(Final_Table_Made) FROM poker_player WHERE Earnings < 200000", "error": null}
+{"id": "dev-00658", "outcome": "correct", "sql": "SELECT max(Final_Table_Made) FROM poker_player WHERE Earnings < 200000", "error": null}
+{"id": "dev-00659", "outcome": "correct", "sql": "SELECT T2.Name FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID", "error": null}
+{"id": "dev-00660", "outcome": "correct", "sql": "SELECT T2.Name FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID", "error": null}
+{"id": "dev-00661", "outcome": "correct", "sql": "SELECT T2.Name FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID WHERE T1.Earnings > 300000", "error": null}
+{"id": "dev-00662", "outcome": "correct", "sql": "SELECT T2.Name FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID WHERE T1.Earnings > 300000", "error": null}
+{"id": "dev-00663", "outcome": "correct", "sql": "SELECT T2.Name FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T1.Final_Table_Made ASC", "error": null}
+{"id": "dev-00664", "outcome": "correct", "sql": "SELECT T2.Name FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T1.Final_Table_Made ASC", "error": null}
+{"id": "dev-00665", "outcome": "correct", "sql": "SELECT T2.Birth_Date FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T1.Earnings LIMIT 1", "error": null}
+{"id": "dev-00666", "outcome": "correct", "sql": "SELECT T2.Birth_Date FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T1.Earnings LIMIT 1", "error": null}
+{"id": "dev-00667", "outcome": "correct", "sql": "SELECT T1.Money_Rank FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T2.Height DESC LIMIT 1", "error": null}
+{"id": "dev-00668", "outcome": "correct", "sql": "SELECT T1.Money_Rank FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T2.Height DESC LIMIT 1", "error": null}
+{"id": "dev-00669", "outcome": "correct", "sql": "SELECT avg(T1.Earnings) FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID WHERE T2.Height > 200", "error": null}
+{"id": "dev-00670", "outcome": "correct", "sql": "SELECT avg(T1.Earnings) FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID WHERE T2.Height > 200", "error": null}
+{"id": "dev-00671", "outcome": "correct", "sql": "SELECT T2.Name FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T1.Earnings DESC", "error": null}
+{"id": "dev-00672", "outcome": "correct", "sql": "SELECT T2.Name FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T1.Earnings DESC", "error": null}
+{"id": "dev-00673", "outcome": "correct", "sql": "SELECT Nationality , COUNT(*) FROM people GROUP BY Nationality", "error": null}
+{"id": "dev-00674", "outcome": "correct", "sql": "SELECT Nationality , count(*) FROM people GROUP BY Nationality", "error": null}
+{"id": "dev-00675", "outcome": "correct", "sql": "SELECT Nationality FROM people GROUP BY Nationality ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00676", "outcome": "correct", "sql": "SELECT Nationality FROM people GROUP BY Nationality ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00677", "outcome": "correct", "sql": "SELECT Nationality FROM people GROUP BY Nationality HAVING COUNT(*) >= 2", "error": null}
+{"id": "dev-00678", "outcome": "correct", "sql": "SELECT Nationality FROM people GROUP BY Nationality HAVING COUNT(*) >= 2", "error": null}
+{"id": "dev-00679", "outcome": "correct", "sql": "SELECT Name , Birth_Date FROM people ORDER BY Name ASC", "error": null}
+{"id": "dev-00680", "outcome": "correct", "sql": "SELECT Name , Birth_Date FROM people ORDER BY Name ASC", "error": null}
+{"id": "dev-00681", "outcome": "correct", "sql": "SELECT Name FROM people WHERE Nationality != \"Russia\"", "error": null}
+{"id": "dev-00682", "outcome": "wrong_result", "sql": "SELECT Name FROM people WHERE Nationality != 'Russian'", "error": null}
+{"id": "dev-00683", "outcome": "correct", "sql": "SELECT Name FROM people WHERE People_ID NOT IN (SELECT People_ID FROM poker_player)", "error": null}
+{"id": "dev-00684", "outcome": "correct", "sql": "SELECT Name FROM people WHERE People_ID NOT IN (SELECT People_ID FROM poker_player)", "error": null}
+{"id": "dev-00685", "outcome": "correct", "sql": "SELECT count(DISTINCT Nationality) FROM people", "error": null}
+{"id": "dev-00686", "outcome": "correct", "sql": "SELECT count(DISTINCT Nationality) FROM people", "error": null}
+{"id": "dev-00687", "outcome": "wrong_result", "sql": "SELECT count(DISTINCT state) FROM area_code_state", "error": null}
+{"id": "dev-00688", "outcome": "correct", "sql": "SELECT contestant_number , contestant_name FROM CONTESTANTS ORDER BY contestant_name DESC", "error": null}
+{"id": "dev-00689", "outcome": "correct", "sql": "SELECT vote_id , phone_number , state FROM VOTES", "error": null}
+{"id": "dev-00690", "outcome": "correct", "sql": "SELECT max(area_code) , min(area_code) FROM area_code_state", "error": null}
+{"id": "dev-00691", "outcome": "correct", "sql": "SELECT max(created) FROM votes WHERE state = 'CA'", "error": null}
+{"id": "dev-00692", "outcome": "correct", "sql": "SELECT contestant_name FROM CONTESTANTS WHERE contestant_name != 'Jessie Alloway'", "error": null}
+{"id": "dev-00693", "outcome": "correct", "sql": "SELECT DISTINCT state , created FROM VOTES", "error": null}
+{"id": "dev-00694", "outcome": "correct", "sql": "SELECT T1.contestant_number , T1.contestant_name FROM CONTESTANTS AS T1 JOIN VOTES AS T2 ON T1.contestant_number = T2.contestant_number GROUP BY T1.contestant_number HAVING count(*) >= 2", "error": null}
+{"id": "dev-00695", "outcome": "correct", "sql": "SELECT T1.contestant_number , T1.contestant_name FROM CONTESTANTS AS T1 JOIN VOTES AS T2 ON T1.contestant_number = T2.contestant_number GROUP BY T1.contestant_number ORDER BY count(*) ASC LIMIT 1", "error": null}
+{"id": "dev-00696", "outcome": "correct", "sql": "SELECT count(*) FROM votes WHERE state = 'NY' OR state = 'CA'", "error": null}
+{"id": "dev-00697", "outcome": "correct", "sql": "SELECT count(*) FROM CONTESTANTS WHERE contestant_number NOT IN (SELECT contestant_number FROM VOTES)", "error": null}
+{"id": "dev-00698", "outcome": "correct", "sql": "SELECT T1.area_code FROM area_code_state AS T1 JOIN votes AS T2 ON T1.state = T2.state GROUP BY T1.area_code ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00699", "outcome": "correct", "sql": "SELECT T1.created , T1.state , T1.phone_number FROM VOTES AS T1 JOIN CONTESTANTS AS T2 ON T1.contestant_number = T2.contestant_number WHERE T2.contestant_name = 'Tabatha Gehling'", "error": null}
+{"id": "dev-00700", "outcome": "correct", "sql": "SELECT T1.area_code FROM area_code_state AS T1 JOIN votes AS T2 ON T1.state = T2.state JOIN contestants AS T3 ON T2.contestant_number = T3.contestant_number WHERE T3.contestant_name = 'Tabatha Gehling' INTERSECT SELECT T1.area_code FROM area_code_state AS T1 JOIN votes AS T2 ON T1.state = T2.state JOIN contestants AS T3 ON T2.contestant_number = T3.contestant_number WHERE T3.contestant_name = 'Kelly Clauss'", "error": null}
+{"id": "dev-00701", "outcome": "correct", "sql": "SELECT contestant_name FROM CONTESTANTS WHERE contestant_name LIKE '%Al%'", "error": null}
+{"id": "dev-00702", "outcome": "correct", "sql": "SELECT name FROM country WHERE IndepYear > 1950", "error": null}
+{"id": "dev-00703", "outcome": "correct", "sql": "SELECT name FROM country WHERE IndepYear > 1950", "error": null}
+{"id": "dev-00704", "outcome": "correct", "sql": "SELECT count(*) FROM country WHERE governmentform = 'Republic'", "error": null}
+{"id": "dev-00705", "outcome": "correct", "sql": "SELECT count(*) FROM country WHERE governmentform = 'Republic'", "error": null}
+{"id": "dev-00706", "outcome": "correct", "sql": "SELECT sum(surfacearea) FROM country WHERE region = 'Caribbean'", "error": null}
+{"id": "dev-00707", "outcome": "correct", "sql": "SELECT sum(surfacearea) FROM country WHERE region = 'Caribbean'", "error": null}
+{"id": "dev-00708", "outcome": "correct", "sql": "SELECT continent FROM country WHERE name = 'Anguilla'", "error": null}
+{"id": "dev-00709", "outcome": "wrong_result", "sql": "SELECT T2.Continent FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T1.Name = 'Anguilla'", "error": null}
+{"id": "dev-00710", "outcome": "wrong_result", "sql": "SELECT district FROM city WHERE name = 'Kabul'", "error": null}
+{"id": "dev-00711", "outcome": "wrong_result", "sql": "SELECT region FROM country WHERE name = 'Kabul'", "error": null}
+{"id": "dev-00712", "outcome": "wrong_result", "sql": "SELECT T1.Language FROM countrylanguage AS T1 JOIN city AS T2 ON T1.CountryCode = T2.CountryCode WHERE T2.Name = 'Aruba' ORDER BY T1.Percentage DESC LIMIT 1", "error": null}
+{"id": "dev-00713", "outcome": "correct", "sql": "SELECT T1.Language FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.Name = 'Aruba' ORDER BY T1.Percentage DESC LIMIT 1", "error": null}
+{"id": "dev-00714", "outcome": "correct", "sql": "SELECT Population , LifeExpectancy FROM country WHERE Name = 'Brazil'", "error": null}
+{"id": "dev-00715", "outcome": "correct", "sql": "SELECT Population , LifeExpectancy FROM country WHERE Name = 'Brazil'", "error": null}
+{"id": "dev-00716", "outcome": "correct", "sql": "SELECT region , population FROM country WHERE name = 'Angola'", "error": null}
+{"id": "dev-00717", "outcome": "correct", "sql": "SELECT region , population FROM country WHERE name = 'Angola'", "error": null}
+{"id": "dev-00718", "outcome": "correct", "sql": "SELECT avg(LifeExpectancy) FROM country WHERE Region = 'Central Africa'", "error": null}
+{"id": "dev-00719", "outcome": "wrong_result", "sql": "SELECT avg(T1.LifeExpectancy) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Region = 'Central Africa'", "error": null}
+{"id": "dev-00720", "outcome": "correct", "sql": "SELECT name FROM country WHERE lifeexpectancy = (SELECT min(lifeexpectancy) FROM country WHERE continent = 'Asia')", "error": null}
+{"id": "dev-00721", "outcome": "wrong_result", "sql": "SELECT name FROM country WHERE region = 'Asia' ORDER BY lifeexpectancy LIMIT 1", "error": null}
+{"id": "dev-00722", "outcome": "wrong_result", "sql": "SELECT sum(T1.population) , max(T1.GNP) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Continent = 'Asia'", "error": null}
+{"id": "dev-00723", "outcome": "wrong_result", "sql": "SELECT sum(T1.population) , max(T2.GNP) FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.continent = 'Asia'", "error": null}
+{"id": "dev-00724", "outcome": "wrong_result", "sql": "SELECT avg(T1.LifeExpectancy) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Continent = \"Africa\" AND T2.IsOfficial = \"yes\"", "error": null}
+{"id": "dev-00725", "outcome": "wrong_result", "sql": "SELECT avg(T1.LifeExpectancy) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Continent = 'Africa' AND T2.IsOfficial = 'yes'", "error": null}
+{"id": "dev-00726", "outcome": "correct", "sql": "SELECT sum(surfacearea) FROM country WHERE continent = 'Asia' OR continent = 'Europe'", "error": null}
+{"id": "dev-00727", "outcome": "wrong_result", "sql": "SELECT sum(surfacearea) FROM country WHERE region = 'Asia' OR region = 'Europe'", "error": null}
+{"id": "dev-00728", "outcome": "correct", "sql": "SELECT sum(T1.population) FROM city AS T1 JOIN country AS T2 ON T1.countrycode = T2.code WHERE T2.name = 'Netherlands' AND T1.district = 'Gelderland'", "error": null}
+{"id": "dev-00729", "outcome": "correct", "sql": "SELECT sum(T1.population) FROM city AS T1 JOIN country AS T2 ON T1.countrycode = T2.code WHERE T2.name = 'Netherlands' AND T1.district = 'Gelderland'", "error": null}
+{"id": "dev-00730", "outcome": "wrong_result", "sql": "SELECT avg(GNP) , sum(Population) FROM country WHERE GovernmentForm = 'United States'", "error": null}
+{"id": "dev-00731", "outcome": "wrong_result", "sql": "SELECT avg(GNP) , sum(Population) FROM country WHERE IndepYear = 1952", "error": null}
+{"id": "dev-00732", "outcome": "correct", "sql": "SELECT count(DISTINCT Language) FROM countrylanguage", "error": null}
+{"id": "dev-00733", "outcome": "correct", "sql": "SELECT count(DISTINCT Language) FROM countrylanguage", "error": null}
+{"id": "dev-00734", "outcome": "wrong_result", "sql": "SELECT count(DISTINCT governmentform) FROM country WHERE region = 'Africa'", "error": null}
+{"id": "dev-00735", "outcome": "wrong_result", "sql": "SELECT count(DISTINCT governmentform) FROM country WHERE region = 'Africa'", "error": null}
+{"id": "dev-00736", "outcome": "sql_error", "sql": "SELECT count(*) FROM countrylanguage WHERE countrycode = (SELECT code FROM city WHERE name = 'Aruba')", "error": "no such column: code"}
+{"id": "dev-00737", "outcome": "sql_error", "sql": "SELECT count(*) FROM countrylanguage WHERE countrycode = (SELECT code FROM city WHERE name = 'Aruba')", "error": "no such column: code"}
+{"id": "dev-00738", "outcome": "wrong_result", "sql": "SELECT count(*) FROM countrylanguage WHERE countrycode = 'AFG' AND isofficial = 'yes'", "error": null}
+{"id": "dev-00739", "outcome": "correct", "sql": "SELECT count(*) FROM countrylanguage WHERE countrycode = 'AFG' AND isofficial = 'T'", "error": null}
+{"id": "dev-00740", "outcome": "correct", "sql": "SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T1.name ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00741", "outcome": "wrong_result", "sql": "SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T1.name ORDER BY sum(T2.percentage) DESC LIMIT 1", "error": null}
+{"id": "dev-00742", "outcome": "correct", "sql": "SELECT T1.Continent FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode GROUP BY T1.Continent ORDER BY sum(T2.Percentage) DESC LIMIT 1", "error": null}
+{"id": "dev-00743", "outcome": "correct", "sql": "SELECT T1.Continent FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode GROUP BY T1.Continent ORDER BY sum(T2.Percentage) DESC LIMIT 1", "error": null}
+{"id": "dev-00744", "outcome": "wrong_result", "sql": "SELECT count(*) FROM countrylanguage WHERE language = 'English' INTERSECT SELECT count(*) FROM countrylanguage WHERE language = 'Dutch'", "error": null}
+{"id": "dev-00745", "outcome": "wrong_result", "sql": "SELECT count(*) FROM countrylanguage WHERE Language = 'English' INTERSECT SELECT count(*) FROM countrylanguage WHERE Language = 'Dutch'", "error": null}
+{"id": "dev-00746", "outcome": "correct", "sql": "SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' INTERSECT SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'French'", "error": null}
+{"id": "dev-00747", "outcome": "correct", "sql": "SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' INTERSECT SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'French'", "error": null}
+{"id": "dev-00748", "outcome": "wrong_result", "sql": "SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' INTERSECT SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'French'", "error": null}
+{"id": "dev-00749", "outcome": "wrong_result", "sql": "SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' INTERSECT SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'French'", "error": null}
+{"id": "dev-00750", "outcome": "correct", "sql": "SELECT count(DISTINCT T1.continent) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'Chinese'", "error": null}
+{"id": "dev-00751", "outcome": "correct", "sql": "SELECT count(DISTINCT T1.continent) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'Chinese'", "error": null}
+{"id": "dev-00752", "outcome": "wrong_result", "sql": "SELECT T1.Region FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' OR T2.Language = 'Dutch'", "error": null}
+{"id": "dev-00753", "outcome": "wrong_result", "sql": "SELECT T1.Region FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'Dutch' OR T2.Language = 'English'", "error": null}
+{"id": "dev-00754", "outcome": "wrong_result", "sql": "SELECT DISTINCT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' OR T2.language = 'Dutch'", "error": null}
+{"id": "dev-00755", "outcome": "wrong_result", "sql": "SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' OR T2.Language = 'Dutch'", "error": null}
+{"id": "dev-00756", "outcome": "wrong_result", "sql": "SELECT T1.Language FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.Continent = 'Asia' ORDER BY T1.Percentage DESC LIMIT 1", "error": null}
+{"id": "dev-00757", "outcome": "wrong_result", "sql": "SELECT T1.Language FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.Region = 'Asia' GROUP BY T1.Language ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00758", "outcome": "wrong_result", "sql": "SELECT T1.Language FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.GovernmentForm = 'republic' GROUP BY T1.Language HAVING COUNT(*) = 1", "error": null}
+{"id": "dev-00759", "outcome": "correct", "sql": "SELECT T1.Language FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.GovernmentForm = 'Republic' GROUP BY T1.Language HAVING COUNT(*) = 1", "error": null}
+{"id": "dev-00760", "outcome": "wrong_result", "sql": "SELECT T1.Name FROM city AS T1 JOIN countrylanguage AS T2 ON T1.CountryCode = T2.CountryCode WHERE T2.Language = 'English' ORDER BY T1.Population DESC LIMIT 1", "error": null}
+{"id": "dev-00761", "outcome": "wrong_result", "sql": "SELECT T1.Name FROM city AS T1 JOIN countrylanguage AS T2 ON T1.CountryCode = T2.CountryCode WHERE T2.Language = 'English' ORDER BY T1.Population DESC LIMIT 1", "error": null}
+{"id": "dev-00762", "outcome": "correct", "sql": "SELECT name , population , LifeExpectancy FROM country WHERE continent = 'Asia' ORDER BY SurfaceArea DESC LIMIT 1", "error": null}
+{"id": "dev-00763", "outcome": "correct", "sql": "SELECT name , population , lifeexpectancy FROM country WHERE continent = 'Asia' ORDER BY surfacearea DESC LIMIT 1", "error": null}
+{"id": "dev-00764", "outcome": "wrong_result", "sql": "SELECT avg(T1.LifeExpectancy) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language != 'English'", "error": null}
+{"id": "dev-00765", "outcome": "wrong_result", "sql": "SELECT avg(T1.lifeexpectancy) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language != 'english'", "error": null}
+{"id": "dev-00766", "outcome": "sql_error", "sql": "SELECT sum(T1.population) FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.EnglishName != 'United States'", "error": "no such column: T2.EnglishName"}
+{"id": "dev-00767", "outcome": "wrong_result", "sql": "SELECT sum(population) FROM country WHERE code NOT IN (SELECT countrycode FROM countrylanguage WHERE language = 'english')", "error": null}
+{"id": "dev-00768", "outcome": "correct", "sql": "SELECT T1.Language FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.HeadOfState = 'Beatrix' AND T1.IsOfficial = 'T'", "error": null}
+{"id": "dev-00769", "outcome": "correct", "sql": "SELECT T1.Language FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.HeadOfState = 'Beatrix' AND T1.IsOfficial = 'T'", "error": null}
+{"id": "dev-00770", "outcome": "wrong_result", "sql": "SELECT count(DISTINCT T1.Language) FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.IndepYear < 1930", "error": null}
+{"id": "dev-00771", "outcome": "wrong_result", "sql": "SELECT count(DISTINCT T1.Language) FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T2.IndepYear < 1930", "error": null}
+{"id": "dev-00772", "outcome": "wrong_result", "sql": "SELECT name FROM country WHERE surfacearea > (SELECT max(surfacearea) FROM country WHERE continent = 'Europe')", "error": null}
+{"id": "dev-00773", "outcome": "wrong_result", "sql": "SELECT name FROM country WHERE surfacearea > (SELECT max(surfacearea) FROM country WHERE region = 'Europe')", "error": null}
+{"id": "dev-00774", "outcome": "wrong_result", "sql": "SELECT name FROM country WHERE continent = 'Africa' AND population < (SELECT min(population) FROM country WHERE continent = 'Asia')", "error": null}
+{"id": "dev-00775", "outcome": "wrong_result", "sql": "SELECT name FROM country WHERE continent = 'Africa' AND population < (SELECT max(population) FROM country WHERE continent = 'Asia')", "error": null}
+{"id": "dev-00776", "outcome": "correct", "sql": "SELECT name FROM country WHERE continent = 'Asia' AND population > (SELECT max(population) FROM country WHERE continent = 'Africa')", "error": null}
+{"id": "dev-00777", "outcome": "wrong_result", "sql": "SELECT name FROM country WHERE continent = 'Asia' AND population > (SELECT max(population) FROM country WHERE continent = 'Africa')", "error": null}
+{"id": "dev-00778", "outcome": "wrong_result", "sql": "SELECT code FROM country WHERE code NOT IN (SELECT countrycode FROM countrylanguage WHERE language = 'english')", "error": null}
+{"id": "dev-00779", "outcome": "wrong_result", "sql": "SELECT code FROM country WHERE code NOT IN (SELECT countrycode FROM countrylanguage WHERE language = 'english')", "error": null}
+{"id": "dev-00780", "outcome": "sql_error", "sql": "SELECT code FROM countrylanguage WHERE language != 'english'", "error": "no such column: code"}
+{"id": "dev-00781", "outcome": "correct", "sql": "SELECT DISTINCT CountryCode FROM countrylanguage WHERE Language != 'English'", "error": null}
+{"id": "dev-00782", "outcome": "sql_error", "sql": "SELECT code FROM country WHERE governmentform != 'Republic' EXCEPT SELECT code FROM countrylanguage WHERE language = 'english'", "error": "no such column: code"}
+{"id": "dev-00783", "outcome": "sql_error", "sql": "SELECT code FROM country WHERE governmentform != 'Republic' EXCEPT SELECT code FROM countrylanguage WHERE language = 'english'", "error": "no such column: code"}
+{"id": "dev-00784", "outcome": "wrong_result", "sql": "SELECT name FROM city WHERE countrycode IN (SELECT code FROM country WHERE continent = 'Europe') AND name NOT IN (SELECT T1.name FROM city AS T1 JOIN countrylanguage AS T2 ON T1.countrycode = T2.countrycode WHERE T2.language = 'english')", "error": null}
+{"id": "dev-00785", "outcome": "sql_error", "sql": "SELECT name FROM city WHERE countrycode IN (SELECT code FROM country WHERE continent = 'Europe') AND language != 'english'", "error": "no such column: language"}
+{"id": "dev-00786", "outcome": "wrong_result", "sql": "SELECT DISTINCT T1.Name FROM city AS T1 JOIN countrylanguage AS T2 ON T1.CountryCode = T2.CountryCode WHERE T2.Language = 'Chinese' AND T2.IsOfficial = 'T' AND T1.CountryCode IN (SELECT Code FROM country WHERE Continent = 'Asia')", "error": null}
+{"id": "dev-00787", "outcome": "wrong_result", "sql": "SELECT DISTINCT T1.Name FROM city AS T1 JOIN countrylanguage AS T2 ON T1.CountryCode = T2.CountryCode WHERE T2.Language = 'Chinese' AND T1.District = 'Asia'", "error": null}
+{"id": "dev-00788", "outcome": "correct", "sql": "SELECT name , IndepYear , SurfaceArea FROM country ORDER BY Population LIMIT 1", "error": null}
+{"id": "dev-00789", "outcome": "correct", "sql": "SELECT name , IndepYear , SurfaceArea FROM country ORDER BY Population LIMIT 1", "error": null}
+{"id": "dev-00790", "outcome": "correct", "sql": "SELECT Population , Name , HeadOfState FROM country ORDER BY SurfaceArea DESC LIMIT 1", "error": null}
+{"id": "dev-00791", "outcome": "wrong_result", "sql": "SELECT name , population , governmentform FROM country ORDER BY surfacearea DESC LIMIT 1", "error": null}
+{"id": "dev-00792", "outcome": "correct", "sql": "SELECT T1.name , count(*) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T1.name HAVING count(*) >= 3", "error": null}
+{"id": "dev-00793", "outcome": "correct", "sql": "SELECT T1.name , count(*) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T1.name HAVING count(*) > 2", "error": null}
+{"id": "dev-00794", "outcome": "correct", "sql": "SELECT count(*) , district FROM city WHERE population > (SELECT avg(population) FROM city) GROUP BY district", "error": null}
+{"id": "dev-00795", "outcome": "correct", "sql": "SELECT count(*) , district FROM city WHERE population > (SELECT avg(population) FROM city) GROUP BY district", "error": null}
+{"id": "dev-00796", "outcome": "wrong_result", "sql": "SELECT T1.GovernmentForm , sum(T2.Population) FROM country AS T1 JOIN city AS T2 ON T1.Code = T2.CountryCode GROUP BY T1.GovernmentForm HAVING avg(T2.Population) > 72", "error": null}
+{"id": "dev-00797", "outcome": "wrong_result", "sql": "SELECT governmentform , sum(population) FROM country WHERE lifeexpectancy > 72 GROUP BY governmentform", "error": null}
+{"id": "dev-00798", "outcome": "correct", "sql": "SELECT avg(LifeExpectancy) , sum(Population) , continent FROM country GROUP BY continent HAVING avg(LifeExpectancy) < 72", "error": null}
+{"id": "dev-00799", "outcome": "correct", "sql": "SELECT continent , sum(population) , avg(lifeExpectancy) FROM country GROUP BY continent HAVING avg(lifeExpectancy) < 72", "error": null}
+{"id": "dev-00800", "outcome": "correct", "sql": "SELECT name , surfacearea FROM country ORDER BY surfacearea DESC LIMIT 5", "error": null}
+{"id": "dev-00801", "outcome": "wrong_result", "sql": "SELECT name , surfacearea FROM country ORDER BY population DESC LIMIT 5", "error": null}
+{"id": "dev-00802", "outcome": "correct", "sql": "SELECT name FROM country ORDER BY population DESC LIMIT 3", "error": null}
+{"id": "dev-00803", "outcome": "wrong_result", "sql": "SELECT name FROM city ORDER BY population DESC LIMIT 3", "error": null}
+{"id": "dev-00804", "outcome": "correct", "sql": "SELECT name FROM country ORDER BY population LIMIT 3", "error": null}
+{"id": "dev-00805", "outcome": "correct", "sql": "SELECT name FROM country ORDER BY population ASC LIMIT 3", "error": null}
+{"id": "dev-00806", "outcome": "wrong_result", "sql": "SELECT count(*) FROM country WHERE region = 'Asia'", "error": null}
+{"id": "dev-00807", "outcome": "wrong_result", "sql": "SELECT count(*) FROM country WHERE region = 'Asia'", "error": null}
+{"id": "dev-00808", "outcome": "wrong_result", "sql": "SELECT name FROM country WHERE continent = 'Europe' AND population > 80000", "error": null}
+{"id": "dev-00809", "outcome": "correct", "sql": "SELECT name FROM country WHERE population = 80000 AND continent = 'Europe'", "error": null}
+{"id": "dev-00810", "outcome": "wrong_result", "sql": "SELECT sum(population) , avg(surfacearea) FROM country WHERE continent = 'North America' AND surfacearea > 3000", "error": null}
+{"id": "dev-00811", "outcome": "wrong_result", "sql": "SELECT sum(T1.population) , avg(T1.SurfaceArea) FROM country AS T1 JOIN city AS T2 ON T1.Code = T2.CountryCode WHERE T1.Continent = 'North America' AND T1.SurfaceArea > 3000", "error": null}
+{"id": "dev-00812", "outcome": "correct", "sql": "SELECT name FROM city WHERE population BETWEEN 160000 AND 900000", "error": null}
+{"id": "dev-00813", "outcome": "correct", "sql": "SELECT Name FROM city WHERE Population BETWEEN 160000 AND 900000", "error": null}
+{"id": "dev-00814", "outcome": "correct", "sql": "SELECT Language FROM countrylanguage GROUP BY Language ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00815", "outcome": "correct", "sql": "SELECT Language FROM countrylanguage GROUP BY Language ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00816", "outcome": "wrong_result", "sql": "SELECT T1.Language FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code ORDER BY T1.Percentage DESC LIMIT 1", "error": null}
+{"id": "dev-00817", "outcome": "wrong_result", "sql": "SELECT CountryCode , Language FROM countrylanguage ORDER BY Percentage DESC LIMIT 1", "error": null}
+{"id": "dev-00818", "outcome": "wrong_result", "sql": "SELECT count(*) FROM countrylanguage WHERE Language = \"Spanish\" ORDER BY Percentage DESC LIMIT 1", "error": null}
+{"id": "dev-00819", "outcome": "wrong_result", "sql": "SELECT count(*) FROM countrylanguage WHERE Language = \"Spanish\"", "error": null}
+{"id": "dev-00820", "outcome": "wrong_result", "sql": "SELECT CountryCode FROM countrylanguage WHERE Language = \"Spanish\" ORDER BY Percentage DESC LIMIT 1", "error": null}
+{"id": "dev-00821", "outcome": "wrong_result", "sql": "SELECT T1.code FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'Spanish'", "error": null}
+{"id": "dev-00822", "outcome": "correct", "sql": "SELECT count(*) FROM conductor", "error": null}
+{"id": "dev-00823", "outcome": "correct", "sql": "SELECT count(*) FROM conductor", "error": null}
+{"id": "dev-00824", "outcome": "correct", "sql": "SELECT Name FROM conductor ORDER BY Age ASC", "error": null}
+{"id": "dev-00825", "outcome": "correct", "sql": "SELECT Name FROM conductor ORDER BY Age", "error": null}
+{"id": "dev-00826", "outcome": "correct", "sql": "SELECT Name FROM conductor WHERE Nationality != \"USA\"", "error": null}
+{"id": "dev-00827", "outcome": "correct", "sql": "SELECT Name FROM conductor WHERE Nationality != \"USA\"", "error": null}
+{"id": "dev-00828", "outcome": "correct", "sql": "SELECT Record_Company FROM orchestra ORDER BY Year_of_Founded DESC", "error": null}
+{"id": "dev-00829", "outcome": "correct", "sql": "SELECT Record_Company FROM orchestra ORDER BY Year_of_Founded DESC", "error": null}
+{"id": "dev-00830", "outcome": "correct", "sql": "SELECT avg(Attendance) FROM show", "error": null}
+{"id": "dev-00831", "outcome": "correct", "sql": "SELECT avg(Attendance) FROM show", "error": null}
+{"id": "dev-00832", "outcome": "correct", "sql": "SELECT max(Share) , min(Share) FROM performance WHERE TYPE != \"Live final\"", "error": null}
+{"id": "dev-00833", "outcome": "correct", "sql": "SELECT max(Share) , min(Share) FROM performance WHERE TYPE != \"Live final\"", "error": null}
+{"id": "dev-00834", "outcome": "correct", "sql": "SELECT count(DISTINCT Nationality) FROM conductor", "error": null}
+{"id": "dev-00835", "outcome": "correct", "sql": "SELECT count(DISTINCT Nationality) FROM conductor", "error": null}
+{"id": "dev-00836", "outcome": "correct", "sql": "SELECT Name FROM conductor ORDER BY YEAR_OF_WORK DESC", "error": null}
+{"id": "dev-00837", "outcome": "correct", "sql": "SELECT Name FROM conductor ORDER BY YEAR_OF_WORK DESC", "error": null}
+{"id": "dev-00838", "outcome": "correct", "sql": "SELECT name FROM conductor ORDER BY year_of_work DESC LIMIT 1", "error": null}
+{"id": "dev-00839", "outcome": "correct", "sql": "SELECT name FROM conductor ORDER BY year_of_work DESC LIMIT 1", "error": null}
+{"id": "dev-00840", "outcome": "correct", "sql": "SELECT T2.Name , T1.Orchestra FROM orchestra AS T1 JOIN conductor AS T2 ON T1.Conductor_ID = T2.Conductor_ID", "error": null}
+{"id": "dev-00841", "outcome": "correct", "sql": "SELECT T2.Name , T1.Orchestra FROM orchestra AS T1 JOIN conductor AS T2 ON T1.Conductor_ID = T2.Conductor_ID", "error": null}
+{"id": "dev-00842", "outcome": "correct", "sql": "SELECT T1.Name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID = T2.Conductor_ID GROUP BY T1.Conductor_ID HAVING COUNT(*) > 1", "error": null}
+{"id": "dev-00843", "outcome": "correct", "sql": "SELECT T1.Name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID = T2.Conductor_ID GROUP BY T1.Conductor_ID HAVING COUNT(*) > 1", "error": null}
+{"id": "dev-00844", "outcome": "correct", "sql": "SELECT T1.Name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID = T2.Conductor_ID GROUP BY T1.Conductor_ID ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00845", "outcome": "correct", "sql": "SELECT T1.Name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID = T2.Conductor_ID GROUP BY T1.Conductor_ID ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00846", "outcome": "correct", "sql": "SELECT T1.Name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID = T2.Conductor_ID WHERE T2.Year_of_Founded > 2008", "error": null}
+{"id": "dev-00847", "outcome": "correct", "sql": "SELECT T1.Name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID = T2.Conductor_ID WHERE T2.Year_of_Founded > 2008", "error": null}
+{"id": "dev-00848", "outcome": "correct", "sql": "SELECT Record_Company , COUNT(*) FROM orchestra GROUP BY Record_Company", "error": null}
+{"id": "dev-00849", "outcome": "correct", "sql": "SELECT count(*) , Record_Company FROM orchestra GROUP BY Record_Company", "error": null}
+{"id": "dev-00850", "outcome": "correct", "sql": "SELECT Major_Record_Format FROM orchestra GROUP BY Major_Record_Format ORDER BY COUNT(*) ASC", "error": null}
+{"id": "dev-00851", "outcome": "wrong_result", "sql": "SELECT Major_Record_Format FROM orchestra GROUP BY Major_Record_Format ORDER BY COUNT(*) DESC", "error": null}
+{"id": "dev-00852", "outcome": "correct", "sql": "SELECT Record_Company FROM orchestra GROUP BY Record_Company ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00853", "outcome": "correct", "sql": "SELECT Record_Company FROM orchestra GROUP BY Record_Company ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00854", "outcome": "correct", "sql": "SELECT Orchestra FROM orchestra WHERE Orchestra_ID NOT IN (SELECT Orchestra_ID FROM performance)", "error": null}
+{"id": "dev-00855", "outcome": "correct", "sql": "SELECT Orchestra FROM orchestra WHERE Orchestra_ID NOT IN (SELECT Orchestra_ID FROM performance)", "error": null}
+{"id": "dev-00856", "outcome": "correct", "sql": "SELECT Record_Company FROM orchestra WHERE Year_of_Founded < 2003 INTERSECT SELECT Record_Company FROM orchestra WHERE Year_of_Founded > 2003", "error": null}
+{"id": "dev-00857", "outcome": "correct", "sql": "SELECT Record_Company FROM orchestra WHERE Year_of_Founded < 2003 INTERSECT SELECT Record_Company FROM orchestra WHERE Year_of_Founded > 2003", "error": null}
+{"id": "dev-00858", "outcome": "correct", "sql": "SELECT count(*) FROM orchestra WHERE Major_Record_Format = \"CD\" OR Major_Record_Format = \"DVD\"", "error": null}
+{"id": "dev-00859", "outcome": "correct", "sql": "SELECT count(*) FROM orchestra WHERE major_record_format = \"CD\" OR major_record_format = \"DVD\"", "error": null}
+{"id": "dev-00860", "outcome": "correct", "sql": "SELECT T2.Year_of_Founded FROM performance AS T1 JOIN orchestra AS T2 ON T1.Orchestra_ID = T2.Orchestra_ID GROUP BY T1.Orchestra_ID HAVING COUNT(*) > 1", "error": null}
+{"id": "dev-00861", "outcome": "correct", "sql": "SELECT T1.Year_of_Founded FROM orchestra AS T1 JOIN performance AS T2 ON T1.Orchestra_ID = T2.Orchestra_ID GROUP BY T1.Orchestra_ID HAVING COUNT(*) > 1", "error": null}
+{"id": "dev-00862", "outcome": "correct", "sql": "SELECT count(*) FROM Highschooler", "error": null}
+{"id": "dev-00863", "outcome": "correct", "sql": "SELECT count(*) FROM Highschooler", "error": null}
+{"id": "dev-00864", "outcome": "correct", "sql": "SELECT name , grade FROM Highschooler", "error": null}
+{"id": "dev-00865", "outcome": "correct", "sql": "SELECT name , grade FROM Highschooler", "error": null}
+{"id": "dev-00866", "outcome": "wrong_result", "sql": "SELECT DISTINCT grade FROM Highschooler", "error": null}
+{"id": "dev-00867", "outcome": "correct", "sql": "SELECT grade FROM Highschooler", "error": null}
+{"id": "dev-00868", "outcome": "correct", "sql": "SELECT grade FROM Highschooler WHERE name = 'Kyle'", "error": null}
+{"id": "dev-00869", "outcome": "correct", "sql": "SELECT grade FROM Highschooler WHERE name = 'Kyle'", "error": null}
+{"id": "dev-00870", "outcome": "correct", "sql": "SELECT name FROM Highschooler WHERE grade = 10", "error": null}
+{"id": "dev-00871", "outcome": "correct", "sql": "SELECT name FROM Highschooler WHERE grade = 10", "error": null}
+{"id": "dev-00872", "outcome": "correct", "sql": "SELECT id FROM highschooler WHERE name = 'Kyle'", "error": null}
+{"id": "dev-00873", "outcome": "correct", "sql": "SELECT id FROM highschooler WHERE name = 'Kyle'", "error": null}
+{"id": "dev-00874", "outcome": "correct", "sql": "SELECT count(*) FROM Highschooler WHERE grade = 9 OR grade = 10", "error": null}
+{"id": "dev-00875", "outcome": "correct", "sql": "SELECT count(*) FROM Highschooler WHERE grade = 9 OR grade = 10", "error": null}
+{"id": "dev-00876", "outcome": "correct", "sql": "SELECT grade , count(*) FROM Highschooler GROUP BY grade", "error": null}
+{"id": "dev-00877", "outcome": "correct", "sql": "SELECT grade , count(*) FROM Highschooler GROUP BY grade", "error": null}
+{"id": "dev-00878", "outcome": "correct", "sql": "SELECT grade FROM Highschooler GROUP BY grade ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00879", "outcome": "correct", "sql": "SELECT grade FROM Highschooler GROUP BY grade ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00880", "outcome": "correct", "sql": "SELECT grade FROM Highschooler GROUP BY grade HAVING count(*) >= 4", "error": null}
+{"id": "dev-00881", "outcome": "correct", "sql": "SELECT grade FROM Highschooler GROUP BY grade HAVING count(*) >= 4", "error": null}
+{"id": "dev-00882", "outcome": "correct", "sql": "SELECT student_id , count(*) FROM Friend GROUP BY student_id", "error": null}
+{"id": "dev-00883", "outcome": "correct", "sql": "SELECT student_id , count(*) FROM Friend GROUP BY student_id", "error": null}
+{"id": "dev-00884", "outcome": "correct", "sql": "SELECT T1.name , count(*) FROM highschooler AS T1 JOIN friend AS T2 ON T1.id = T2.student_id GROUP BY T1.id", "error": null}
+{"id": "dev-00885", "outcome": "correct", "sql": "SELECT T1.name , count(*) FROM highschooler AS T1 JOIN friend AS T2 ON T1.id = T2.student_id GROUP BY T1.id", "error": null}
+{"id": "dev-00886", "outcome": "correct", "sql": "SELECT T1.name FROM highschooler AS T1 JOIN friend AS T2 ON T1.id = T2.student_id GROUP BY T1.id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00887", "outcome": "correct", "sql": "SELECT T1.name FROM highschooler AS T1 JOIN friend AS T2 ON T1.id = T2.student_id GROUP BY T1.id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00888", "outcome": "correct", "sql": "SELECT T1.name FROM highschooler AS T1 JOIN friend AS T2 ON T1.id = T2.student_id GROUP BY T1.id HAVING count(*) >= 3", "error": null}
+{"id": "dev-00889", "outcome": "correct", "sql": "SELECT T1.name FROM highschooler AS T1 JOIN friend AS T2 ON T1.id = T2.student_id GROUP BY T1.id HAVING count(*) >= 3", "error": null}
+{"id": "dev-00890", "outcome": "correct", "sql": "SELECT T3.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id = T2.id JOIN Highschooler AS T3 ON T1.friend_id = T3.id WHERE T2.name = 'Kyle' AND T3.name != 'Kyle'", "error": null}
+{"id": "dev-00891", "outcome": "correct", "sql": "SELECT T3.name FROM friend AS T1 JOIN highschooler AS T2 ON T1.student_id = T2.id JOIN highschooler AS T3 ON T1.friend_id = T3.id WHERE T2.name = 'Kyle' AND T3.name != 'Kyle'", "error": null}
+{"id": "dev-00892", "outcome": "correct", "sql": "SELECT count(*) FROM Friend WHERE student_id = (SELECT id FROM highschooler WHERE name = 'Kyle')", "error": null}
+{"id": "dev-00893", "outcome": "wrong_result", "sql": "SELECT count(*) FROM Friend WHERE friend_id = (SELECT id FROM highschooler WHERE name = 'Kyle')", "error": null}
+{"id": "dev-00894", "outcome": "correct", "sql": "SELECT id FROM highschooler WHERE id NOT IN (SELECT student_id FROM friend)", "error": null}
+{"id": "dev-00895", "outcome": "correct", "sql": "SELECT id FROM highschooler WHERE id NOT IN (SELECT student_id FROM friend)", "error": null}
+{"id": "dev-00896", "outcome": "correct", "sql": "SELECT name FROM Highschooler WHERE id NOT IN (SELECT student_id FROM Friend)", "error": null}
+{"id": "dev-00897", "outcome": "correct", "sql": "SELECT name FROM Highschooler WHERE id NOT IN (SELECT student_id FROM Friend)", "error": null}
+{"id": "dev-00898", "outcome": "wrong_result", "sql": "SELECT T1.id FROM highschooler AS T1 JOIN friend AS T2 ON T1.id = T2.student_id JOIN likes AS T3 ON T1.id = T3.liked_id", "error": null}
+{"id": "dev-00899", "outcome": "wrong_result", "sql": "SELECT student_id FROM Friend INTERSECT SELECT student_id FROM Likes", "error": null}
+{"id": "dev-00900", "outcome": "correct", "sql": "SELECT DISTINCT T1.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.id = T2.student_id JOIN Likes AS T3 ON T1.id = T3.liked_id", "error": null}
+{"id": "dev-00901", "outcome": "wrong_result", "sql": "SELECT T1.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.id = T2.student_id JOIN Likes AS T3 ON T1.id = T3.liked_id", "error": null}
+{"id": "dev-00902", "outcome": "correct", "sql": "SELECT student_id , count(*) FROM Likes GROUP BY student_id", "error": null}
+{"id": "dev-00903", "outcome": "correct", "sql": "SELECT student_id , count(*) FROM Likes GROUP BY student_id", "error": null}
+{"id": "dev-00904", "outcome": "wrong_result", "sql": "SELECT T1.name , count(*) FROM highschooler AS T1 JOIN likes AS T2 ON T1.id = T2.liked_id GROUP BY T1.id", "error": null}
+{"id": "dev-00905", "outcome": "wrong_result", "sql": "SELECT T1.name , count(*) FROM highschooler AS T1 JOIN likes AS T2 ON T1.id = T2.liked_id GROUP BY T1.id", "error": null}
+{"id": "dev-00906", "outcome": "wrong_result", "sql": "SELECT T1.name FROM highschooler AS T1 JOIN likes AS T2 ON T1.id = T2.liked_id GROUP BY T2.liked_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00907", "outcome": "wrong_result", "sql": "SELECT T1.name FROM highschooler AS T1 JOIN likes AS T2 ON T1.id = T2.liked_id GROUP BY T2.liked_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00908", "outcome": "wrong_result", "sql": "SELECT T1.name FROM Highschooler AS T1 JOIN Likes AS T2 ON T1.id = T2.liked_id GROUP BY T2.liked_id HAVING count(*) >= 2", "error": null}
+{"id": "dev-00909", "outcome": "wrong_result", "sql": "SELECT T1.name FROM Highschooler AS T1 JOIN Likes AS T2 ON T1.id = T2.liked_id GROUP BY T2.liked_id HAVING count(*) >= 2", "error": null}
+{"id": "dev-00910", "outcome": "correct", "sql": "SELECT T1.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.id = T2.student_id WHERE T1.grade > 5 GROUP BY T1.id HAVING count(*) >= 2", "error": null}
+{"id": "dev-00911", "outcome": "correct", "sql": "SELECT name FROM Highschooler WHERE grade > 5 INTERSECT SELECT T1.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.id = T2.student_id GROUP BY T1.id HAVING count(*) >= 2", "error": null}
+{"id": "dev-00912", "outcome": "correct", "sql": "SELECT count(*) FROM likes AS T1 JOIN highschooler AS T2 ON T1.liked_id = T2.id WHERE T2.name = \"Kyle\"", "error": null}
+{"id": "dev-00913", "outcome": "correct", "sql": "SELECT count(*) FROM likes AS T1 JOIN highschooler AS T2 ON T1.liked_id = T2.id WHERE T2.name = \"Kyle\"", "error": null}
+{"id": "dev-00914", "outcome": "wrong_result", "sql": "SELECT avg(T1.grade) FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.id = T2.student_id", "error": null}
+{"id": "dev-00915", "outcome": "wrong_result", "sql": "SELECT avg(T1.grade) FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.id = T2.student_id", "error": null}
+{"id": "dev-00916", "outcome": "correct", "sql": "SELECT min(grade) FROM highschooler WHERE id NOT IN (SELECT student_id FROM friend)", "error": null}
+{"id": "dev-00917", "outcome": "correct", "sql": "SELECT min(grade) FROM highschooler WHERE id NOT IN (SELECT student_id FROM friend)", "error": null}
+{"id": "dev-00918", "outcome": "correct", "sql": "SELECT state FROM owners INTERSECT SELECT state FROM professionals", "error": null}
+{"id": "dev-00919", "outcome": "correct", "sql": "SELECT DISTINCT state FROM owners INTERSECT SELECT DISTINCT state FROM professionals", "error": null}
+{"id": "dev-00920", "outcome": "wrong_result", "sql": "SELECT avg(T1.age) FROM dogs AS T1 JOIN treatments AS T2 ON T1.dog_id = T2.dog_id", "error": null}
+{"id": "dev-00921", "outcome": "wrong_result", "sql": "SELECT avg(T1.age) FROM dogs AS T1 JOIN treatments AS T2 ON T1.dog_id = T2.dog_id", "error": null}
+{"id": "dev-00922", "outcome": "wrong_result", "sql": "SELECT T1.professional_id , T1.last_name , T1.cell_number FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id WHERE T1.state = \"Indiana\" GROUP BY T1.professional_id HAVING count(*) > 2", "error": null}
+{"id": "dev-00923", "outcome": "wrong_result", "sql": "SELECT T1.professional_id , T1.last_name , T1.cell_number FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id WHERE T1.state = \"Indiana\" GROUP BY T1.professional_id HAVING count(*) > 2", "error": null}
+{"id": "dev-00924", "outcome": "wrong_result", "sql": "SELECT T1.name FROM dogs AS T1 JOIN treatments AS T2 ON T1.dog_id = T2.dog_id WHERE T2.cost_of_treatment <= 1000", "error": null}
+{"id": "dev-00925", "outcome": "wrong_result", "sql": "SELECT T1.name FROM dogs AS T1 JOIN owners AS T2 ON T1.owner_id = T2.owner_id JOIN treatments AS T3 ON T1.dog_id = T3.dog_id GROUP BY T1.dog_id HAVING sum(T3.cost_of_treatment) > 1000", "error": null}
+{"id": "dev-00926", "outcome": "correct", "sql": "SELECT first_name FROM professionals EXCEPT SELECT name FROM dogs UNION SELECT first_name FROM owners EXCEPT SELECT name FROM dogs", "error": null}
+{"id": "dev-00927", "outcome": "correct", "sql": "SELECT first_name FROM professionals EXCEPT SELECT name FROM dogs UNION SELECT first_name FROM owners EXCEPT SELECT name FROM dogs", "error": null}
+{"id": "dev-00928", "outcome": "sql_error", "sql": "SELECT professional_id , role_code , email_address FROM Professionals EXCEPT SELECT professional_id FROM Treatments", "error": "SELECTs to the left and right of EXCEPT do not have the same number of result columns"}
+{"id": "dev-00929", "outcome": "correct", "sql": "SELECT professional_id , role_code , email_address FROM Professionals WHERE professional_id NOT IN (SELECT professional_id FROM Treatments)", "error": null}
+{"id": "dev-00930", "outcome": "correct", "sql": "SELECT T1.owner_id , T1.first_name , T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id GROUP BY T1.owner_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00931", "outcome": "correct", "sql": "SELECT T1.owner_id , T1.first_name , T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id GROUP BY T1.owner_id ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00932", "outcome": "correct", "sql": "SELECT T1.professional_id , T1.role_code , T1.first_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id GROUP BY T1.professional_id HAVING count(*) >= 2", "error": null}
+{"id": "dev-00933", "outcome": "correct", "sql": "SELECT T1.professional_id , T1.role_code , T1.first_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id GROUP BY T1.professional_id HAVING count(*) >= 2", "error": null}
+{"id": "dev-00934", "outcome": "correct", "sql": "SELECT T1.breed_name FROM Breeds AS T1 JOIN Dogs AS T2 ON T1.breed_code = T2.breed_code GROUP BY T1.breed_code ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00935", "outcome": "correct", "sql": "SELECT T1.breed_name FROM Breeds AS T1 JOIN Dogs AS T2 ON T1.breed_code = T2.breed_code GROUP BY T1.breed_code ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "dev-00936", "outcome": "sql_error", "sql": "SELECT T1.owner_id , T1.last_name FROM Owners AS T1 JOIN Treatments AS T2 ON T1.owner_id = T2.owner_id GROUP BY T1.owner_id ORDER BY sum(T2.cost_of_treatment) DESC LIMIT 1", "error": "no such column: T2.owner_id"}
+{"id": "dev-00937", "outcome": "sql_error", "sql": "SELECT T1.owner_id , T2.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id JOIN Treatments AS T3 ON T3.dog_id = T2.dog_id GROUP BY T1.owner_id ORDER BY sum(T3.cost_of_treatment) DESC LIMIT 1", "error": "no such column: T2.last_name"}
+{"id": "dev-00938", "outcome": "correct", "sql": "SELECT T1.treatment_type_description FROM treatment_types AS T1 JOIN treatments AS T2 ON T1.treatment_type_code = T2.treatment_type_code GROUP BY T1.treatment_type_code ORDER BY sum(T2.cost_of_treatment) LIMIT 1", "error": null}
+{"id": "dev-00939", "outcome": "correct", "sql": "SELECT T1.treatment_type_description FROM treatment_types AS T1 JOIN treatments AS T2 ON T1.treatment_type_code = T2.treatment_type_code GROUP BY T1.treatment_type_code ORDER BY sum(T2.cost_of_treatment) LIMIT 1", "error": null}
+{"id": "dev-00940", "outcome": "correct", "sql": "SELECT T1.owner_id , T1.zip_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id GROUP BY T1.owner_id ORDER BY sum(T2.weight) DESC LIMIT 1", "error": null}
+{"id": "dev-00941", "outcome": "correct", "sql": "SELECT T1.owner_id , T1.zip_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id GROUP BY T1.owner_id ORDER BY sum(T2.weight) DESC LIMIT 1", "error": null}
+{"id": "dev-00942", "outcome": "correct", "sql": "SELECT T1.professional_id , T1.cell_number FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id GROUP BY T1.professional_id HAVING count(*) >= 2", "error": null}
+{"id": "dev-00943", "outcome": "correct", "sql": "SELECT T1.professional_id , T1.cell_number FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id GROUP BY T1.professional_id HAVING count(*) >= 2", "error": null}
+{"id": "dev-00944", "outcome": "sql_error", "sql": "SELECT T2.first_name , T2.last_name FROM T1 JOIN Professionals AS T2 ON T1.professional_id = T2.professional_id WHERE T1.cost_of_treatment < (SELECT avg(cost_of_treatment) FROM treatments)", "error": "no such table: T1"}
+{"id": "dev-00945", "outcome": "sql_error", "sql": "SELECT T2.first_name , T2.last_name FROM T1 JOIN Professionals AS T2 ON T1.professional_id = T2.professional_id WHERE T1.cost_of_treatment < (SELECT avg(cost_of_treatment) FROM treatments)", "error": "no such table: T1"}
+{"id": "dev-00946", "outcome": "sql_error", "sql": "SELECT T3.date_of_treatment , T2.first_name FROM professionals AS T1 JOIN treatments AS T2 ON T1.professional_id = T2.professional_id JOIN dogs AS T3 ON T2.dog_id = T3.dog_id", "error": "no such column: T3.date_of_treatment"}
+{"id": "dev-00947", "outcome": "sql_error", "sql": "SELECT T3.date_of_treatment , T2.first_name FROM professionals AS T1 JOIN treatments AS T2 ON T1.professional_id = T2.professional_id JOIN dogs AS T3 ON T2.dog_id = T3.dog_id", "error": "no such column: T3.date_of_treatment"}
+{"id": "dev-00948", "outcome": "correct", "sql": "SELECT T2.cost_of_treatment , T1.treatment_type_description FROM treatment_types AS T1 JOIN treatments AS T2 ON T1.treatment_type_code = T2.treatment_type_code", "error": null}
+{"id": "dev-00949", "outcome": "sql_error", "sql": "SELECT T2.cost_of_treatment , T3.treatment_type_description FROM treatments AS T1 JOIN professionals AS T2 ON T1.professional_id = T2.professional_id JOIN treatment_types AS T3 ON T1.treatment_type_code = T3.treatment_type_code", "error": "no such column: T2.cost_of_treatment"}
+{"id": "dev-00950", "outcome": "sql_error", "sql": "SELECT T1.first_name , T1.last_name , T2.size_description FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id", "error": "no such column: T2.size_description"}
+{"id": "dev-00951", "outcome": "sql_error", "sql": "SELECT T1.first_name , T1.last_name , T2.size_description FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id", "error": "no such column: T2.size_description"}
+{"id": "dev-00952", "outcome": "correct", "sql": "SELECT T1.first_name , T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id", "error": null}
+{"id": "dev-00953", "outcome": "correct", "sql": "SELECT T2.first_name , T1.name FROM dogs AS T1 JOIN owners AS T2 ON T1.owner_id = T2.owner_id", "error": null}
+{"id": "dev-00954", "outcome": "sql_error", "sql": "SELECT T1.name , T3.date_of_treatment FROM dogs AS T1 JOIN treatments AS T2 ON T1.dog_id = T2.dog_id JOIN dogs AS T3 ON T1.breed_code = T3.breed_code WHERE T1.breed_code = (SELECT T1.breed_code FROM dogs GROUP BY T1.breed_code ORDER BY count(*) ASC LIMIT 1)", "error": "no such column: T3.date_of_treatment"}
+{"id": "dev-00955", "outcome": "wrong_result", "sql": "SELECT T1.name , T2.date_of_treatment FROM dogs AS T1 JOIN treatments AS T2 ON T1.dog_id = T2.dog_id JOIN breeds AS T3 ON T1.breed_code = T3.breed_code WHERE T3.breed_name = (SELECT T3.breed_name FROM breeds AS T3 GROUP BY T3.breed_name ORDER BY count(*) DESC LIMIT 1)", "error": null}
+{"id": "dev-00956", "outcome": "wrong_result", "sql": "SELECT T1.first_name , T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id WHERE T1.state = \"VA\"", "error": null}
+{"id": "dev-00957", "outcome": "sql_error", "sql": "SELECT T1.first_name , T1.last_name , T3.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id JOIN Breeds AS T3 ON T2.breed_code = T3.breed_code WHERE T1.state = \"VA\"", "error": "no such column: T3.name"}
+{"id": "dev-00958", "outcome": "wrong_result", "sql": "SELECT T1.date_arrived , T1.date_departed FROM dogs AS T1 JOIN treatments AS T2 ON T1.dog_id = T2.dog_id", "error": null}
+{"id": "dev-00959", "outcome": "wrong_result", "sql": "SELECT T1.date_arrived , T1.date_departed FROM dogs AS T1 JOIN treatments AS T2 ON T1.dog_id = T2.dog_id", "error": null}
+{"id": "dev-00960", "outcome": "wrong_result", "sql": "SELECT T2.last_name FROM dogs AS T1 JOIN owners AS T2 ON T1.owner_id = T2.owner_id WHERE T1.age = (SELECT min(age) FROM dogs)", "error": null}
+{"id": "dev-00961", "outcome": "wrong_result", "sql": "SELECT T2.last_name FROM dogs AS T1 JOIN owners AS T2 ON T1.owner_id = T2.owner_id WHERE T1.age = (SELECT min(age) FROM dogs)", "error": null}
+{"id": "dev-00962", "outcome": "correct", "sql": "SELECT email_address FROM Professionals WHERE state = \"Hawaii\" OR state = \"Wisconsin\"", "error": null}
+{"id": "dev-00963", "outcome": "correct", "sql": "SELECT email_address FROM Professionals WHERE state = \"Hawaii\" OR state = \"Wisconsin\"", "error": null}
+{"id": "dev-00964", "outcome": "correct", "sql": "SELECT date_arrived , date_departed FROM Dogs", "error": null}
+{"id": "dev-00965", "outcome": "correct", "sql": "SELECT date_arrived , date_departed FROM Dogs", "error": null}
+{"id": "dev-00966", "outcome": "correct", "sql": "SELECT count(DISTINCT dog_id) FROM treatments", "error": null}
+{"id": "dev-00967", "outcome": "correct", "sql": "SELECT count(DISTINCT dog_id) FROM treatments", "error": null}
+{"id": "dev-00968", "outcome": "correct", "sql": "SELECT count(DISTINCT professional_id) FROM treatments", "error": null}
+{"id": "dev-00969", "outcome": "correct", "sql": "SELECT count(DISTINCT professional_id) FROM treatments", "error": null}
+{"id": "dev-00970", "outcome": "correct", "sql": "SELECT role_code , street , city , state FROM Professionals WHERE city LIKE '%West%'", "error": null}
+{"id": "dev-00971", "outcome": "correct", "sql": "SELECT role_code , street , city , state FROM Professionals WHERE city LIKE '%West%'", "error": null}
+{"id": "dev-00972", "outcome": "correct", "sql": "SELECT first_name , last_name , email_address FROM Owners WHERE state LIKE '%North%'", "error": null}
+{"id": "dev-00973", "outcome": "correct", "sql": "SELECT first_name , last_name , email_address FROM Owners WHERE state LIKE '%North%'", "error": null}
+{"id": "dev-00974", "outcome": "correct", "sql": "SELECT count(*) FROM dogs WHERE age < (SELECT avg(age) FROM dogs)", "error": null}
+{"id": "dev-00975", "outcome": "correct", "sql": "SELECT count(*) FROM dogs WHERE age < (SELECT avg(age) FROM dogs)", "error": null}
+{"id": "dev-00976", "outcome": "wrong_result", "sql": "SELECT max(cost_of_treatment) FROM treatments", "error": null}
+{"id": "dev-00977", "outcome": "wrong_result", "sql": "SELECT max(cost_of_treatment) FROM treatments", "error": null}
+{"id": "dev-00978", "outcome": "correct", "sql": "SELECT count(*) FROM dogs WHERE dog_id NOT IN (SELECT dog_id FROM treatments)", "error": null}
+{"id": "dev-00979", "outcome": "correct", "sql": "SELECT count(*) FROM dogs WHERE dog_id NOT IN (SELECT dog_id FROM treatments)", "error": null}
+{"id": "dev-00980", "outcome": "correct", "sql": "SELECT count(*) FROM Owners WHERE owner_id NOT IN (SELECT owner_id FROM Dogs)", "error": null}
+{"id": "dev-00981", "outcome": "correct", "sql": "SELECT count(*) FROM Owners WHERE owner_id NOT IN (SELECT owner_id FROM Dogs)", "error": null}
+{"id": "dev-00982", "outcome": "correct", "sql": "SELECT count(*) FROM professionals WHERE professional_id NOT IN (SELECT professional_id FROM treatments)", "error": null}
+{"id": "dev-00983", "outcome": "correct", "sql": "SELECT count(*) FROM professionals WHERE professional_id NOT IN (SELECT professional_id FROM treatments)", "error": null}
+{"id": "dev-00984", "outcome": "correct", "sql": "SELECT name , age , weight FROM dogs WHERE abandoned_yn = 1", "error": null}
+{"id": "dev-00985", "outcome": "correct", "sql": "SELECT name , age , weight FROM dogs WHERE abandoned_yn = 1", "error": null}
+{"id": "dev-00986", "outcome": "correct", "sql": "SELECT avg(age) FROM dogs", "error": null}
+{"id": "dev-00987", "outcome": "correct", "sql": "SELECT avg(age) FROM dogs", "error": null}
+{"id": "dev-00988", "outcome": "correct", "sql": "SELECT max(age) FROM dogs", "error": null}
+{"id": "dev-00989", "outcome": "correct", "sql": "SELECT max(age) FROM dogs", "error": null}
+{"id": "dev-00990", "outcome": "correct", "sql": "SELECT charge_type , charge_amount FROM Charges", "error": null}
+{"id": "dev-00991", "outcome": "correct", "sql": "SELECT charge_type , charge_amount FROM Charges", "error": null}
+{"id": "dev-00992", "outcome": "correct", "sql": "SELECT max(charge_amount) FROM Charges", "error": null}
+{"id": "dev-00993", "outcome": "correct", "sql": "SELECT charge_amount FROM Charges ORDER BY charge_amount DESC LIMIT 1", "error": null}
+{"id": "dev-00994", "outcome": "correct", "sql": "SELECT email_address , cell_number , home_phone FROM Professionals", "error": null}
+{"id": "dev-00995", "outcome": "correct", "sql": "SELECT email_address , cell_number , home_phone FROM Professionals", "error": null}
+{"id": "dev-00996", "outcome": "sql_error", "sql": "SELECT breed_name , size_description FROM Breeds AS T1 JOIN Sizes AS T2 ON T1.size_code = T2.size_code", "error": "no such column: T1.size_code"}
+{"id": "dev-00997", "outcome": "sql_error", "sql": "SELECT DISTINCT T1.breed_name , T1.size_description FROM Breeds AS T1 JOIN Sizes AS T2 ON T1.size_code = T2.size_code", "error": "no such column: T1.size_description"}
+{"id": "dev-00998", "outcome": "wrong_result", "sql": "SELECT T1.first_name , T3.treatment_type_description FROM professionals AS T1 JOIN treatments AS T2 ON T1.professional_id = T2.professional_id JOIN treatment_types AS T3 ON T2.treatment_type_code = T3.treatment_type_code", "error": null}
+{"id": "dev-00999", "outcome": "sql_error", "sql": "SELECT T1.first_name , T2.treatment_type_description FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id", "error": "no such column: T2.treatment_type_description"}
+{"id": "dev-01000", "outcome": "correct", "sql": "SELECT count(*) FROM singer", "error": null}
+{"id": "dev-01001", "outcome": "correct", "sql": "SELECT count(*) FROM singer", "error": null}
+{"id": "dev-01002", "outcome": "correct", "sql": "SELECT Name FROM singer ORDER BY Net_Worth_Millions ASC", "error": null}
+{"id": "dev-01003", "outcome": "correct", "sql": "SELECT Name FROM singer ORDER BY Net_Worth_Millions ASC", "error": null}
+{"id": "dev-01004", "outcome": "correct", "sql": "SELECT Birth_Year , Citizenship FROM singer", "error": null}
+{"id": "dev-01005", "outcome": "correct", "sql": "SELECT Birth_Year , Citizenship FROM singer", "error": null}
+{"id": "dev-01006", "outcome": "correct", "sql": "SELECT Name FROM singer WHERE Citizenship != \"France\"", "error": null}
+{"id": "dev-01007", "outcome": "wrong_result", "sql": "SELECT Name FROM singer WHERE Citizenship != \"French\"", "error": null}
+{"id": "dev-01008", "outcome": "correct", "sql": "SELECT Name FROM singer WHERE Birth_Year = 1948 OR Birth_Year = 1949", "error": null}
+{"id": "dev-01009", "outcome": "correct", "sql": "SELECT Name FROM singer WHERE Birth_Year = 1948 OR Birth_Year = 1949", "error": null}
+{"id": "dev-01010", "outcome": "correct", "sql": "SELECT Name FROM singer ORDER BY Net_Worth_Millions DESC LIMIT 1", "error": null}
+{"id": "dev-01011", "outcome": "correct", "sql": "SELECT Name FROM singer ORDER BY Net_Worth_Millions DESC LIMIT 1", "error": null}
+{"id": "dev-01012", "outcome": "correct", "sql": "SELECT Citizenship , COUNT(*) FROM singer GROUP BY Citizenship", "error": null}
+{"id": "dev-01013", "outcome": "correct", "sql": "SELECT citizenship , count(*) FROM singer GROUP BY citizenship", "error": null}
+{"id": "dev-01014", "outcome": "correct", "sql": "SELECT Citizenship FROM singer GROUP BY Citizenship ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "dev-01015", "outcome": "correct", "sql": "SELECT Citizenship FROM singer GROUP BY Citizenship ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "dev-01016", "outcome": "correct", "sql": "SELECT citizenship , max(Net_Worth_Millions) FROM singer GROUP BY citizenship", "error": null}
+{"id": "dev-01017", "outcome": "correct", "sql": "SELECT Citizenship , max(Net_Worth_Millions) FROM singer GROUP BY Citizenship", "error": null}
+{"id": "dev-01018", "outcome": "correct", "sql": "SELECT T2.Title , T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID", "error": null}
+{"id": "dev-01019", "outcome": "correct", "sql": "SELECT T2.Title , T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID", "error": null}
+{"id": "dev-01020", "outcome": "correct", "sql": "SELECT DISTINCT T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID WHERE T2.Sales > 300000", "error": null}
+{"id": "dev-01021", "outcome": "correct", "sql": "SELECT DISTINCT T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID WHERE T2.Sales > 300000", "error": null}
+{"id": "dev-01022", "outcome": "correct", "sql": "SELECT T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID GROUP BY T1.Singer_ID HAVING COUNT(*) > 1", "error": null}
+{"id": "dev-01023", "outcome": "correct", "sql": "SELECT T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID GROUP BY T1.Singer_ID HAVING COUNT(*) > 1", "error": null}
+{"id": "dev-01024", "outcome": "correct", "sql": "SELECT T2.Name , sum(T1.Sales) FROM song AS T1 JOIN singer AS T2 ON T1.Singer_ID = T2.Singer_ID GROUP BY T1.Singer_ID", "error": null}
+{"id": "dev-01025", "outcome": "correct", "sql": "SELECT sum(T2.Sales) , T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID GROUP BY T1.Name", "error": null}
+{"id": "dev-01026", "outcome": "correct", "sql": "SELECT Name FROM singer WHERE Singer_ID NOT IN (SELECT Singer_ID FROM song)", "error": null}
+{"id": "dev-01027", "outcome": "correct", "sql": "SELECT name FROM singer WHERE singer_id NOT IN (SELECT singer_id FROM song)", "error": null}
+{"id": "dev-01028", "outcome": "correct", "sql": "SELECT Citizenship FROM singer WHERE Birth_Year < 1945 INTERSECT SELECT Citizenship FROM singer WHERE Birth_Year > 1955", "error": null}
+{"id": "dev-01029", "outcome": "correct", "sql": "SELECT Citizenship FROM singer WHERE Birth_Year < 1945 INTERSECT SELECT Citizenship FROM singer WHERE Birth_Year > 1955", "error": null}
+{"id": "dev-01030", "outcome": "correct", "sql": "SELECT count(*) FROM Other_Available_Features", "error": null}
+{"id": "dev-01031", "outcome": "correct", "sql": "SELECT T1.feature_type_name FROM Ref_Feature_Types AS T1 JOIN Other_Available_Features AS T2 ON T1.feature_type_code = T2.feature_type_code WHERE T2.feature_name = \"AirCon\"", "error": null}
+{"id": "dev-01032", "outcome": "wrong_result", "sql": "SELECT T2.property_type_description FROM Properties AS T1 JOIN Ref_Property_Types AS T2 ON T1.property_type_code = T2.property_type_code WHERE T1.property_id = 1", "error": null}
+{"id": "dev-01033", "outcome": "wrong_result", "sql": "SELECT T1.property_name FROM Properties AS T1 JOIN Ref_Property_Types AS T2 ON T1.property_type_code = T2.property_type_code WHERE T2.property_type_description = \"House\" OR T2.property_type_description = \"Apartment\" AND T1.room_count > 1", "error": null}

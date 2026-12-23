@@ -1,0 +1,268 @@
+{
+  "all_questions": {
+    "questions": 1034,
+    "databases": 20,
+    "accuracy": {
+      "untrained_simple": {
+        "correct": 674,
+        "value": 0.6518,
+        "interval_95": [
+          0.5725,
+          0.7372
+        ]
+      },
+      "untrained_strong": {
+        "correct": 687,
+        "value": 0.6644,
+        "interval_95": [
+          0.5894,
+          0.746
+        ]
+      },
+      "fine_tuned": {
+        "correct": 746,
+        "value": 0.7215,
+        "interval_95": [
+          0.6299,
+          0.8217
+        ]
+      }
+    },
+    "gain_over_simple_prompt": {
+      "value": 0.0696,
+      "interval_95": [
+        0.0311,
+        0.1161
+      ],
+      "fixed": 137,
+      "broken": 65
+    },
+    "gain_over_strong_prompt": {
+      "value": 0.0571,
+      "interval_95": [
+        0.0093,
+        0.1103
+      ],
+      "fixed": 144,
+      "broken": 85
+    }
+  },
+  "without_pets_1": {
+    "questions": 992,
+    "databases": 19,
+    "accuracy": {
+      "untrained_simple": {
+        "correct": 650,
+        "value": 0.6552,
+        "interval_95": [
+          0.5749,
+          0.7445
+        ]
+      },
+      "untrained_strong": {
+        "correct": 661,
+        "value": 0.6663,
+        "interval_95": [
+          0.5886,
+          0.7522
+        ]
+      },
+      "fine_tuned": {
+        "correct": 723,
+        "value": 0.7288,
+        "interval_95": [
+          0.6357,
+          0.835
+        ]
+      }
+    },
+    "gain_over_simple_prompt": {
+      "value": 0.0736,
+      "interval_95": [
+        0.0327,
+        0.1226
+      ],
+      "fixed": 135,
+      "broken": 62
+    },
+    "gain_over_strong_prompt": {
+      "value": 0.0625,
+      "interval_95": [
+        0.0151,
+        0.1183
+      ],
+      "fixed": 141,
+      "broken": 79
+    }
+  },
+  "questions_with_an_empty_answer": {
+    "questions": 49,
+    "correct": {
+      "untrained_simple": 42,
+      "untrained_strong": 39,
+      "fine_tuned": 40
+    }
+  },
+  "by_database": {
+    "battle_death": {
+      "questions": 16,
+      "correct": {
+        "untrained_simple": 10,
+        "untrained_strong": 10,
+        "fine_tuned": 10
+      }
+    },
+    "car_1": {
+      "questions": 92,
+      "correct": {
+        "untrained_simple": 41,
+        "untrained_strong": 44,
+        "fine_tuned": 51
+      }
+    },
+    "concert_singer": {
+      "questions": 45,
+      "correct": {
+        "untrained_simple": 33,
+        "untrained_strong": 40,
+        "fine_tuned": 39
+      }
+    },
+    "course_teach": {
+      "questions": 30,
+      "correct": {
+        "untrained_simple": 16,
+        "untrained_strong": 20,
+        "fine_tuned": 26
+      }
+    },
+    "cre_Doc_Template_Mgt": {
+      "questions": 84,
+      "correct": {
+        "untrained_simple": 61,
+        "untrained_strong": 63,
+        "fine_tuned": 69
+      }
+    },
+    "dog_kennels": {
+      "questions": 82,
+      "correct": {
+        "untrained_simple": 49,
+        "untrained_strong": 51,
+        "fine_tuned": 52
+      }
+    },
+    "employee_hire_evaluation": {
+      "questions": 38,
+      "correct": {
+        "untrained_simple": 32,
+        "untrained_strong": 34,
+        "fine_tuned": 36
+      }
+    },
+    "flight_2": {
+      "questions": 80,
+      "correct": {
+        "untrained_simple": 70,
+        "untrained_strong": 59,
+        "fine_tuned": 72
+      }
+    },
+    "museum_visit": {
+      "questions": 18,
+      "correct": {
+        "untrained_simple": 15,
+        "untrained_strong": 15,
+        "fine_tuned": 15
+      }
+    },
+    "network_1": {
+      "questions": 56,
+      "correct": {
+        "untrained_simple": 46,
+        "untrained_strong": 44,
+        "fine_tuned": 43
+      }
+    },
+    "orchestra": {
+      "questions": 40,
+      "correct": {
+        "untrained_simple": 34,
+        "untrained_strong": 36,
+        "fine_tuned": 39
+      }
+    },
+    "pets_1": {
+      "questions": 42,
+      "correct": {
+        "untrained_simple": 24,
+        "untrained_strong": 26,
+        "fine_tuned": 23
+      }
+    },
+    "poker_player": {
+      "questions": 40,
+      "correct": {
+        "untrained_simple": 27,
+        "untrained_strong": 26,
+        "fine_tuned": 39
+      }
+    },
+    "real_estate_properties": {
+      "questions": 4,
+      "correct": {
+        "untrained_simple": 1,
+        "untrained_strong": 1,
+        "fine_tuned": 2
+      }
+    },
+    "singer": {
+      "questions": 30,
+      "correct": {
+        "untrained_simple": 25,
+        "untrained_strong": 28,
+        "fine_tuned": 29
+      }
+    },
+    "student_transcripts_tracking": {
+      "questions": 78,
+      "correct": {
+        "untrained_simple": 42,
+        "untrained_strong": 50,
+        "fine_tuned": 41
+      }
+    },
+    "tvshow": {
+      "questions": 62,
+      "correct": {
+        "untrained_simple": 43,
+        "untrained_strong": 38,
+        "fine_tuned": 55
+      }
+    },
+    "voter_1": {
+      "questions": 15,
+      "correct": {
+        "untrained_simple": 12,
+        "untrained_strong": 13,
+        "fine_tuned": 14
+      }
+    },
+    "world_1": {
+      "questions": 120,
+      "correct": {
+        "untrained_simple": 50,
+        "untrained_strong": 49,
+        "fine_tuned": 52
+      }
+    },
+    "wta_1": {
+      "questions": 62,
+      "correct": {
+        "untrained_simple": 43,
+        "untrained_strong": 40,
+        "fine_tuned": 39
+      }
+    }
+  }
+}
