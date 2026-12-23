@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/standard.css";
+@import "@fontsource/commit-mono/400.css";
+@import "@fontsource/commit-mono/700.css";
+
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Commit Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-page: #f1f4f3;
+  --color-surface: #ffffff;
+  --color-ink: #16211e;
+  --color-muted: #52605b;
+  --color-line: #d3dad7;
+  --color-line-strong: #7d8a85;
+
+  /* The two models. Validated together for color-blind readers. */
+  --color-base-model: #c2571a;
+  --color-tuned-model: #1f4fd8;
+
+  /* What a query touches in the schema. */
+  --color-lit: #ffe27a;
+
+  --color-correct: #17693a;
+  --color-wrong: #b3261e;
+  --color-wrong-wash: #fdeeec;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+dd {
+  text-wrap: pretty;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-tuned-model);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .section-title {
+    font-size: 1.75rem;
+    line-height: 1.15;
+    font-weight: 680;
+    font-stretch: 112%;
+    letter-spacing: -0.015em;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 3px;
+  }
+
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+  }
+}
