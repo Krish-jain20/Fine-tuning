@@ -1,22 +1,23 @@
 @import "tailwindcss";
-@import "@fontsource-variable/archivo/standard.css";
-@import "@fontsource-variable/hanken-grotesk";
 @import "@fontsource-variable/figtree";
 @import "@fontsource/commit-mono/400.css";
 @import "@fontsource/commit-mono/700.css";
 
 @theme {
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Commit Mono", ui-monospace, "SFMono-Regular", monospace;
 
-  --color-page: #f1f4f3;
+  --radius-card: 12px;
+
+  --color-page: #ffffff;
   --color-surface: #ffffff;
+  --color-wash: #f4f2ee;
   --color-on-ink: #ffffff;
-  --color-on-lit: #16211e;
-  --color-ink: #16211e;
-  --color-muted: #52605b;
-  --color-line: #d3dad7;
-  --color-line-strong: #7d8a85;
+  --color-on-lit: #15130f;
+  --color-ink: #15130f;
+  --color-muted: #5d5a54;
+  --color-line: #dedbd5;
+  --color-line-strong: #8a867e;
 
   /* The two models. Validated together for color-blind readers. */
   --color-base-model: #c2571a;
@@ -26,7 +27,7 @@
   --color-lit: #ffe27a;
 
   /* Squares both models got right, and the two lanes of the race. */
-  --color-both: #8fa29a;
+  --color-both: #a39e94;
   --color-base-field: #ff7a33;
   --color-on-base-field: #1a0d05;
   --color-tuned-field: #1f4fd8;
@@ -47,6 +48,8 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   line-height: 1.5;
+  /* The head to head is as wide as the window, scroll bar included. */
+  overflow-x: clip;
 }
 
 h1,
@@ -71,9 +74,8 @@ dd {
   .section-title {
     font-size: 1.75rem;
     line-height: 1.15;
-    font-weight: 680;
-    font-stretch: 112%;
-    letter-spacing: -0.015em;
+    font-weight: 800;
+      letter-spacing: -0.015em;
   }
 
   .link {
@@ -97,63 +99,4 @@ dd {
   ::after {
     transition-duration: 0s !important;
   }
-}
-
-@theme {
-  --radius-card: 0px;
-}
-
-:root {
-  --title-weight: 720;
-  --title-width: 115%;
-}
-
-[data-look="b"] {
-  color-scheme: dark;
-  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --title-weight: 600;
-  --title-width: 100%;
-  --radius-card: 6px;
-  --color-page: #0f1419;
-  --color-surface: #171e25;
-  --color-ink: #e8edf1;
-  --color-on-ink: #0f1419;
-  --color-muted: #9fadb8;
-  --color-line: #2c3741;
-  --color-line-strong: #72828f;
-  --color-base-model: #d9702f;
-  --color-tuned-model: #5b86f5;
-  --color-lit: #ffd95a;
-  --color-correct: #6cd08d;
-  --color-wrong: #ff8f85;
-  --color-wrong-wash: #35191a;
-}
-
-[data-look="c"] {
-  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
-  --title-weight: 850;
-  --title-width: 100%;
-  --radius-card: 12px;
-  --color-page: #ffffff;
-  --color-surface: #ffffff;
-  --color-ink: #15130f;
-  --color-on-ink: #ffffff;
-  --color-muted: #5d5a54;
-  --color-line: #dedbd5;
-  --color-line-strong: #8a867e;
-}
-
-[data-look] {
-  background: var(--color-page);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-}
-
-.section-title {
-  font-stretch: var(--title-width);
-}
-
-.map-ground {
-  background-image: radial-gradient(var(--color-line) 1px, transparent 1px);
-  background-size: 16px 16px;
 }

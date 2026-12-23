@@ -114,7 +114,7 @@ export function Mosaic() {
   return (
     <figure className="min-w-0">
       <div className="mb-3 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <p className="text-[3.25rem] leading-none font-[720] tracking-[-0.03em] [font-stretch:112%]">
+        <p className="text-[3.25rem] leading-none font-[850] tracking-[-0.03em]">
           <CountUp
             mode="roll"
             trigger="load"
@@ -123,11 +123,13 @@ export function Mosaic() {
             duration={1.2}
             suffix="%"
           />
-          <span className="ml-2 text-base font-normal tracking-normal text-muted [font-stretch:100%]">
-            right
-          </span>
+          <span className="ml-2 text-base font-normal tracking-normal text-muted">right</span>
         </p>
-        <div role="group" aria-label="Model" className="flex border border-ink">
+        <div
+          role="group"
+          aria-label="Model"
+          className="flex overflow-hidden rounded-card border border-ink"
+        >
           {(Object.keys(MODELS) as ModelName[]).map((name) => (
             <button
               key={name}
@@ -137,7 +139,7 @@ export function Mosaic() {
                 touched.current = true;
                 setModel(name);
               }}
-              className={`cursor-pointer px-3.5 py-2 text-[15px] font-semibold transition-colors duration-150 ${model === name ? "bg-ink text-on-ink" : "bg-surface hover:bg-page"}`}
+              className={`cursor-pointer px-3.5 py-2 text-[15px] font-semibold transition-colors duration-150 ${model === name ? "bg-ink text-on-ink" : "bg-surface hover:bg-wash"}`}
             >
               {MODELS[name].label}
             </button>

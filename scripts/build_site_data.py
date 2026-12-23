@@ -44,6 +44,8 @@ DATABASES = {
     },
 }
 ROWS_SHOWN = 5
+# The head to head plays every 19th recorded question, so that nobody picks the good ones.
+HEAD_TO_HEAD_EVERY = 19
 ROWS_READ = 100_000
 
 _NAME = r"(?:\"[^\"]+\"|`[^`]+`|\w+)"
@@ -304,6 +306,26 @@ def build_outcomes(examples, scores: dict[str, dict]) -> list[list]:
     ]
 
 
+def build_head_to_head(examples, scores: dict[str, dict]) -> dict:
+    """A fixed sample of the recorded questions, with only what the head to head shows."""
+    recorded = [e for db_id in DATABASES for e in examples if e.db_id == db_id]
+    return {
+        "every": HEAD_TO_HEAD_EVERY,
+        "recorded": len(recorded),
+        "questions": [
+            {
+                "id": example.id,
+                "question": " ".join(example.question.split()),
+                **{
+                    name: {key: scores[name][example.id][key] for key in ("sql", "outcome", "error")}
+                    for name in ("base", "tuned")
+                },
+            }
+            for example in recorded[::HEAD_TO_HEAD_EVERY]
+        ],
+    }
+
+
 def write_compact(path: Path, value: object) -> None:
     write_text(path, json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n")
 
@@ -320,6 +342,7 @@ def main() -> None:
         json.dumps(build_results(), indent=2, ensure_ascii=False) + "\n",
     )
     write_compact(SITE_DATA / "outcomes.json", build_outcomes(examples, scores))
+    write_compact(SITE_DATA / "head_to_head.json", build_head_to_head(examples, scores))
     for db_id in DATABASES:
         runs = build_runs(db_id, spider, [e for e in examples if e.db_id == db_id], scores)
         write_compact(SITE_DATA / "runs" / f"{db_id}.json", runs)

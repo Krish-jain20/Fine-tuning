@@ -25,7 +25,7 @@ export function ResultTable({ result, label }: { result: Result; label: string }
                 <th
                   key={index}
                   scope="col"
-                  className="border-r border-b border-line bg-page px-2 py-1 text-left font-bold last:border-r-0"
+                  className="border-r border-b border-line bg-wash px-2 py-1 text-left font-bold last:border-r-0"
                 >
                   {column}
                 </th>

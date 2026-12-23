@@ -5,7 +5,7 @@ import json
 import pytest
 
 from scripts.build_site_data import (
-    DATABASES, SCORES, SITE_DATA, build_results, build_outcomes,
+    DATABASES, SCORES, SITE_DATA, build_results, build_head_to_head, build_outcomes,
     columns_named, joined_columns, missing_column,
 )  # fmt: skip
 from text2sql.files import read_examples, read_jsonl
@@ -27,6 +27,12 @@ def test_every_square_of_the_grid_is_a_real_test_question():
     accuracy = build_results()["test"]["accuracy"]
     assert sum(row[2] for row in shown) == accuracy["untrained_simple"]["correct"]
     assert sum(row[3] for row in shown) == accuracy["fine_tuned"]["correct"]
+
+
+def test_the_head_to_head_is_the_fixed_sample_of_saved_answers():
+    scores = {name: {row["id"]: row for row in read_jsonl(p)} for name, p in SCORES.items()}
+    shown = json.loads((SITE_DATA / "head_to_head.json").read_text("utf-8"))
+    assert shown == build_head_to_head(read_examples("test"), scores)
 
 
 @pytest.mark.parametrize("db_id", DATABASES)

@@ -1,19 +1,13 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
-import concerts from "@/data/runs/concert_singer.json";
-import tvshow from "@/data/runs/tvshow.json";
-import world from "@/data/runs/world_1.json";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import sample from "@/data/head_to_head.json";
 import { APPEAR, EASE, SEQUENCE } from "@/lib/motion";
 import { tokenize } from "@/lib/sql";
 import type { Answer, ModelName, Run } from "@/lib/types";
 
-const EVERY = 19;
-// Every 19th recorded question, so nobody picked the ones that look good.
-const ROUNDS = ([concerts, tvshow, world] as unknown as { questions: Run[] }[])
-  .flatMap((runs) => runs.questions)
-  .filter((_, index) => index % EVERY === 0);
+const ROUNDS = sample.questions as unknown as Run[];
 const ROUND_MS = 2600;
 const VERDICT_MS = 1100;
 
@@ -23,21 +17,25 @@ const LANES: { model: ModelName; label: string; className: string }[] = [
 ];
 
 /** Both models answer the same recorded questions, one after another, and the score adds up. */
-export function Race() {
+export function HeadToHead() {
   const [round, setRound] = useState(0);
   const [judged, setJudged] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const lanes = useRef<HTMLDivElement>(null);
+  const seen = useInView(lanes, { once: true, amount: 0.4 });
   const last = ROUNDS.length - 1;
   const finished = round === last && judged;
 
+  // Start when the lanes scroll into view, or show the final score if motion is unwelcome.
   useEffect(() => {
+    if (!seen) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setRound(last);
       setJudged(true);
     } else {
       setPlaying(true);
     }
-  }, [last]);
+  }, [seen, last]);
 
   useEffect(() => {
     if (!playing) return;
@@ -66,7 +64,17 @@ export function Race() {
 
   const run = ROUNDS[round];
   return (
-    <section aria-label="Both models on the same questions">
+    <section aria-labelledby="head-to-head">
+      <div className="mx-auto max-w-[76rem] px-4 pb-7 sm:px-6">
+        <h2 id="head-to-head" className="section-title">
+          Same questions, head to head
+        </h2>
+        <p className="mt-2 max-w-[62ch]">
+          Watch both models answer {ROUNDS.length} of the test questions. These are every{" "}
+          {sample.every}th of the {sample.recorded} recorded questions, so nobody picked the good
+          ones.
+        </p>
+      </div>
       <div className="mx-auto flex max-w-[76rem] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 pb-5 sm:px-6">
         <div className="min-w-0 flex-1 basis-80">
           <p className="text-[13px] text-muted">
@@ -93,14 +101,14 @@ export function Race() {
           {playing ? "Pause" : finished ? "Play again" : "Play"}
         </button>
       </div>
-      <div className="grid md:grid-cols-2">
+      <div ref={lanes} className="grid md:grid-cols-2">
         {LANES.map((lane, index) => (
           <div key={lane.model} className={`${lane.className} min-w-0`}>
             <div
               className={`px-4 py-7 sm:px-6 md:max-w-[38rem] md:py-9 ${index === 0 ? "md:ml-auto md:pr-10" : "md:pl-10"}`}
             >
               <div className="flex items-start justify-between gap-4">
-                <h2 className="text-2xl font-extrabold">{lane.label}</h2>
+                <h3 className="text-2xl font-extrabold">{lane.label}</h3>
                 <p className="text-5xl leading-none font-extrabold tabular-nums">
                   {
                     ROUNDS.slice(0, judged ? round + 1 : round).filter(
@@ -125,9 +133,6 @@ export function Race() {
           </div>
         ))}
       </div>
-      <p className="mx-auto max-w-[76rem] px-4 pt-3 text-[13px] text-muted sm:px-6">
-        These are every {EVERY}th of the 227 recorded questions below, not a selection of good ones.
-      </p>
     </section>
   );
 }

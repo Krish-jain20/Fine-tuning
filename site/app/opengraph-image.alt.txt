@@ -1,1 +1,1 @@
-Two versions of a small AI model answering the same database question, with the tables each one used
+A grid of 1,034 squares, one for each test question, showing the answers that fine-tuning fixed, with a score of 72.1% right

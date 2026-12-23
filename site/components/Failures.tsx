@@ -43,7 +43,7 @@ export function Failures() {
             aria-controls={`panel-${group.cause}`}
             tabIndex={index === active ? 0 : -1}
             onClick={() => setActive(index)}
-            className={`relative flex w-full cursor-pointer items-baseline justify-between gap-3 border-b border-line px-3 py-2.5 text-left transition-colors duration-150 first:border-t ${index === active ? "text-on-ink" : "hover:bg-surface"}`}
+            className={`relative flex w-full cursor-pointer items-baseline justify-between gap-3 border-b border-line px-3 py-2.5 text-left transition-colors duration-150 first:border-t ${index === active ? "text-on-ink" : "hover:bg-wash"}`}
           >
             {index === active && (
               <motion.span
@@ -74,7 +74,7 @@ export function Failures() {
               open={position === 0}
               className="border-b border-line first:border-t"
             >
-              <summary className="cursor-pointer py-2.5 font-semibold hover:bg-surface">
+              <summary className="cursor-pointer py-2.5 font-semibold hover:bg-wash">
                 {example.question}
               </summary>
               <div className="pb-5">

@@ -12,11 +12,8 @@ const NAMES = Object.keys(MODELS) as ModelName[];
 export function Schema({
   tables,
   answers,
-  layout = "rail",
 }: {
   tables: Table[];
-  /** "rail" stacks the tables in a side column. "map" spreads them out. */
-  layout?: "rail" | "map";
   answers: Record<ModelName, Answer> | null;
 }) {
   const usedBy = (table: string, column: string) =>
@@ -108,38 +105,12 @@ export function Schema({
           </li>
         ))}
       </ul>
-      <div
-        className={
-          layout === "map"
-            ? "relative grid items-start gap-x-20 gap-y-5 lg:grid-cols-2 lg:pl-3"
-            : "relative space-y-2.5 lg:pl-5"
-        }
-      >
+      <div className="relative space-y-2.5 lg:pl-5">
         <JoinLines answers={answers} />
-        {layout === "map"
-          ? twoColumns(tables).map((column, index) => (
-              <div key={index} className="space-y-5">
-                {column.map(card)}
-              </div>
-            ))
-          : tables.map(card)}
+        {tables.map(card)}
       </div>
     </div>
   );
-}
-
-/** Puts each table under the shorter column, so that the map has no big holes. */
-function twoColumns(tables: Table[]): Table[][] {
-  const columns: { height: number; tables: Table[] }[] = [
-    { height: 0, tables: [] },
-    { height: 0, tables: [] },
-  ];
-  for (const table of tables) {
-    const shorter = columns[0].height <= columns[1].height ? columns[0] : columns[1];
-    shorter.tables.push(table);
-    shorter.height += table.columns.length + 3;
-  }
-  return columns.map((column) => column.tables);
 }
 
 function Marks({ models }: { models: ModelName[] }) {

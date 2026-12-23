@@ -18,12 +18,18 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#f1f4f3" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {/* Charts are drawn in as they scroll into view. Without scripts they must show anyway. */}
+        <noscript>
+          <style>{`[data-reveal] { transform: none !important; opacity: 1 !important; stroke-dasharray: none !important; }`}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

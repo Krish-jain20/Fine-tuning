@@ -19,7 +19,7 @@ const LOADERS: Record<string, () => Promise<unknown>> = {
   world_1: async () => (await import("@/data/runs/world_1.json")).default,
 };
 
-export function Workbench({ layout = "rail" }: { layout?: "rail" | "map" }) {
+export function Workbench() {
   const [runs, setRuns] = useState(firstRuns as unknown as Runs);
   const [questionId, setQuestionId] = useState(results.demo[0].suggested[0]);
   const [step, setStep] = useState(LAST_STEP);
@@ -32,7 +32,6 @@ export function Workbench({ layout = "rail" }: { layout?: "rail" | "map" }) {
   const seen = useInView(grid, { once: true, amount: 0.25 });
 
   const database = results.demo.find((entry) => entry.id === runs.id)!;
-  const map = layout === "map";
   const run = runs.questions.find((question) => question.id === questionId)!;
 
   // Play the first run when it comes into view. Without scripts it is simply shown finished.
@@ -76,12 +75,9 @@ export function Workbench({ layout = "rail" }: { layout?: "rail" | "map" }) {
     <MotionConfig reducedMotion="user">
       <div
         ref={grid}
-        className={`grid gap-x-10 gap-y-8 ${map ? "lg:grid-cols-[25rem_minmax(0,1fr)]" : "lg:grid-cols-[19rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr]"}`}
+        className="grid gap-x-10 gap-y-8 lg:grid-cols-[19rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr]"
       >
-        <section
-          aria-label="Recorded demo"
-          className={`min-w-0 ${map ? "" : "lg:col-start-2 lg:row-start-1"}`}
-        >
+        <section aria-label="Recorded demo" className="min-w-0 lg:col-start-2 lg:row-start-1">
           <fieldset className="mb-5">
             <legend className="mb-1.5 font-semibold">Database</legend>
             <div className="grid overflow-hidden rounded-card border border-line-strong bg-surface sm:grid-cols-3">
@@ -90,7 +86,7 @@ export function Workbench({ layout = "rail" }: { layout?: "rail" | "map" }) {
                 return (
                   <label
                     key={entry.id}
-                    className={`relative cursor-pointer px-3 py-2 transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tuned-model ${checked ? "text-on-ink" : "hover:bg-page"}`}
+                    className={`relative cursor-pointer px-3 py-2 transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tuned-model ${checked ? "text-on-ink" : "hover:bg-wash"}`}
                   >
                     <input
                       type="radio"
@@ -110,11 +106,7 @@ export function Workbench({ layout = "rail" }: { layout?: "rail" | "map" }) {
                     <span
                       className={`relative block text-[13px] ${checked ? "text-on-ink/80" : "text-muted"}`}
                     >
-                      {loading === entry.id ? (
-                        "Loading…"
-                      ) : (
-                        <span className={map ? "lg:hidden" : ""}>{entry.about}</span>
-                      )}
+                      {loading === entry.id ? "Loading…" : entry.about}
                     </span>
                   </label>
                 );
@@ -164,20 +156,16 @@ export function Workbench({ layout = "rail" }: { layout?: "rail" | "map" }) {
         <aside
           aria-label="Tables in this database"
           tabIndex={0}
-          className={`min-w-0 ${map ? "map-ground rounded-card border border-line p-4 sm:p-6" : "lg:sticky lg:top-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100dvh-2rem)] lg:self-start lg:overflow-y-auto"}`}
+          className="min-w-0 lg:sticky lg:top-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100dvh-2rem)] lg:self-start lg:overflow-y-auto"
         >
           <h2 className="sr-only">Tables in this database</h2>
           <Schema
-            layout={layout}
             tables={runs.tables}
             answers={step >= 2 ? { base: run.base, tuned: run.tuned } : null}
           />
         </aside>
 
-        <section
-          aria-labelledby="how"
-          className={`min-w-0 ${map ? "mt-6 lg:col-span-2" : "lg:col-start-2 lg:row-start-2"}`}
-        >
+        <section aria-labelledby="how" className="min-w-0 lg:col-start-2 lg:row-start-2">
           <h2 id="how" className="section-title mb-4">
             How it works, on this question
           </h2>
