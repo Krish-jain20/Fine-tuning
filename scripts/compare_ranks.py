@@ -1,8 +1,8 @@
-"""Compare every fine-tuned model with the untrained one on the validation set.
+"""Compare every fine-tuned model with the untrained one, and with the best rank.
 
     python -m scripts.compare_ranks
 
-Needs no GPU or databases. Writes results/finetuned/comparison.json.
+Uses the validation set only. Needs no GPU or databases. Writes results/finetuned/comparison.json.
 """
 
 from collections import defaultdict
@@ -33,18 +33,25 @@ def main() -> dict:
         prompt: correct_answers(BASELINE / f"{prompt}_validation.scores.jsonl")
         for prompt in ("simple", "strong")
     }
-    result = {}
     folders = sorted(FINETUNED.glob("rank*"), key=lambda path: int(path.name[4:]))
-    for folder in folders:
-        tuned = correct_answers(folder / "simple_validation.scores.jsonl")
+    answers = {
+        folder.name: correct_answers(folder / "simple_validation.scores.jsonl")
+        for folder in folders
+    }
+    # Most correct answers wins. max() keeps the first, so a tie goes to the smaller rank.
+    best = max(answers, key=lambda name: sum(answers[name].values()))
+    result = {}
+    for name, tuned in answers.items():
         by_database = defaultdict(list)
         for example in examples:
             by_database[example.db_id].append(tuned[example.id])
-        result[folder.name] = {
+        result[name] = {
             "questions": len(examples),
             "accuracy": average(by_database),
             "gain_over_simple_prompt": compare(untrained["simple"], tuned, examples),
             "gain_over_strong_prompt": compare(untrained["strong"], tuned, examples),
+            "best_rank": name == best,
+            "difference_from_best": compare(answers[best], tuned, examples),
         }
     write_json(FINETUNED / "comparison.json", result)
     return result

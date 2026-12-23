@@ -25,6 +25,16 @@
       ],
       "fixed": 93,
       "broken": 22
+    },
+    "best_rank": true,
+    "difference_from_best": {
+      "value": 0.0,
+      "interval_95": [
+        0.0,
+        0.0
+      ],
+      "fixed": 0,
+      "broken": 0
     }
   }
 }

@@ -191,3 +191,17 @@ with 95% intervals. The test set has not been used.
 
 Training took 114 minutes on one T4 and 5.9 GB of its memory
 ([`training.json`](../results/finetuned/rank16/training.json)).
+
+## Step 4: Compare ranks
+
+### Change only the rank
+The rank is the size of the added matrices: a higher rank can learn more, but makes a bigger file and
+can memorize more easily. Ranks 8, 16 and 32 use the same data, settings and random seed, and LoRA
+alpha is always twice the rank.
+
+### Choose the winner by a rule written in advance
+This was written before ranks 8 and 32 were trained. The rank with the most correct validation
+answers goes to the final test, and a tie goes to the smaller rank. Only that one model is scored on
+the test set.
+**Cost:** each rank is trained once. If two ranks score close together, another random seed could
+change the order, so we will report the interval of the difference and not call it a clear win.
