@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { EASE, SEQUENCE } from "@/lib/motion";
 import { file } from "@/lib/site";
 import { MODELS, type Answer, type ModelName, type Run } from "@/lib/types";
 import { ResultTable } from "./ResultTable";
@@ -10,15 +11,7 @@ import { Sql } from "./Sql";
 export const LAST_STEP = 4;
 
 /** The recorded run, one step at a time. A step is shown only once `step` reaches it. */
-export function Trace({
-  run,
-  tableCount,
-  step,
-}: {
-  run: Run;
-  tableCount: number;
-  step: number;
-}) {
+export function Trace({ run, tableCount, step }: { run: Run; tableCount: number; step: number }) {
   const wrong = run.base.outcome !== "correct" || run.tuned.outcome !== "correct";
   return (
     <ol className="border-t-2 border-ink">
@@ -49,7 +42,10 @@ export function Trace({
                 {answer.error}
               </p>
             ) : answer.result ? (
-              <ResultTable result={answer.result} label={`Rows from the ${model.toLowerCase()} model`} />
+              <ResultTable
+                result={answer.result}
+                label={`Rows from the ${model.toLowerCase()} model`}
+              />
             ) : (
               <p className="text-[15px]">There was nothing to run.</p>
             )
@@ -105,8 +101,9 @@ function Step({
       {/* Hidden steps keep their space, so the page doesn't jump while a run plays. */}
       <motion.div
         initial={false}
-        animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
-        transition={{ duration: shown ? 0.2 : 0 }}
+        variants={{ off: { opacity: 0, transition: { duration: 0 } }, on: { opacity: 1 } }}
+        animate={shown ? "on" : "off"}
+        transition={{ duration: 0.2 }}
         inert={!shown}
       >
         {children}
@@ -115,16 +112,22 @@ function Step({
   );
 }
 
-function Pair({ run, render }: { run: Run; render: (answer: Answer, model: string) => React.ReactNode }) {
+function Pair({
+  run,
+  render,
+}: {
+  run: Run;
+  render: (answer: Answer, model: string) => React.ReactNode;
+}) {
   return (
     <div className="grid gap-5 md:grid-cols-2">
       {(Object.keys(MODELS) as ModelName[]).map((name) => (
-        <div key={name} className="min-w-0">
+        <motion.div key={name} className="min-w-0" variants={SEQUENCE}>
           <p className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold">
             <Mark model={name} /> {MODELS[name].label}
           </p>
           {render(run[name], MODELS[name].label)}
-        </div>
+        </motion.div>
       ))}
     </div>
   );
@@ -156,7 +159,11 @@ function VerdictWord({ right }: { right: boolean }) {
       className={`inline-flex items-center gap-1.5 font-bold ${right ? "text-correct" : "text-wrong"}`}
     >
       <svg viewBox="0 0 16 16" className="size-[0.8em]" aria-hidden>
-        <path
+        <motion.path
+          variants={{
+            off: { pathLength: 0, transition: { duration: 0 } },
+            on: { pathLength: 1, transition: { duration: 0.35, ease: EASE } },
+          }}
           d={right ? "M2 8.5 6 12.5 14 3.5" : "M3 3 13 13M13 3 3 13"}
           fill="none"
           stroke="currentColor"

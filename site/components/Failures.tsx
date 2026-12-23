@@ -1,7 +1,9 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useRef, useState } from "react";
 import results from "@/data/results.json";
+import { EASE } from "@/lib/motion";
 import { Sql } from "./Sql";
 
 const { groups } = results.failures;
@@ -22,7 +24,12 @@ export function Failures() {
 
   return (
     <div className="grid gap-x-10 gap-y-6 lg:grid-cols-[19rem_minmax(0,1fr)]">
-      <div role="tablist" aria-label="Causes of failure" aria-orientation="vertical" onKeyDown={onKeyDown}>
+      <div
+        role="tablist"
+        aria-label="Causes of failure"
+        aria-orientation="vertical"
+        onKeyDown={onKeyDown}
+      >
         {groups.map((group, index) => (
           <button
             key={group.cause}
@@ -36,10 +43,17 @@ export function Failures() {
             aria-controls={`panel-${group.cause}`}
             tabIndex={index === active ? 0 : -1}
             onClick={() => setActive(index)}
-            className={`flex w-full cursor-pointer items-baseline justify-between gap-3 border-b border-line px-3 py-2.5 text-left transition-colors duration-150 first:border-t ${index === active ? "bg-ink text-white" : "hover:bg-surface"}`}
+            className={`relative flex w-full cursor-pointer items-baseline justify-between gap-3 border-b border-line px-3 py-2.5 text-left transition-colors duration-150 first:border-t ${index === active ? "text-on-ink" : "hover:bg-wash"}`}
           >
-            <span className="font-semibold">{group.title}</span>
-            <span className="shrink-0 text-[13px] tabular-nums">
+            {index === active && (
+              <motion.span
+                layoutId="chosen-cause"
+                className="absolute inset-0 bg-ink"
+                transition={{ duration: 0.35, ease: EASE }}
+              />
+            )}
+            <span className="relative font-semibold">{group.title}</span>
+            <span className="relative shrink-0 text-[13px] tabular-nums">
               {group.count} of {total}
             </span>
           </button>
@@ -55,8 +69,12 @@ export function Failures() {
           className="min-w-0"
         >
           {group.examples.map((example, position) => (
-            <details key={example.id} open={position === 0} className="border-b border-line first:border-t">
-              <summary className="cursor-pointer py-2.5 font-semibold hover:bg-surface">
+            <details
+              key={example.id}
+              open={position === 0}
+              className="border-b border-line first:border-t"
+            >
+              <summary className="cursor-pointer py-2.5 font-semibold hover:bg-wash">
                 {example.question}
               </summary>
               <div className="pb-5">

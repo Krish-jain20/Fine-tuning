@@ -2,9 +2,11 @@ export type Token = { text: string; kind: "keyword" | "text" | "other" };
 
 const TOKEN = /'(?:[^']|'')*'|"(?:[^"]|"")*"|\s+|\w+|./gs;
 const KEYWORDS = new Set(
-  ("select from where join inner left outer cross on and or not in like between is null as " +
+  (
+    "select from where join inner left outer cross on and or not in like between is null as " +
     "group order by having limit distinct intersect union except all asc desc " +
-    "count sum avg min max case when then else end exists cast").split(" "),
+    "count sum avg min max case when then else end exists cast"
+  ).split(" "),
 );
 const BREAK_BEFORE = new Set(
   "from where join inner left group order having limit intersect union except".split(" "),

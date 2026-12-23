@@ -1,3 +1,7 @@
+"use client";
+
+import { motion } from "motion/react";
+import { APPEAR } from "@/lib/motion";
 import { count } from "@/lib/site";
 import type { Result } from "@/lib/types";
 
@@ -9,7 +13,7 @@ export function ResultTable({ result, label }: { result: Result; label: string }
   return (
     <div>
       <div
-        className="overflow-x-auto border border-line bg-surface"
+        className="overflow-x-auto rounded-card border border-line bg-surface"
         tabIndex={0}
         role="region"
         aria-label={label}
@@ -21,7 +25,7 @@ export function ResultTable({ result, label }: { result: Result; label: string }
                 <th
                   key={index}
                   scope="col"
-                  className="border-r border-b border-line bg-page px-2 py-1 text-left font-bold last:border-r-0"
+                  className="border-r border-b border-line bg-wash px-2 py-1 text-left font-bold last:border-r-0"
                 >
                   {column}
                 </th>
@@ -30,7 +34,7 @@ export function ResultTable({ result, label }: { result: Result; label: string }
           </thead>
           <tbody>
             {result.rows.map((row, index) => (
-              <tr key={index}>
+              <motion.tr key={index} variants={APPEAR}>
                 {row.map((cell, position) => (
                   <td
                     key={position}
@@ -39,7 +43,7 @@ export function ResultTable({ result, label }: { result: Result; label: string }
                     {cell === null ? <i className="text-muted">null</i> : String(cell)}
                   </td>
                 ))}
-              </tr>
+              </motion.tr>
             ))}
           </tbody>
         </table>

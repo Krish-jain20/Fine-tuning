@@ -1,9 +1,17 @@
+"use client";
+
+import { motion } from "motion/react";
 import results from "@/data/results.json";
+import { EASE } from "@/lib/motion";
 import { count, percent, points } from "@/lib/site";
 
 const { accuracy, questions } = results.test;
 const ROWS = [
-  { name: "Untrained, simple prompt", color: "var(--color-base-model)", ...accuracy.untrained_simple },
+  {
+    name: "Untrained, simple prompt",
+    color: "var(--color-base-model)",
+    ...accuracy.untrained_simple,
+  },
   {
     name: "Untrained, strong prompt with six examples",
     color: "var(--color-base-model)",
@@ -32,16 +40,26 @@ export function AccuracyChart() {
                 className="relative h-5 bg-[linear-gradient(to_right,var(--color-line)_1px,transparent_1px)] bg-[length:25%_100%]"
                 aria-hidden
               >
-                <div
-                  className="absolute inset-y-0 left-0 rounded-r-[4px]"
+                <motion.div
+                  data-reveal
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 1 }}
+                  transition={{ duration: 0.9, ease: EASE }}
+                  className="absolute inset-y-0 left-0 origin-left rounded-r-[4px]"
                   style={{ width: percent(row.correct, questions), background: row.color }}
                 />
-                <div
+                <motion.div
+                  data-reveal
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true, amount: 1 }}
+                  transition={{ duration: 0.3, delay: 0.7 }}
                   className="absolute top-1/2 h-2.5 -translate-y-1/2 border-x-2 border-ink"
                   style={{ left: `${low * 100}%`, width: `${(high - low) * 100}%` }}
                 >
                   <div className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-ink" />
-                </div>
+                </motion.div>
               </div>
               <p className="mt-1 text-[13px] text-muted">
                 {count(row.correct)} correct. 95% interval {points(low)}% to {points(high)}%.

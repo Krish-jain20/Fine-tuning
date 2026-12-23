@@ -293,9 +293,20 @@ For a query that runs, SQLite itself reports which columns it reads. A rejected 
 report, so its text is matched against the schema, and a column that doesn't exist is shown in the
 table where the model expected it.
 
-### Write the interface by hand
-The plan listed Kokonut UI and React Bits for the question box and small effects. The box is a search
-over saved questions, which their components don't cover, so only Motion is used.
+### Open with every test question at once
+The first picture is a grid of 1,034 squares, one per test question. It shows the 137 answers training
+fixed and also the 65 it broke, which a single percentage hides.
+
+### Pick the head-to-head questions by a rule
+Both models answer 12 questions in turn: every 19th of the 227 recorded ones. Choosing them by hand
+would let us show only good ones. The score is 6 against 8. **Cost:** 12 questions are too few to
+measure anything, so the page's claims rest on the full test.
+
+### Use motion to explain, and one borrowed component
+SQL appears line by line, lines connect the columns a query joins, and charts draw when they scroll
+into view. Visitors who ask for reduced motion see the final state. The animations use Motion. The
+rolling score is CountUp from React Bits, whose license allows use in a website but not resale. The
+design rules follow [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0).
 
 ### Host on GitHub Pages
 It is free for a public repository, needs no card, and keeps the site beside the code.

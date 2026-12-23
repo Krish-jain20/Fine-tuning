@@ -44,11 +44,14 @@ DATABASES = {
     },
 }
 ROWS_SHOWN = 5
+# The head to head plays every 19th recorded question, so that nobody picks the good ones.
+HEAD_TO_HEAD_EVERY = 19
 ROWS_READ = 100_000
 
 _NAME = r"(?:\"[^\"]+\"|`[^`]+`|\w+)"
 _SOURCE = re.compile(rf"\b(?:from|join)\s+({_NAME})(?:\s+(?:as\s+)?({_NAME}))?", re.IGNORECASE)
 _WORD = re.compile(rf"'(?:[^']|'')*'|(?:({_NAME})\s*\.\s*)?({_NAME})")
+_EQUAL = re.compile(rf"({_NAME})\s*\.\s*({_NAME})\s*=\s*({_NAME})\s*\.\s*({_NAME})")
 _NOT_AN_ALIAS = {
     "as", "cross", "except", "group", "having", "inner", "intersect", "join", "left", "limit",
     "natural", "on", "order", "outer", "union", "where",
@@ -143,6 +146,21 @@ def missing_column(sql: str, error: str, tables: list[dict]) -> dict | None:
     return {"table": table, "column": match[2]}
 
 
+def joined_columns(sql: str, tables: list[dict]) -> list[list[str]]:
+    """List the column pairs a query sets equal across two tables: [table, column, table, column]."""
+    known = {t["name"]: {c["name"].lower(): c["name"] for c in t["columns"]} for t in tables}
+    sources = _sources(sql, {name: [] for name in known})
+    pairs = []
+    for match in _EQUAL.finditer(sql):
+        left, right = sources.get(_plain(match[1])), sources.get(_plain(match[3]))
+        if not left or not right or left == right:
+            continue
+        a, b = known[left].get(_plain(match[2])), known[right].get(_plain(match[4]))
+        if a and b and [left, a, right, b] not in pairs:
+            pairs.append([left, a, right, b])
+    return pairs
+
+
 def _plain(name: str) -> str:
     return name.strip('"`').lower()
 
@@ -194,6 +212,7 @@ def recorded_answer(path: Path, score: dict, reference: str, tables: list[dict])
             "error": result.error,
             "missing": missing_column(sql, result.error, tables),
             "uses": columns_named(sql, tables),
+            "joins": joined_columns(sql, tables),
         }
     if not result.ok:
         raise SystemExit(f"{score['id']} now fails: {result.error}")
@@ -203,6 +222,7 @@ def recorded_answer(path: Path, score: dict, reference: str, tables: list[dict])
     return answer | {
         "result": run_for_display(path, sql),
         "uses": columns_read(path, sql, tables),
+        "joins": joined_columns(sql, tables),
     }
 
 
@@ -274,6 +294,38 @@ def build_results() -> dict:
     }  # fmt: skip
 
 
+def build_outcomes(examples, scores: dict[str, dict]) -> list[list]:
+    """Every test question as [question, database, untrained right, fine-tuned right]."""
+    return [
+        [
+            " ".join(example.question.split()),
+            example.db_id,
+            *(int(scores[name][example.id]["outcome"] == CORRECT) for name in ("base", "tuned")),
+        ]
+        for example in examples
+    ]
+
+
+def build_head_to_head(examples, scores: dict[str, dict]) -> dict:
+    """A fixed sample of the recorded questions, with only what the head to head shows."""
+    recorded = [e for db_id in DATABASES for e in examples if e.db_id == db_id]
+    return {
+        "every": HEAD_TO_HEAD_EVERY,
+        "recorded": len(recorded),
+        "questions": [
+            {
+                "id": example.id,
+                "question": " ".join(example.question.split()),
+                **{
+                    name: {key: scores[name][example.id][key] for key in ("sql", "outcome", "error")}
+                    for name in ("base", "tuned")
+                },
+            }
+            for example in recorded[::HEAD_TO_HEAD_EVERY]
+        ],
+    }
+
+
 def write_compact(path: Path, value: object) -> None:
     write_text(path, json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n")
 
@@ -289,6 +341,8 @@ def main() -> None:
         SITE_DATA / "results.json",
         json.dumps(build_results(), indent=2, ensure_ascii=False) + "\n",
     )
+    write_compact(SITE_DATA / "outcomes.json", build_outcomes(examples, scores))
+    write_compact(SITE_DATA / "head_to_head.json", build_head_to_head(examples, scores))
     for db_id in DATABASES:
         runs = build_runs(db_id, spider, [e for e in examples if e.db_id == db_id], scores)
         write_compact(SITE_DATA / "runs" / f"{db_id}.json", runs)

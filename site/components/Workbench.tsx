@@ -1,15 +1,16 @@
 "use client";
 
-import { MotionConfig, useReducedMotion } from "motion/react";
+import { motion, MotionConfig, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import firstRuns from "@/data/runs/concert_singer.json";
 import results from "@/data/results.json";
+import { EASE } from "@/lib/motion";
 import { MODELS, type Runs } from "@/lib/types";
 import { QuestionBox } from "./QuestionBox";
 import { Schema } from "./Schema";
 import { LAST_STEP, Outcome, Trace } from "./Trace";
 
-const STEP_MS = 280;
+const STEP_MS = 420;
 
 // The first database is part of the page. The others load when someone picks them.
 const LOADERS: Record<string, () => Promise<unknown>> = {
@@ -27,9 +28,16 @@ export function Workbench() {
   const [announcement, setAnnouncement] = useState("");
   const wanted = useRef(runs.id);
   const reduceMotion = useReducedMotion();
+  const grid = useRef<HTMLDivElement>(null);
+  const seen = useInView(grid, { once: true, amount: 0.25 });
 
   const database = results.demo.find((entry) => entry.id === runs.id)!;
   const run = runs.questions.find((question) => question.id === questionId)!;
+
+  // Play the first run when it comes into view. Without scripts it is simply shown finished.
+  useEffect(() => {
+    if (seen && !reduceMotion) setStep(1);
+  }, [seen, reduceMotion]);
 
   useEffect(() => {
     if (step >= LAST_STEP) return;
@@ -65,17 +73,20 @@ export function Workbench() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[19rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
+      <div
+        ref={grid}
+        className="grid gap-x-10 gap-y-8 lg:grid-cols-[19rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr]"
+      >
         <section aria-label="Recorded demo" className="min-w-0 lg:col-start-2 lg:row-start-1">
           <fieldset className="mb-5">
             <legend className="mb-1.5 font-semibold">Database</legend>
-            <div className="grid gap-px border border-line-strong bg-line-strong sm:grid-cols-3">
+            <div className="grid overflow-hidden rounded-card border border-line-strong bg-surface sm:grid-cols-3">
               {results.demo.map((entry) => {
                 const checked = (loading ?? runs.id) === entry.id;
                 return (
                   <label
                     key={entry.id}
-                    className={`cursor-pointer px-3 py-2 transition-colors duration-150 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tuned-model ${checked ? "bg-ink text-white" : "bg-surface hover:bg-page"}`}
+                    className={`relative cursor-pointer px-3 py-2 transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tuned-model ${checked ? "text-on-ink" : "hover:bg-wash"}`}
                   >
                     <input
                       type="radio"
@@ -84,8 +95,17 @@ export function Workbench() {
                       checked={checked}
                       onChange={() => choose(entry.id)}
                     />
-                    <span className="block font-semibold">{entry.title}</span>
-                    <span className={`block text-[13px] ${checked ? "text-white/80" : "text-muted"}`}>
+                    {checked && (
+                      <motion.span
+                        layoutId="chosen-database"
+                        className="absolute inset-0 bg-ink"
+                        transition={{ duration: 0.35, ease: EASE }}
+                      />
+                    )}
+                    <span className="relative block font-semibold">{entry.title}</span>
+                    <span
+                      className={`relative block text-[13px] ${checked ? "text-on-ink/80" : "text-muted"}`}
+                    >
                       {loading === entry.id ? "Loading…" : entry.about}
                     </span>
                   </label>
@@ -95,7 +115,11 @@ export function Workbench() {
             {failed && (
               <p role="alert" className="mt-2 text-[15px] text-wrong">
                 That database didn’t load.{" "}
-                <button type="button" className="link cursor-pointer" onClick={() => choose(failed)}>
+                <button
+                  type="button"
+                  className="link cursor-pointer"
+                  onClick={() => choose(failed)}
+                >
                   Try again
                 </button>
               </p>
@@ -141,10 +165,7 @@ export function Workbench() {
           />
         </aside>
 
-        <section
-          aria-labelledby="how"
-          className="min-w-0 lg:col-start-2 lg:row-start-2"
-        >
+        <section aria-labelledby="how" className="min-w-0 lg:col-start-2 lg:row-start-2">
           <h2 id="how" className="section-title mb-4">
             How it works, on this question
           </h2>

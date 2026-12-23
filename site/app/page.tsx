@@ -3,6 +3,8 @@ import { Failures } from "@/components/Failures";
 import { LossChart } from "@/components/LossChart";
 import { Source } from "@/components/Source";
 import { Workbench } from "@/components/Workbench";
+import { Mosaic } from "@/components/Mosaic";
+import { HeadToHead } from "@/components/HeadToHead";
 import results from "@/data/results.json";
 import { BASE_MODEL, count, file, MODEL, percent, points, REPO, SPIDER } from "@/lib/site";
 
@@ -81,17 +83,30 @@ export default function Page() {
       </header>
 
       <main>
-        <div className="pt-6 pb-10 sm:pt-10">
-          <h1 className="max-w-[24ch] text-[2.1rem] leading-[1.08] font-[720] tracking-[-0.02em] [font-stretch:115%] sm:text-[3rem]">
-            Small AI models often get SQL wrong. Training one helped.
-          </h1>
-          <p className="mt-4 max-w-[62ch] text-lg">
-            People need answers from databases but can’t write SQL. I fine-tuned a small open model
-            to write it for them. On {count(questions)} test questions, it went from {simple} right
-            to <b>{tuned}</b>. See what each version wrote:
-          </p>
+        <div className="grid items-center gap-x-14 gap-y-10 pt-6 pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:pt-12 lg:pb-20">
+          <div>
+            <h1 className="max-w-[14ch] text-[2.6rem] leading-[1.04] font-[850] tracking-[-0.025em] sm:text-[3.6rem]">
+              Small AI models often get SQL wrong. Training one helped.
+            </h1>
+            <p className="mt-5 max-w-[50ch] text-lg">
+              People need answers from databases but can’t write SQL. I fine-tuned a small open
+              model to write it for them. On {count(questions)} test questions, it went from{" "}
+              {simple} right to <b>{tuned}</b>.
+            </p>
+          </div>
+          <Mosaic />
         </div>
 
+        {/* The two lanes run to the edges of the window. */}
+        <div className="mb-20 ml-[calc(50%-50vw)] w-screen">
+          <HeadToHead />
+        </div>
+
+        <h2 className="section-title">Look inside any question</h2>
+        <p className="mt-2 mb-8 max-w-[62ch]">
+          Pick a database and a question to see the tables each model used, the SQL it wrote and
+          what came back.
+        </p>
         <Workbench />
 
         <section aria-labelledby="results" className="mt-20 border-t-2 border-ink pt-8">
@@ -127,19 +142,34 @@ export default function Page() {
             </div>
           </div>
 
-          <h3 className="mt-12 text-xl font-bold">Fewer rejected queries, just as many wrong ones</h3>
+          <h3 className="mt-12 text-xl font-bold">
+            Fewer rejected queries, just as many wrong ones
+          </h3>
           <p className="mt-2 max-w-[68ch]">
             After training, about half as many queries were rejected by the database. Queries that
             ran but gave the wrong result didn’t become rarer.
           </p>
-          <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Outcomes for each model">
+          <div
+            className="mt-4 overflow-x-auto"
+            tabIndex={0}
+            role="region"
+            aria-label="Outcomes for each model"
+          >
             <table className="w-full max-w-3xl border-collapse text-[15px] tabular-nums">
               <thead>
                 <tr className="border-b-2 border-ink text-left">
-                  <th scope="col" className="py-2 pr-4">Model</th>
-                  <th scope="col" className="py-2 pr-4 text-right">Right</th>
-                  <th scope="col" className="py-2 pr-4 text-right">Wrong result</th>
-                  <th scope="col" className="py-2 text-right">Rejected or no SQL</th>
+                  <th scope="col" className="py-2 pr-4">
+                    Model
+                  </th>
+                  <th scope="col" className="py-2 pr-4 text-right">
+                    Right
+                  </th>
+                  <th scope="col" className="py-2 pr-4 text-right">
+                    Wrong result
+                  </th>
+                  <th scope="col" className="py-2 text-right">
+                    Rejected or no SQL
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -151,10 +181,14 @@ export default function Page() {
                   ] as const
                 ).map(([name, row]) => (
                   <tr key={name} className="border-b border-line">
-                    <th scope="row" className="py-2 pr-4 text-left font-normal">{name}</th>
+                    <th scope="row" className="py-2 pr-4 text-left font-normal">
+                      {name}
+                    </th>
                     <td className="py-2 pr-4 text-right">{row.correct}</td>
                     <td className="py-2 pr-4 text-right">{row.wrong_result}</td>
-                    <td className="py-2 text-right">{row.sql_error + row.timed_out + row.no_sql}</td>
+                    <td className="py-2 text-right">
+                      {row.sql_error + row.timed_out + row.no_sql}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -179,8 +213,8 @@ export default function Page() {
           </h2>
           <p className="mt-3 mb-6 max-w-[68ch]">
             The fine-tuned model got {failures.total} test questions wrong. These {shown} were drawn
-            at random, then read and grouped by cause. With only {shown}, the group sizes are a rough
-            guide.
+            at random, then read and grouped by cause. With only {shown}, the group sizes are a
+            rough guide.
           </p>
           <Failures />
           <Source paths={["results/final/failures.json"]} />
@@ -244,11 +278,16 @@ export default function Page() {
           <h3 className="mt-10 text-xl font-bold">Check it yourself</h3>
           <ul className="mt-3 space-y-1.5">
             <li>
-              <a className="link" href={REPO}>Code, data and saved answers</a> on GitHub
+              <a className="link" href={REPO}>
+                Code, data and saved answers
+              </a>{" "}
+              on GitHub
             </li>
             <li>
-              <a className="link" href={MODEL}>The fine-tuned adapter</a>, with a code example, on
-              Hugging Face
+              <a className="link" href={MODEL}>
+                The fine-tuned adapter
+              </a>
+              , with a code example, on Hugging Face
             </li>
             <li>
               <a className="link" href={file("results/finetuned/rank16/training.json")}>
@@ -262,10 +301,18 @@ export default function Page() {
 
       <footer className="mt-20 border-t border-line py-6 text-[13px] text-muted">
         Questions and database rows are adapted from{" "}
-        <a className="link" href={SPIDER}>Spider</a> (Yu et al., 2018), under{" "}
-        <a className="link" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-        The original model is{" "}
-        <a className="link" href={BASE_MODEL}>Qwen2.5-Coder 1.5B Instruct</a>.
+        <a className="link" href={SPIDER}>
+          Spider
+        </a>{" "}
+        (Yu et al., 2018), under{" "}
+        <a className="link" href="https://creativecommons.org/licenses/by-sa/4.0/">
+          CC BY-SA 4.0
+        </a>
+        . The original model is{" "}
+        <a className="link" href={BASE_MODEL}>
+          Qwen2.5-Coder 1.5B Instruct
+        </a>
+        .
       </footer>
     </div>
   );
