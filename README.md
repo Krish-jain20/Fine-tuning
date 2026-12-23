@@ -65,6 +65,11 @@ python -m scripts.score_answers results/finetuned/rank16/simple_validation.answe
 python -m scripts.compare_ranks
 ```
 
+## Run the final test
+
+[`notebooks/05_final_test.ipynb`](notebooks/05_final_test.ipynb) scores the fine-tuned model on the
+test set and writes `results/final/report.json`.
+
 ## Run the tests
 
 ```bash

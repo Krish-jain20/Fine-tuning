@@ -191,3 +191,24 @@ with 95% intervals. The test set has not been used.
 
 Training took 114 minutes on one T4 and 5.9 GB of its memory
 ([`training.json`](../results/finetuned/rank16/training.json)).
+
+## Step 4: Rank comparison skipped
+
+The plan was to compare LoRA ranks 8, 16 and 32. Krish chose to skip it, to save 4 to 5 hours of GPU
+time, and to test rank 16. **Cost:** 16 is a common middle value, not one we showed to be best, and
+another rank might score higher. If ranks are compared later, use the validation set only and leave
+the final test result as it is.
+
+## Step 5: Final test
+
+### Test one model, once
+These rules were written before the test was run:
+- The rank 16 model answers all 1,034 test questions once, with the simple prompt it was trained on.
+- It is compared, question by question, with the untrained model using the simple prompt (the effect
+  of training alone) and using the strong prompt (the best we got without training).
+- Nothing is changed because of the result: not the model, the prompts or the scoring.
+- We also report the score without `pets_1`, which shares a table with training databases, and the 49
+  questions whose correct answer is empty.
+
+The notebook checks the model file's fingerprint, so the tested model is the one that was validated.
+Intervals come from redrawing whole databases 10,000 times.
