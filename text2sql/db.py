@@ -29,8 +29,13 @@ def connect_read_only(path: Path) -> sqlite3.Connection:
     return connection
 
 
-def run_query(path: Path, sql: str, timeout: float = DEFAULT_TIMEOUT) -> QueryResult:
-    """Run one query to the end, and report an error instead of raising it."""
+def run_query(
+    path: Path, sql: str, timeout: float = DEFAULT_TIMEOUT, max_rows: int | None = None
+) -> QueryResult:
+    """Run one query and report an error instead of raising it.
+
+    With max_rows, stop reading there: a bad join can return millions of rows.
+    """
     try:
         connection = connect_read_only(path)
     except sqlite3.Error as error:
@@ -46,7 +51,8 @@ def run_query(path: Path, sql: str, timeout: float = DEFAULT_TIMEOUT) -> QueryRe
 
     connection.set_progress_handler(stop_when_late, _CHECK_EVERY)
     try:
-        return QueryResult(rows=connection.execute(sql).fetchall())
+        cursor = connection.execute(sql)
+        return QueryResult(rows=cursor.fetchall() if max_rows is None else cursor.fetchmany(max_rows))
     except (sqlite3.Error, sqlite3.Warning) as error:
         if timed_out:
             return QueryResult(error=f"timed out after {timeout:g} s", timed_out=True)

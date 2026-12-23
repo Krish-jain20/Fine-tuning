@@ -59,3 +59,48 @@ correct. We will report this next to the final score.
 ### Open databases read-only, with a time limit
 Model-written SQL can be slow or destructive. The same function checks the data now and will run
 model output later, so both follow the same rules.
+
+## Step 2: Baseline
+
+### Use Qwen2.5-Coder 1.5B Instruct
+It is built for code, small enough for a free GPU, and licensed Apache 2.0.
+The first plan was Qwen3.5 2B. It was dropped because Unsloth's
+[guide](https://unsloth.ai/docs/models/qwen3.5/fine-tune) advises against 4-bit QLoRA on any Qwen3.5
+model, and QLoRA is the method this project is about. Its newer layers also need extra packages to
+run fast. `scripts/check_training.py` tests that QLoRA works with the chosen model on Kaggle's GPU.
+**Cost:** the model is from 2024, so newer small models may start from a higher score.
+
+### Score by running the SQL
+Two queries can look different and both be right, so we compare results, not text. The rules:
+- Row order counts only if the reference query orders its final result.
+- Column order never counts, as in Spider's own scorer. Extra or missing columns are wrong.
+- Repeated rows count. Decimals are compared to 6 places.
+- An answer that isn't a SELECT, fails, or runs longer than 30 seconds is wrong.
+
+As a check, the reference queries of all 1,572 validation and test questions were scored against
+themselves, and all were marked correct.
+**Cost:** a wrong query can return the right result by luck on this data. Spider's full test suite
+uses many versions of each database to catch that; we use one. So our scores may be a little high,
+for every model alike, and should not be compared directly with published ones.
+
+### Test two prompts
+- **Simple:** the schema and the question.
+- **Strong:** the same message, plus clear rules and six solved examples.
+
+A weak prompt would make fine-tuning look better than it is. The strong prompt shows how far the base
+model gets without training. Both show the same schema text: column types and keys, but no
+values from the tables. Fine-tuning will use the simple prompt.
+
+### Write the prompts from training data only
+The six examples were chosen by hand from six small training databases, to cover six kinds of query:
+an aggregate, ordering, joins, grouping, `NOT IN` and `INTERSECT`. They were fixed before any model
+run. A test checks that none comes from a validation or test database.
+**Cost:** no other prompts were tried, so a better one may exist.
+
+### Always take the most likely token
+The same question then gives the same answer on the same setup. The model's default repetition
+penalty is turned off, because correct SQL has to repeat names from the schema.
+
+### Run in fp16, without 4-bit
+The T4 has no hardware support for bf16. The base model and the fine-tuned one will both be scored
+this way, so the only difference between them is the training.
