@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "gpu": "Tesla T4",
+  "four_bit": true,
+  "batch_size": 4,
+  "losses": [
+    2.3024,
+    1.884,
+    1.5394,
+    1.5394,
+    1.266,
+    0.9995,
+    0.8254,
+    0.5854,
+    0.3942,
+    0.2873
+  ],
+  "seconds_per_step": 0.96,
+  "peak_gpu_memory_gb": 3.83,
+  "passed": true
+}

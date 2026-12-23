@@ -7,6 +7,7 @@ Writes <name>.scores.jsonl (one line per question) and <name>.summary.json next 
 
 import argparse
 import json
+import sqlite3
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
@@ -53,6 +54,8 @@ def score_file(answers_path: Path, spider: Path) -> dict:
         "execution_accuracy": round(counts[CORRECT] / len(examples), 4),
         "outcomes": {name: counts[name] for name in OUTCOMES},
         "answers_cut_off": sum(row["cut_off"] for row in answers.values()),
+        # Versions differ on a few invalid queries: some report an error, some run them.
+        "sqlite_version": sqlite3.sqlite_version,
     }
     write_json(answers_path.with_name(f"{base}.summary.json"), summary)
     return summary

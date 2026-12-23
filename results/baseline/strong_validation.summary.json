@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "split": "validation",
+  "prompt": "strong",
+  "questions": 538,
+  "correct": 357,
+  "execution_accuracy": 0.6636,
+  "outcomes": {
+    "correct": 357,
+    "wrong_result": 93,
+    "sql_error": 88,
+    "timed_out": 0,
+    "no_sql": 0
+  },
+  "answers_cut_off": 0,
+  "sqlite_version": "3.55.0"
+}

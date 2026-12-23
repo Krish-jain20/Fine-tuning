@@ -1,0 +1,1034 @@
+{"id": "dev-00000", "output": "SELECT count(*) FROM singer", "cut_off": false}
+{"id": "dev-00001", "output": "SELECT count(*) FROM singer", "cut_off": false}
+{"id": "dev-00002", "output": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC", "cut_off": false}
+{"id": "dev-00003", "output": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC", "cut_off": false}
+{"id": "dev-00004", "output": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country = 'France'", "cut_off": false}
+{"id": "dev-00005", "output": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country = 'France'", "cut_off": false}
+{"id": "dev-00006", "output": "SELECT T1.song_name ,  T1.song_release_year FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.singer_id = T2.singer_id JOIN concert AS T3 ON T2.concert_id = T3.concert_id ORDER BY T1.age ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00007", "output": "SELECT T1.song_name ,  T1.song_release_year FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.singer_id = T2.singer_id JOIN concert AS T3 ON T2.concert_id = T3.concert_id ORDER BY T1.age ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00008", "output": "SELECT DISTINCT country FROM singer WHERE age > 20", "cut_off": false}
+{"id": "dev-00009", "output": "SELECT DISTINCT country FROM singer WHERE age > 20", "cut_off": false}
+{"id": "dev-00010", "output": "SELECT country ,  count(*) FROM singer GROUP BY country", "cut_off": false}
+{"id": "dev-00011", "output": "SELECT count(*) ,  country FROM singer GROUP BY country", "cut_off": false}
+{"id": "dev-00012", "output": "SELECT T1.song_name FROM singer AS T1 JOIN concert AS T2 ON T1.singer_id = T2.singer_id JOIN singer_in_concert AS T3 ON T2.concert_id = T3.concert_id WHERE T1.age > (SELECT avg(age) FROM singer)", "cut_off": false}
+{"id": "dev-00013", "output": "SELECT T1.song_name FROM singer AS T1 JOIN concert AS T2 ON T1.singer_id = T2.singer_id JOIN singer_in_concert AS T3 ON T2.concert_id = T3.concert_id JOIN concert AS T4 ON T3.concert_id = T4.concert_id WHERE T1.age > (SELECT avg(age) FROM singer)", "cut_off": false}
+{"id": "dev-00014", "output": "SELECT location ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000", "cut_off": false}
+{"id": "dev-00015", "output": "SELECT location ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000", "cut_off": false}
+{"id": "dev-00016", "output": "SELECT max(capacity) ,  avg(capacity) FROM stadium", "cut_off": false}
+{"id": "dev-00017", "output": "SELECT avg(capacity) ,  max(capacity) FROM stadium", "cut_off": false}
+{"id": "dev-00018", "output": "SELECT name ,  capacity FROM stadium WHERE average = ( SELECT max(average) FROM stadium )", "cut_off": false}
+{"id": "dev-00019", "output": "SELECT name ,  capacity FROM stadium WHERE average = ( SELECT max(average) FROM stadium )", "cut_off": false}
+{"id": "dev-00020", "output": "SELECT count(*) FROM concert WHERE YEAR = '2014' OR YEAR = '2015'", "cut_off": false}
+{"id": "dev-00021", "output": "SELECT count(*) FROM concert WHERE YEAR = '2014' OR YEAR = '2015'", "cut_off": false}
+{"id": "dev-00022", "output": "SELECT T1.name ,  count(*) FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id  =  T2.stadium_id GROUP BY T1.stadium_id", "cut_off": false}
+{"id": "dev-00023", "output": "SELECT T1.name ,  count(*) FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id  =  T2.stadium_id GROUP BY T1.stadium_id", "cut_off": false}
+{"id": "dev-00024", "output": "SELECT T1.name ,  T1.capacity FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T2.year  >=  2014 GROUP BY T1.stadium_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00025", "output": "SELECT T1.name ,  T1.capacity FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T2.year  >  2013 GROUP BY T1.stadium_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00026", "output": "SELECT YEAR FROM concert GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00027", "output": "SELECT YEAR FROM concert GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00028", "output": "SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert)", "cut_off": false}
+{"id": "dev-00029", "output": "SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert)", "cut_off": false}
+{"id": "dev-00030", "output": "SELECT country FROM singer WHERE age > 40 INTERSECT SELECT country FROM singer WHERE age < 30", "cut_off": false}
+{"id": "dev-00031", "output": "SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert WHERE YEAR = '2014')", "cut_off": false}
+{"id": "dev-00032", "output": "SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert WHERE YEAR = '2014')", "cut_off": false}
+{"id": "dev-00033", "output": "SELECT T1.concert_Name, T1.theme, COUNT(T2.singer_ID) FROM concert AS T1 JOIN singer_in_concert AS T2 ON T1.concert_ID = T2.concert_ID GROUP BY T1.concert_Name, T1.theme", "cut_off": false}
+{"id": "dev-00034", "output": "SELECT T1.concert_Name ,  T1.theme ,  count(*) FROM concert AS T1 JOIN singer_in_concert AS T2 ON T1.concert_ID  =  T2.concert_ID GROUP BY T1.concert_Name ,  T1.theme", "cut_off": false}
+{"id": "dev-00035", "output": "SELECT T1.name ,  count(*) FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.singer_id  =  T2.singer_id GROUP BY T1.singer_id", "cut_off": false}
+{"id": "dev-00036", "output": "SELECT T1.name ,  count(*) FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.singer_id  =  T2.singer_id GROUP BY T1.singer_id", "cut_off": false}
+{"id": "dev-00037", "output": "SELECT T1.name FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.singer_id = T2.singer_id JOIN concert AS T3 ON T2.concert_id = T3.concert_id WHERE T3.year = '2014'", "cut_off": false}
+{"id": "dev-00038", "output": "SELECT T1.name FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.singer_id = T2.singer_id JOIN concert AS T3 ON T2.concert_id = T3.concert_id WHERE T3.year = '2014'", "cut_off": false}
+{"id": "dev-00039", "output": "SELECT T1.name ,  T1.country FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.singer_id = T2.singer_id JOIN concert AS T3 ON T2.concert_id = T3.concert_id WHERE T3.theme LIKE '%Hey%'", "cut_off": false}
+{"id": "dev-00040", "output": "SELECT T1.name ,  T1.country FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.singer_id = T2.singer_id JOIN concert AS T3 ON T2.concert_id = T3.concert_id WHERE T3.theme LIKE '%Hey%'", "cut_off": false}
+{"id": "dev-00041", "output": "SELECT T1.name ,  T1.location FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T2.year  =  '2014' INTERSECT SELECT T1.name ,  T1.location FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T2.year  =  '2015'", "cut_off": false}
+{"id": "dev-00042", "output": "SELECT T1.name ,  T1.location FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id = T2.stadium_id WHERE T2.year = '2014' INTERSECT SELECT T1.name ,  T1.location FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id = T2.stadium_id WHERE T2.year = '2015'", "cut_off": false}
+{"id": "dev-00043", "output": "SELECT count(*) FROM concert WHERE stadium_id = (SELECT stadium_id FROM stadium ORDER BY capacity DESC LIMIT 1)", "cut_off": false}
+{"id": "dev-00044", "output": "SELECT count(*) FROM concert WHERE stadium_id = (SELECT stadium_id FROM stadium ORDER BY capacity DESC LIMIT 1)", "cut_off": false}
+{"id": "dev-00045", "output": "SELECT count(*) FROM pets WHERE weight  >  10", "cut_off": false}
+{"id": "dev-00046", "output": "SELECT count(*) FROM pets WHERE weight  >  10", "cut_off": false}
+{"id": "dev-00047", "output": "SELECT weight FROM pets WHERE pet_type = 'dog' ORDER BY pet_age ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00048", "output": "SELECT weight FROM pets WHERE pet_type = 'dog' ORDER BY pet_age ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00049", "output": "SELECT pet_type ,  max(weight) FROM pets GROUP BY pet_type", "cut_off": false}
+{"id": "dev-00050", "output": "SELECT pettype ,  max(weight) FROM pets GROUP BY pettype", "cut_off": false}
+{"id": "dev-00051", "output": "SELECT count(*) FROM pets WHERE pet_age > 20", "cut_off": false}
+{"id": "dev-00052", "output": "SELECT count(*) FROM pets WHERE pet_age  >  20", "cut_off": false}
+{"id": "dev-00053", "output": "SELECT count(*) FROM pets AS T1 JOIN has_pet AS T2 ON T1.PetID = T2.PetID JOIN student AS T3 ON T2.StuID = T3.StuID WHERE T3.sex = 'F' AND T1.pettype = 'dog'", "cut_off": false}
+{"id": "dev-00054", "output": "SELECT count(*) FROM pets AS T1 JOIN has_pet AS T2 ON T1.PetID = T2.PetID JOIN student AS T3 ON T2.StuID = T3.StuID WHERE T3.sex = 'F' AND T1.pettype = 'Dog'", "cut_off": false}
+{"id": "dev-00055", "output": "SELECT count(DISTINCT pettype) FROM pets", "cut_off": false}
+{"id": "dev-00056", "output": "SELECT count(DISTINCT pettype) FROM pets", "cut_off": false}
+{"id": "dev-00057", "output": "SELECT T1.fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T2.petid = T3.petid WHERE T3.pettype = 'cat' OR T3.pettype = 'dog'", "cut_off": false}
+{"id": "dev-00058", "output": "SELECT T1.fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T2.petid = T3.petid WHERE T3.pettype = 'cat' OR T3.pettype = 'dog'", "cut_off": false}
+{"id": "dev-00059", "output": "SELECT T1.fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T2.petid = T3.petid WHERE T3.pettype = 'cat' INTERSECT SELECT T1.fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T2.petid = T3.petid WHERE T3.pettype = 'dog'", "cut_off": false}
+{"id": "dev-00060", "output": "SELECT T1.fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T2.petid = T3.petid WHERE T3.pettype = 'cat' INTERSECT SELECT T1.fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T2.petid = T3.petid WHERE T3.pettype = 'dog'", "cut_off": false}
+{"id": "dev-00061", "output": "SELECT T1.major ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T2.petid = T3.petid WHERE T3.pettype != 'cat'", "cut_off": false}
+{"id": "dev-00062", "output": "SELECT T1.major ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T2.petid = T3.petid WHERE T3.pettype != 'cat'", "cut_off": false}
+{"id": "dev-00063", "output": "SELECT StuID FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet WHERE PetID IN (SELECT PetID FROM Pets WHERE PetType = 'Cat'))", "cut_off": false}
+{"id": "dev-00064", "output": "SELECT StuID FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet WHERE PetID IN (SELECT PetID FROM Pets WHERE PetType = 'Cat'))", "cut_off": false}
+{"id": "dev-00065", "output": "SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T2.petid = T3.petid WHERE T3.pettype = 'dog' EXCEPT SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T2.petid = T3.petid WHERE T3.pettype = 'cat'", "cut_off": false}
+{"id": "dev-00066", "output": "SELECT T1.fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T2.petid = T3.petid WHERE T3.pettype = 'dog' AND T3.pettype != 'cat'", "cut_off": false}
+{"id": "dev-00067", "output": "SELECT PetType, weight FROM pets ORDER BY pet_age ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00068", "output": "SELECT T1.PetType, T1.weight FROM pets AS T1 JOIN has_pet AS T2 ON T1.PetID = T2.PetID ORDER BY T2.pet_age ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00069", "output": "SELECT petid ,  weight FROM pets WHERE pet_age  >  1", "cut_off": false}
+{"id": "dev-00070", "output": "SELECT petid ,  weight FROM pets WHERE pet_age  >  1", "cut_off": false}
+{"id": "dev-00071", "output": "SELECT pettype ,  avg(age) ,  max(age) FROM pets GROUP BY pettype", "cut_off": false}
+{"id": "dev-00072", "output": "SELECT pettype ,  avg(age) ,  max(age) FROM pets GROUP BY pettype", "cut_off": false}
+{"id": "dev-00073", "output": "SELECT pettype ,  avg(weight) FROM pets GROUP BY pettype", "cut_off": false}
+{"id": "dev-00074", "output": "SELECT pettype ,  avg(weight) FROM pets GROUP BY pettype", "cut_off": false}
+{"id": "dev-00075", "output": "SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid", "cut_off": false}
+{"id": "dev-00076", "output": "SELECT DISTINCT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid", "cut_off": false}
+{"id": "dev-00077", "output": "SELECT petid FROM has_pet WHERE StuID = (SELECT StuID FROM student WHERE LName = 'Smith')", "cut_off": false}
+{"id": "dev-00078", "output": "SELECT petid FROM has_pet WHERE StuID = (SELECT StuID FROM student WHERE LName = 'Smith')", "cut_off": false}
+{"id": "dev-00079", "output": "SELECT count(*) ,  T1.StuID FROM has_pet AS T1 JOIN pets AS T2 ON T1.PetID = T2.PetID GROUP BY T1.StuID", "cut_off": false}
+{"id": "dev-00080", "output": "SELECT StuID ,  count(*) FROM has_pet GROUP BY StuID", "cut_off": false}
+{"id": "dev-00081", "output": "SELECT T1.fname ,  T1.sex FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid GROUP BY T1.fname ,  T1.sex HAVING count(*)  >  1", "cut_off": false}
+{"id": "dev-00082", "output": "SELECT T1.fname ,  T1.sex FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid GROUP BY T1.fname ,  T1.sex HAVING count(*)  >  1", "cut_off": false}
+{"id": "dev-00083", "output": "SELECT T1.lname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T2.petid = T3.petid WHERE T3.pettype = 'cat' AND T3.pet_age = 3", "cut_off": false}
+{"id": "dev-00084", "output": "SELECT T1.lname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T2.petid = T3.petid WHERE T3.pettype = 'cat' AND T3.pet_age = 3", "cut_off": false}
+{"id": "dev-00085", "output": "SELECT avg(age) FROM student WHERE StuID NOT IN (SELECT StuID FROM has_pet)", "cut_off": false}
+{"id": "dev-00086", "output": "SELECT avg(age) FROM student WHERE StuID NOT IN (SELECT StuID FROM has_pet)", "cut_off": false}
+{"id": "dev-00087", "output": "SELECT count(*) FROM continents", "cut_off": false}
+{"id": "dev-00088", "output": "SELECT count(*) FROM continents", "cut_off": false}
+{"id": "dev-00089", "output": "SELECT T1.contid ,  T1.continent ,  count(*) FROM countries AS T1 JOIN continents AS T2 ON T1.continent = T2.contid GROUP BY T1.contid ,  T1.continent", "cut_off": false}
+{"id": "dev-00090", "output": "SELECT T1.contid ,  T1.continent ,  count(*) FROM countries AS T1 JOIN continents AS T2 ON T1.continent = T2.contid GROUP BY T1.contid", "cut_off": false}
+{"id": "dev-00091", "output": "SELECT count(*) FROM countries", "cut_off": false}
+{"id": "dev-00092", "output": "SELECT count(*) FROM countries", "cut_off": false}
+{"id": "dev-00093", "output": "SELECT T1.FullName ,  T1.Id ,  count(*) FROM car_makers AS T1 JOIN model_list AS T2 ON T1.Id = T2.Maker GROUP BY T1.FullName", "cut_off": false}
+{"id": "dev-00094", "output": "SELECT T1.FullName ,  T1.Id ,  count(*) FROM car_makers AS T1 JOIN model_list AS T2 ON T1.Id = T2.Maker GROUP BY T1.FullName", "cut_off": false}
+{"id": "dev-00095", "output": "SELECT model FROM car_names WHERE id = (SELECT id FROM cars_data ORDER BY horsepower ASC LIMIT 1)", "cut_off": false}
+{"id": "dev-00096", "output": "SELECT T2.Model FROM cars_data AS T1 JOIN model_list AS T2 ON T1.Model = T2.Model ORDER BY T1.Horsepower ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00097", "output": "SELECT T2.Model FROM car_names AS T1 JOIN model_list AS T2 ON T1.Model = T2.Model WHERE T1.Weight < (SELECT avg(weight) FROM car_names)", "cut_off": false}
+{"id": "dev-00098", "output": "SELECT T2.Model FROM car_names AS T1 JOIN model_list AS T2 ON T1.Model = T2.Model WHERE T1.Weight < (SELECT avg(weight) FROM car_names)", "cut_off": false}
+{"id": "dev-00099", "output": "SELECT T1.FullName FROM car_makers AS T1 JOIN car_names AS T2 ON T1.Id = T2.MakeId JOIN cars_data AS T3 ON T2.MakeId = T3.MakeId WHERE T3.Year = 1970", "cut_off": false}
+{"id": "dev-00100", "output": "SELECT DISTINCT T1.FullName FROM car_makers AS T1 JOIN car_names AS T2 ON T1.Id = T2.MakeId JOIN cars_data AS T3 ON T2.MakeId = T3.MakeId WHERE T3.Year = 1970", "cut_off": false}
+{"id": "dev-00101", "output": "SELECT T1.Make, T1.Year FROM cars_data AS T1 JOIN car_names AS T2 ON T1.MakeId = T2.MakeId ORDER BY T1.Year ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00102", "output": "SELECT T1.FullName, T2.Year FROM car_makers AS T1 JOIN car_names AS T2 ON T1.Id = T2.MakeId ORDER BY T2.Year ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00103", "output": "SELECT DISTINCT T1.Model FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.Id WHERE T2.Year > 1980", "cut_off": false}
+{"id": "dev-00104", "output": "SELECT DISTINCT T2.Model FROM car_names AS T1 JOIN model_list AS T2 ON T1.Model = T2.Model WHERE T1.Year > 1980", "cut_off": false}
+{"id": "dev-00105", "output": "SELECT T1.continent ,  count(*) FROM continents AS T1 JOIN countries AS T2 ON T1.contid = T2.continent JOIN car_makers AS T3 ON T2.countryid = T3.country GROUP BY T1.continent", "cut_off": false}
+{"id": "dev-00106", "output": "SELECT T1.continent ,  count(*) FROM continents AS T1 JOIN countries AS T2 ON T1.contid = T2.continent JOIN car_makers AS T3 ON T2.countryid = T3.country GROUP BY T1.continent", "cut_off": false}
+{"id": "dev-00107", "output": "SELECT T1.CountryName FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country GROUP BY T1.CountryName ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00108", "output": "SELECT T2.CountryName FROM car_makers AS T1 JOIN countries AS T2 ON T1.Country = T2.CountryId GROUP BY T2.CountryName ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00109", "output": "SELECT count(*) ,  T2.FullName FROM car_makers AS T1 JOIN model_list AS T2 ON T1.Id = T2.Maker GROUP BY T2.FullName", "cut_off": false}
+{"id": "dev-00110", "output": "SELECT count(*) ,  T1.FullName FROM car_makers AS T1 JOIN model_list AS T2 ON T1.Id = T2.Maker GROUP BY T1.FullName", "cut_off": false}
+{"id": "dev-00111", "output": "SELECT accelerate FROM cars_data WHERE makeid = (SELECT id FROM car_names WHERE make = 'amc' AND model = 'hornet sportabout (sw)')", "cut_off": false}
+{"id": "dev-00112", "output": "SELECT Accelerate FROM cars_data WHERE Model = 'amc hornet sportabout (sw)'", "cut_off": false}
+{"id": "dev-00113", "output": "SELECT count(*) FROM car_makers WHERE country = 'France'", "cut_off": false}
+{"id": "dev-00114", "output": "SELECT count(*) FROM car_makers WHERE country = 'France'", "cut_off": false}
+{"id": "dev-00115", "output": "SELECT count(*) FROM car_names WHERE country = 'USA'", "cut_off": false}
+{"id": "dev-00116", "output": "SELECT count(*) FROM car_names AS T1 JOIN car_makers AS T2 ON T1.Make = T2.id JOIN countries AS T3 ON T2.Country = T3.CountryId WHERE T3.CountryName = 'United States'", "cut_off": false}
+{"id": "dev-00117", "output": "SELECT avg(MPG) FROM cars_data WHERE Cylinders = 4", "cut_off": false}
+{"id": "dev-00118", "output": "SELECT avg(MPG) FROM cars_data WHERE Cylinders = 4", "cut_off": false}
+{"id": "dev-00119", "output": "SELECT min(weight) FROM cars_data WHERE cylinders = 8 AND year = 1974", "cut_off": false}
+{"id": "dev-00120", "output": "SELECT min(weight) FROM cars_data WHERE cylinders = 8 AND year = 1974", "cut_off": false}
+{"id": "dev-00121", "output": "SELECT maker ,  model FROM car_makers JOIN model_list ON car_makers.id = model_list.maker", "cut_off": false}
+{"id": "dev-00122", "output": "SELECT T1.FullName ,  T2.Model FROM car_makers AS T1 JOIN model_list AS T2 ON T1.Id = T2.Maker", "cut_off": false}
+{"id": "dev-00123", "output": "SELECT T1.CountryName ,  T1.CountryId FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country GROUP BY T1.CountryName ,  T1.CountryId HAVING count(*)  >=  1", "cut_off": false}
+{"id": "dev-00124", "output": "SELECT T1.CountryName ,  T1.CountryId FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country GROUP BY T1.CountryName ,  T1.CountryId HAVING count(*)  >=  1", "cut_off": false}
+{"id": "dev-00125", "output": "SELECT count(*) FROM cars_data WHERE horsepower  >  150", "cut_off": false}
+{"id": "dev-00126", "output": "SELECT count(*) FROM cars_data WHERE horsepower  >  150", "cut_off": false}
+{"id": "dev-00127", "output": "SELECT AVG(Weight) FROM cars_data GROUP BY YEAR", "cut_off": false}
+{"id": "dev-00128", "output": "SELECT AVG(Weight) ,  AVG(Year) FROM cars_data GROUP BY Year", "cut_off": false}
+{"id": "dev-00129", "output": "SELECT T1.CountryName FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country WHERE T1.Continent = 'Europe' GROUP BY T1.CountryName HAVING COUNT(*) >= 3", "cut_off": false}
+{"id": "dev-00130", "output": "SELECT T1.CountryName FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country WHERE T1.Continent = 'Europe' GROUP BY T1.CountryName HAVING COUNT(*) >= 3", "cut_off": false}
+{"id": "dev-00131", "output": "SELECT MAX(Horsepower) ,  T1.Make FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.Id WHERE T2.Cylinders = 3", "cut_off": false}
+{"id": "dev-00132", "output": "SELECT MAX(Horsepower) ,  T1.Maker FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.Id WHERE T2.Cylinders = 3", "cut_off": false}
+{"id": "dev-00133", "output": "SELECT model FROM car_names WHERE MPG = (SELECT max(MPG) FROM cars_data)", "cut_off": false}
+{"id": "dev-00134", "output": "SELECT model FROM car_names ORDER BY MPG DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00135", "output": "SELECT AVG(Horsepower) FROM cars_data WHERE YEAR < 1980", "cut_off": false}
+{"id": "dev-00136", "output": "SELECT AVG(Horsepower) FROM cars_data WHERE YEAR < 1980", "cut_off": false}
+{"id": "dev-00137", "output": "SELECT AVG(edispl) FROM cars_data WHERE Model = 'Volvo'", "cut_off": false}
+{"id": "dev-00138", "output": "SELECT AVG(edispl) FROM cars_data WHERE make = 'Volvo'", "cut_off": false}
+{"id": "dev-00139", "output": "SELECT cylinders ,  max(accelerate) FROM cars_data GROUP BY cylinders", "cut_off": false}
+{"id": "dev-00140", "output": "SELECT max(Accelerate) FROM cars_data GROUP BY Cylinders", "cut_off": false}
+{"id": "dev-00141", "output": "SELECT model FROM car_names GROUP BY model ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00142", "output": "SELECT model FROM car_names GROUP BY model ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00143", "output": "SELECT count(*) FROM cars_data WHERE cylinders > 4", "cut_off": false}
+{"id": "dev-00144", "output": "SELECT count(*) FROM cars_data WHERE cylinders > 4", "cut_off": false}
+{"id": "dev-00145", "output": "SELECT count(*) FROM cars_data WHERE year = 1980", "cut_off": false}
+{"id": "dev-00146", "output": "SELECT count(*) FROM cars_data WHERE YEAR = 1980", "cut_off": false}
+{"id": "dev-00147", "output": "SELECT count(*) FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.Maker WHERE T1.FullName = 'American Motor Company'", "cut_off": false}
+{"id": "dev-00148", "output": "SELECT count(*) FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.Maker WHERE T1.FullName = 'American Motor Company'", "cut_off": false}
+{"id": "dev-00149", "output": "SELECT T1.FullName ,  T1.Id FROM car_makers AS T1 JOIN model_list AS T2 ON T1.Id = T2.Maker GROUP BY T1.FullName ,  T1.Id HAVING count(*)  >  3", "cut_off": false}
+{"id": "dev-00150", "output": "SELECT T1.FullName ,  T1.Id FROM car_makers AS T1 JOIN model_list AS T2 ON T1.Id = T2.Maker GROUP BY T1.FullName ,  T1.Id HAVING count(*)  >  3", "cut_off": false}
+{"id": "dev-00151", "output": "SELECT T1.Model FROM car_makers AS T1 JOIN model_list AS T2 ON T1.Id = T2.Maker JOIN car_names AS T3 ON T2.Model = T3.Model WHERE T1.FullName = 'General Motors' OR T3.Weight > 3500", "cut_off": false}
+{"id": "dev-00152", "output": "SELECT DISTINCT T2.Model FROM car_makers AS T1 JOIN model_list AS T2 ON T1.Id = T2.Maker WHERE T1.FullName = 'General Motors' OR T2.Weight > 3500", "cut_off": false}
+{"id": "dev-00153", "output": "SELECT DISTINCT YEAR FROM cars_data WHERE Weight BETWEEN 3000 AND 4000", "cut_off": false}
+{"id": "dev-00154", "output": "SELECT DISTINCT YEAR FROM cars_data WHERE Weight < 4000 INTERSECT SELECT DISTINCT YEAR FROM cars_data WHERE Weight > 3000", "cut_off": false}
+{"id": "dev-00155", "output": "SELECT Horsepower FROM cars_data ORDER BY Accelerate DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00156", "output": "SELECT Horsepower FROM cars_data ORDER BY Accelerate DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00157", "output": "SELECT COUNT(Cylinders) FROM cars_data WHERE Model = 'Volvo' ORDER BY Accelerate ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00158", "output": "SELECT COUNT(Cylinders) FROM cars_data WHERE Model = 'Volvo' AND Edispl = (SELECT MIN(Edispl) FROM cars_data WHERE Model = 'Volvo')", "cut_off": false}
+{"id": "dev-00159", "output": "SELECT count(*) FROM cars_data WHERE accelerate > (SELECT max(horsepower) FROM cars_data)", "cut_off": false}
+{"id": "dev-00160", "output": "SELECT count(*) FROM cars_data WHERE accelerate > (SELECT max(horsepower) FROM cars_data)", "cut_off": false}
+{"id": "dev-00161", "output": "SELECT count(*) FROM countries WHERE countryid IN (SELECT country FROM car_makers GROUP BY country HAVING count(*)  >  2)", "cut_off": false}
+{"id": "dev-00162", "output": "SELECT count(*) FROM countries WHERE countryid IN (SELECT country FROM car_makers GROUP BY country HAVING count(*) > 2)", "cut_off": false}
+{"id": "dev-00163", "output": "SELECT count(*) FROM cars_data WHERE cylinders > 6", "cut_off": false}
+{"id": "dev-00164", "output": "SELECT count(*) FROM cars_data WHERE cylinders > 6", "cut_off": false}
+{"id": "dev-00165", "output": "SELECT T2.Model FROM cars_data AS T1 JOIN model_list AS T2 ON T1.Model = T2.Model WHERE T1.Cylinders = 4 ORDER BY T1.Horsepower DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00166", "output": "SELECT T2.Model FROM cars_data AS T1 JOIN model_list AS T2 ON T1.Model = T2.Model WHERE T1.Cylinders = 4 ORDER BY T1.Horsepower DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00167", "output": "SELECT T1.MakeId, T1.Make FROM cars_data AS T1 JOIN car_names AS T2 ON T1.MakeId = T2.MakeId WHERE T1.Horsepower < (SELECT MIN(Horsepower) FROM cars_data) AND T1.Cylinders <= 3", "cut_off": false}
+{"id": "dev-00168", "output": "SELECT T1.MakeId ,  T1.Make FROM cars_data AS T1 JOIN car_names AS T2 ON T1.MakeId = T2.MakeId WHERE T1.Horsepower != ( SELECT MIN(Horsepower) FROM cars_data ) AND T1.Cylinders < 4", "cut_off": false}
+{"id": "dev-00169", "output": "SELECT max(MPG) FROM cars_data WHERE Cylinders = 8 OR Year < 1980", "cut_off": false}
+{"id": "dev-00170", "output": "SELECT max(MPG) FROM cars_data WHERE Cylinders = 8 OR Year < 1980", "cut_off": false}
+{"id": "dev-00171", "output": "SELECT T1.Model FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.Id WHERE T2.Weight < 3500 AND T2.Maker != 'Ford Motor Company'", "cut_off": false}
+{"id": "dev-00172", "output": "SELECT DISTINCT T1.Model FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.Id WHERE T2.Weight < 3500 AND T2.Maker != 'Ford'", "cut_off": false}
+{"id": "dev-00173", "output": "SELECT countryname FROM countries WHERE countryid NOT IN (SELECT country FROM car_makers)", "cut_off": false}
+{"id": "dev-00174", "output": "SELECT countryname FROM countries WHERE countryid NOT IN (SELECT country FROM car_makers)", "cut_off": false}
+{"id": "dev-00175", "output": "SELECT T1.id ,  T1.maker FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id  =  T2.maker GROUP BY T1.id ,  T1.maker HAVING count(*)  >=  2 AND count(*)  >  3", "cut_off": false}
+{"id": "dev-00176", "output": "SELECT T1.id ,  T1.maker FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.maker JOIN car_names AS T3 ON T2.model = T3.model WHERE T3.weight > 3 GROUP BY T1.id ,  T1.maker HAVING count(*) >= 2", "cut_off": false}
+{"id": "dev-00177", "output": "SELECT T1.CountryId ,  T1.CountryName FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country JOIN model_list AS T3 ON T2.Id = T3.Maker WHERE T3.Model = 'fiat' GROUP BY T1.CountryId ,  T1.CountryName HAVING count(*)  >  3", "cut_off": false}
+{"id": "dev-00178", "output": "SELECT T1.CountryId ,  T1.CountryName FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country WHERE T2.CountryId IN ( SELECT Country FROM car_makers GROUP BY Country HAVING count(*)  >  3 ) INTERSECT SELECT T1.CountryId ,  T1.CountryName FROM countries AS T1 JOIN model_list AS T2 ON T1.CountryId = T2.Country WHERE T2.Model = 'Fiat'", "cut_off": false}
+{"id": "dev-00179", "output": "SELECT Country FROM airlines WHERE Airline = 'JetBlue Airways'", "cut_off": false}
+{"id": "dev-00180", "output": "SELECT country FROM airlines WHERE abbreviation = 'Jetblue Airways'", "cut_off": false}
+{"id": "dev-00181", "output": "SELECT Abbreviation FROM airlines WHERE Airline = 'JetBlue Airways'", "cut_off": false}
+{"id": "dev-00182", "output": "SELECT Abbreviation FROM airlines WHERE Airline = 'Jetblue Airways'", "cut_off": false}
+{"id": "dev-00183", "output": "SELECT Airline, Abbreviation FROM airlines WHERE Country = 'USA'", "cut_off": false}
+{"id": "dev-00184", "output": "SELECT Airline, Abbreviation FROM airlines WHERE Country = 'USA'", "cut_off": false}
+{"id": "dev-00185", "output": "SELECT AirportCode, AirportName FROM airports WHERE City = 'Anthony'", "cut_off": false}
+{"id": "dev-00186", "output": "SELECT AirportCode ,  AirportName FROM airports WHERE city = 'Anthony'", "cut_off": false}
+{"id": "dev-00187", "output": "SELECT count(*) FROM airlines", "cut_off": false}
+{"id": "dev-00188", "output": "SELECT count(*) FROM airlines", "cut_off": false}
+{"id": "dev-00189", "output": "SELECT count(*) FROM airports", "cut_off": false}
+{"id": "dev-00190", "output": "SELECT count(*) FROM airports", "cut_off": false}
+{"id": "dev-00191", "output": "SELECT count(*) FROM flights", "cut_off": false}
+{"id": "dev-00192", "output": "SELECT count(*) FROM flights", "cut_off": false}
+{"id": "dev-00193", "output": "SELECT Airline FROM airlines WHERE Abbreviation = 'UAL'", "cut_off": false}
+{"id": "dev-00194", "output": "SELECT Airline FROM airlines WHERE Abbreviation = 'UAL'", "cut_off": false}
+{"id": "dev-00195", "output": "SELECT count(*) FROM airlines WHERE country = 'USA'", "cut_off": false}
+{"id": "dev-00196", "output": "SELECT count(*) FROM airlines WHERE country = 'USA'", "cut_off": false}
+{"id": "dev-00197", "output": "SELECT city ,  country FROM airports WHERE airportcode = 'ALTN'", "cut_off": false}
+{"id": "dev-00198", "output": "SELECT city ,  country FROM airports WHERE airportcode = 'ALTN'", "cut_off": false}
+{"id": "dev-00199", "output": "SELECT AirportName FROM airports WHERE AirportCode = 'AKO'", "cut_off": false}
+{"id": "dev-00200", "output": "SELECT AirportName FROM airports WHERE AirportCode = 'AKO'", "cut_off": false}
+{"id": "dev-00201", "output": "SELECT airportname FROM airports WHERE city = 'Aberdeen'", "cut_off": false}
+{"id": "dev-00202", "output": "SELECT airportname FROM airports WHERE city = 'aberdeen'", "cut_off": false}
+{"id": "dev-00203", "output": "SELECT count(*) FROM flights WHERE SourceAirport = 'APG'", "cut_off": false}
+{"id": "dev-00204", "output": "SELECT count(*) FROM flights WHERE SourceAirport = 'APG'", "cut_off": false}
+{"id": "dev-00205", "output": "SELECT count(*) FROM flights WHERE destairport = 'ATO'", "cut_off": false}
+{"id": "dev-00206", "output": "SELECT count(*) FROM flights WHERE SourceAirport = 'ATO'", "cut_off": false}
+{"id": "dev-00207", "output": "SELECT count(*) FROM flights WHERE sourceairport = 'ABERDEEN'", "cut_off": false}
+{"id": "dev-00208", "output": "SELECT count(*) FROM flights WHERE sourceairport = 'ABERDEEN'", "cut_off": false}
+{"id": "dev-00209", "output": "SELECT count(*) FROM flights WHERE destairport = 'ABERDEEN'", "cut_off": false}
+{"id": "dev-00210", "output": "SELECT count(*) FROM flights WHERE destairport = 'ABERDEEN'", "cut_off": false}
+{"id": "dev-00211", "output": "SELECT count(*) FROM flights WHERE sourceairport = 'Aberdeen' AND destairport = 'Ashley'", "cut_off": false}
+{"id": "dev-00212", "output": "SELECT count(*) FROM flights WHERE sourceairport = 'Aberdeen' AND destairport = 'Ashley'", "cut_off": false}
+{"id": "dev-00213", "output": "SELECT count(*) FROM flights WHERE Airline = 'JetBlue Airways'", "cut_off": false}
+{"id": "dev-00214", "output": "SELECT count(*) FROM flights WHERE Airline = 'Jetblue Airways'", "cut_off": false}
+{"id": "dev-00215", "output": "SELECT count(*) FROM flights WHERE Airline = 'United Airlines' AND DestAirport = 'ASY'", "cut_off": false}
+{"id": "dev-00216", "output": "SELECT count(*) FROM flights WHERE SourceAirport = 'ASY' AND Airline = 'United Airlines'", "cut_off": false}
+{"id": "dev-00217", "output": "SELECT count(*) FROM flights WHERE Airline = 'United Airlines' AND SourceAirport = 'AHD'", "cut_off": false}
+{"id": "dev-00218", "output": "SELECT count(*) FROM flights WHERE SourceAirport = 'AHD' AND Airline = 'United Airlines'", "cut_off": false}
+{"id": "dev-00219", "output": "SELECT count(*) FROM flights WHERE SourceAirport = 'Aberdeen' AND Airline = 'United Airlines'", "cut_off": false}
+{"id": "dev-00220", "output": "SELECT count(*) FROM flights WHERE SourceAirport = 'ABERDEEN' AND Airline = 'UNITED'", "cut_off": false}
+{"id": "dev-00221", "output": "SELECT city FROM airports WHERE airportcode IN (SELECT destairport FROM flights GROUP BY destairport ORDER BY count(*) DESC LIMIT 1)", "cut_off": false}
+{"id": "dev-00222", "output": "SELECT T1.city FROM airports AS T1 JOIN flights AS T2 ON T1.airportcode = T2.destairport GROUP BY T1.city ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00223", "output": "SELECT city FROM airports WHERE airportcode IN (SELECT sourceairport FROM flights GROUP BY sourceairport ORDER BY count(*) DESC LIMIT 1)", "cut_off": false}
+{"id": "dev-00224", "output": "SELECT city FROM airports GROUP BY city ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00225", "output": "SELECT AirportCode FROM airports WHERE AirportCode = (SELECT AirportCode FROM flights GROUP BY AirportCode ORDER BY count(*) DESC LIMIT 1)", "cut_off": false}
+{"id": "dev-00226", "output": "SELECT AirportCode FROM flights GROUP BY SourceAirport ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00227", "output": "SELECT AirportCode FROM airports GROUP BY AirportCode ORDER BY count(*) ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00228", "output": "SELECT AirportCode FROM airports ORDER BY count(*) ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00229", "output": "SELECT T1.Airline FROM flights AS T1 JOIN airlines AS T2 ON T1.Airline = T2.uid GROUP BY T1.Airline ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00230", "output": "SELECT T1.Airline FROM flights AS T1 JOIN airlines AS T2 ON T1.Airline = T2.uid GROUP BY T1.Airline ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00231", "output": "SELECT Abbreviation ,  Country FROM airlines ORDER BY count(*) ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00232", "output": "SELECT Abbreviation ,  Country FROM airlines ORDER BY count(*) ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00233", "output": "SELECT DISTINCT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.AirportCode = 'AHD'", "cut_off": false}
+{"id": "dev-00234", "output": "SELECT DISTINCT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.AirportCode = 'AHD'", "cut_off": false}
+{"id": "dev-00235", "output": "SELECT DISTINCT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.AirportName = 'AHD'", "cut_off": false}
+{"id": "dev-00236", "output": "SELECT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.DestAirport = T2.AirportCode WHERE T2.AirportCode = 'AHD'", "cut_off": false}
+{"id": "dev-00237", "output": "SELECT DISTINCT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.AirportCode = 'APG' INTERSECT SELECT DISTINCT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.DestAirport = T2.AirportCode WHERE T2.AirportCode = 'CVO'", "cut_off": false}
+{"id": "dev-00238", "output": "SELECT DISTINCT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.AirportCode = 'APG' INTERSECT SELECT DISTINCT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.DestAirport = T2.AirportCode WHERE T2.AirportCode = 'CVO'", "cut_off": false}
+{"id": "dev-00239", "output": "SELECT DISTINCT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.AirportCode = 'CVO' EXCEPT SELECT DISTINCT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.AirportCode = 'APG'", "cut_off": false}
+{"id": "dev-00240", "output": "SELECT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.City = 'CVO' EXCEPT SELECT T1.Airline FROM flights AS T1 JOIN airports AS T2 ON T1.DestAirport = T2.AirportCode WHERE T2.City = 'APG'", "cut_off": false}
+{"id": "dev-00241", "output": "SELECT DISTINCT T1.Airline FROM flights AS T1 JOIN airlines AS T2 ON T1.Airline = T2.uid GROUP BY T1.Airline HAVING count(*) >= 10", "cut_off": false}
+{"id": "dev-00242", "output": "SELECT DISTINCT T1.Airline FROM flights AS T1 JOIN airlines AS T2 ON T1.Airline = T2.uid GROUP BY T1.Airline HAVING count(*) >= 10", "cut_off": false}
+{"id": "dev-00243", "output": "SELECT Airline FROM flights GROUP BY Airline HAVING count(*) < 200", "cut_off": false}
+{"id": "dev-00244", "output": "SELECT Airline FROM flights GROUP BY Airline HAVING count(*) < 200", "cut_off": false}
+{"id": "dev-00245", "output": "SELECT FlightNo FROM flights WHERE Airline = 'United Airlines'", "cut_off": false}
+{"id": "dev-00246", "output": "SELECT FlightNo FROM flights WHERE Airline = 'United Airlines'", "cut_off": false}
+{"id": "dev-00247", "output": "SELECT FlightNo FROM flights WHERE SourceAirport = 'APG'", "cut_off": false}
+{"id": "dev-00248", "output": "SELECT FlightNo FROM flights WHERE SourceAirport = 'APG'", "cut_off": false}
+{"id": "dev-00249", "output": "SELECT FlightNo FROM flights WHERE DestAirport = 'APG'", "cut_off": false}
+{"id": "dev-00250", "output": "SELECT FlightNo FROM flights WHERE DestAirport = 'APG'", "cut_off": false}
+{"id": "dev-00251", "output": "SELECT FlightNo FROM flights WHERE SourceAirport = 'Aberdeen'", "cut_off": false}
+{"id": "dev-00252", "output": "SELECT FlightNo FROM flights WHERE SourceAirport = 'ABERDEEN'", "cut_off": false}
+{"id": "dev-00253", "output": "SELECT FlightNo FROM flights WHERE DestAirport = 'Aberdeen'", "cut_off": false}
+{"id": "dev-00254", "output": "SELECT FlightNo FROM flights WHERE DestAirport = 'ABERDEEN'", "cut_off": false}
+{"id": "dev-00255", "output": "SELECT count(*) FROM flights WHERE destairport IN ('Aberdeen', 'Abilene')", "cut_off": false}
+{"id": "dev-00256", "output": "SELECT count(*) FROM flights WHERE destairport = 'Aberdeen' OR destairport = 'Abilene'", "cut_off": false}
+{"id": "dev-00257", "output": "SELECT airportname FROM airports WHERE airportcode NOT IN (SELECT sourceairport FROM flights) INTERSECT SELECT airportname FROM airports WHERE airportcode NOT IN (SELECT destairport FROM flights)", "cut_off": false}
+{"id": "dev-00258", "output": "SELECT DISTINCT city FROM airports WHERE airportcode NOT IN (SELECT sourceairport FROM flights) INTERSECT SELECT DISTINCT city FROM airports WHERE airportcode NOT IN (SELECT destairport FROM flights)", "cut_off": false}
+{"id": "dev-00259", "output": "SELECT count(*) FROM employee", "cut_off": false}
+{"id": "dev-00260", "output": "SELECT count(*) FROM employee", "cut_off": false}
+{"id": "dev-00261", "output": "SELECT name FROM employee ORDER BY age ASC", "cut_off": false}
+{"id": "dev-00262", "output": "SELECT name FROM employee ORDER BY age ASC", "cut_off": false}
+{"id": "dev-00263", "output": "SELECT city ,  count(*) FROM employee GROUP BY city", "cut_off": false}
+{"id": "dev-00264", "output": "SELECT city ,  count(*) FROM employee GROUP BY city", "cut_off": false}
+{"id": "dev-00265", "output": "SELECT city FROM employee WHERE age < 30 GROUP BY city HAVING count(*)  >  1", "cut_off": false}
+{"id": "dev-00266", "output": "SELECT city FROM employee WHERE age < 30 GROUP BY city HAVING count(*)  >  1", "cut_off": false}
+{"id": "dev-00267", "output": "SELECT count(*) ,  location FROM shop GROUP BY location", "cut_off": false}
+{"id": "dev-00268", "output": "SELECT count(*) ,  location FROM shop GROUP BY location", "cut_off": false}
+{"id": "dev-00269", "output": "SELECT T1.manager_name ,  T1.district FROM shop AS T1 JOIN hiring AS T2 ON T1.shop_id = T2.shop_id GROUP BY T1.shop_id ORDER BY T2.number_products DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00270", "output": "SELECT T1.manager_name ,  T1.district FROM shop AS T1 JOIN hiring AS T2 ON T1.shop_id = T2.shop_id GROUP BY T1.shop_id ORDER BY sum(T2.number_products) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00271", "output": "SELECT min(number_products) ,  max(number_products) FROM shop", "cut_off": false}
+{"id": "dev-00272", "output": "SELECT min(number_products) ,  max(number_products) FROM shop", "cut_off": false}
+{"id": "dev-00273", "output": "SELECT name ,  location ,  district FROM shop ORDER BY number_products DESC", "cut_off": false}
+{"id": "dev-00274", "output": "SELECT name ,  location ,  district FROM shop ORDER BY number_products DESC", "cut_off": false}
+{"id": "dev-00275", "output": "SELECT name FROM shop WHERE number_products  >  (SELECT avg(number_products) FROM shop)", "cut_off": false}
+{"id": "dev-00276", "output": "SELECT T1.name FROM shop AS T1 JOIN hiring AS T2 ON T1.Shop_ID = T2.Shop_ID GROUP BY T1.Shop_ID HAVING avg(T2.Number_products) > (SELECT avg(Number_products) FROM shop)", "cut_off": false}
+{"id": "dev-00277", "output": "SELECT T1.name FROM employee AS T1 JOIN evaluation AS T2 ON T1.employee_id = T2.employee_id GROUP BY T1.name ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00278", "output": "SELECT T1.name FROM employee AS T1 JOIN evaluation AS T2 ON T1.employee_id = T2.employee_id GROUP BY T1.employee_id ORDER BY sum(T2.bonus) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00279", "output": "SELECT name FROM employee WHERE employee_id = (SELECT employee_id FROM evaluation ORDER BY bonus DESC LIMIT 1)", "cut_off": false}
+{"id": "dev-00280", "output": "SELECT T1.name FROM employee AS T1 JOIN evaluation AS T2 ON T1.employee_id = T2.employee_id ORDER BY T2.bonus DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00281", "output": "SELECT name FROM employee WHERE employee_id NOT IN (SELECT employee_id FROM evaluation)", "cut_off": false}
+{"id": "dev-00282", "output": "SELECT name FROM employee WHERE employee_id NOT IN (SELECT employee_id FROM evaluation)", "cut_off": false}
+{"id": "dev-00283", "output": "SELECT T1.name FROM shop AS T1 JOIN hiring AS T2 ON T1.shop_id = T2.shop_id GROUP BY T1.name ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00284", "output": "SELECT T1.name FROM shop AS T1 JOIN hiring AS T2 ON T1.Shop_ID = T2.Shop_ID GROUP BY T1.Shop_ID ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00285", "output": "SELECT name FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM hiring)", "cut_off": false}
+{"id": "dev-00286", "output": "SELECT name FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM hiring)", "cut_off": false}
+{"id": "dev-00287", "output": "SELECT T1.name ,  count(*) FROM hiring AS T1 JOIN shop AS T2 ON T1.Shop_ID = T2.Shop_ID GROUP BY T2.name", "cut_off": false}
+{"id": "dev-00288", "output": "SELECT count(*) ,  T2.name FROM hiring AS T1 JOIN shop AS T2 ON T1.Shop_ID = T2.Shop_ID GROUP BY T2.Shop_ID", "cut_off": false}
+{"id": "dev-00289", "output": "SELECT sum(bonus) FROM evaluation", "cut_off": false}
+{"id": "dev-00290", "output": "SELECT sum(bonus) FROM evaluation", "cut_off": false}
+{"id": "dev-00291", "output": "SELECT * FROM hiring", "cut_off": false}
+{"id": "dev-00292", "output": "SELECT * FROM hiring", "cut_off": false}
+{"id": "dev-00293", "output": "SELECT district FROM shop WHERE number_products < 3000 INTERSECT SELECT district FROM shop WHERE number_products > 10000", "cut_off": false}
+{"id": "dev-00294", "output": "SELECT DISTINCT T1.district FROM shop AS T1 JOIN (SELECT district FROM shop GROUP BY district HAVING sum(number_products) < 3000 INTERSECT SELECT district FROM shop GROUP BY district HAVING sum(number_products) > 10000) AS T2 ON T1.district = T2.district", "cut_off": false}
+{"id": "dev-00295", "output": "SELECT count(DISTINCT location) FROM shop", "cut_off": false}
+{"id": "dev-00296", "output": "SELECT count(DISTINCT location) FROM shop", "cut_off": false}
+{"id": "dev-00297", "output": "SELECT count(*) FROM documents", "cut_off": false}
+{"id": "dev-00298", "output": "SELECT count(*) FROM documents", "cut_off": false}
+{"id": "dev-00299", "output": "SELECT document_id ,  document_name ,  document_description FROM documents", "cut_off": false}
+{"id": "dev-00300", "output": "SELECT document_id ,  document_name ,  document_description FROM documents", "cut_off": false}
+{"id": "dev-00301", "output": "SELECT T1.document_name ,  T2.template_id FROM documents AS T1 JOIN templates AS T2 ON T1.template_id = T2.template_id WHERE T1.document_description LIKE '%w%'", "cut_off": false}
+{"id": "dev-00302", "output": "SELECT T1.document_name ,  T1.template_id FROM documents AS T1 JOIN paragraphs AS T2 ON T1.document_id = T2.document_id WHERE T1.document_description LIKE '%w%'", "cut_off": false}
+{"id": "dev-00303", "output": "SELECT T1.document_id ,  T1.template_id ,  T1.document_description FROM documents AS T1 JOIN paragraphs AS T2 ON T1.document_id = T2.document_id WHERE T2.paragraph_text = 'Robbin CV'", "cut_off": false}
+{"id": "dev-00304", "output": "SELECT T1.document_id ,  T1.template_id ,  T1.document_description FROM documents AS T1 JOIN paragraphs AS T2 ON T1.document_id = T2.document_id WHERE T2.paragraph_text = 'Robbin CV'", "cut_off": false}
+{"id": "dev-00305", "output": "SELECT count(DISTINCT template_id) FROM paragraphs", "cut_off": false}
+{"id": "dev-00306", "output": "SELECT count(DISTINCT template_id) FROM paragraphs", "cut_off": false}
+{"id": "dev-00307", "output": "SELECT count(*) FROM documents WHERE template_id IN (SELECT template_id FROM templates WHERE template_type_code = 'PPT')", "cut_off": false}
+{"id": "dev-00308", "output": "SELECT count(*) FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id WHERE T1.template_type_code = 'PPT'", "cut_off": false}
+{"id": "dev-00309", "output": "SELECT T1.template_id ,  count(*) FROM documents AS T1 JOIN templates AS T2 ON T1.template_id = T2.template_id GROUP BY T1.template_id", "cut_off": false}
+{"id": "dev-00310", "output": "SELECT T1.template_id ,  count(*) FROM paragraphs AS T1 JOIN documents AS T2 ON T1.document_id = T2.document_id GROUP BY T1.template_id", "cut_off": false}
+{"id": "dev-00311", "output": "SELECT T1.template_id ,  T1.template_type_code FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id GROUP BY T1.template_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00312", "output": "SELECT T1.template_id ,  T1.template_type_code FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id GROUP BY T1.template_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00313", "output": "SELECT template_id FROM paragraphs GROUP BY template_id HAVING count(*)  >  1", "cut_off": false}
+{"id": "dev-00314", "output": "SELECT template_id FROM paragraphs GROUP BY template_id HAVING count(*)  >  1", "cut_off": false}
+{"id": "dev-00315", "output": "SELECT template_id FROM templates WHERE template_id NOT IN (SELECT template_id FROM documents)", "cut_off": false}
+{"id": "dev-00316", "output": "SELECT template_id FROM templates WHERE template_id NOT IN (SELECT template_id FROM documents)", "cut_off": false}
+{"id": "dev-00317", "output": "SELECT count(*) FROM templates", "cut_off": false}
+{"id": "dev-00318", "output": "SELECT count(*) FROM templates", "cut_off": false}
+{"id": "dev-00319", "output": "SELECT template_id ,  version_number ,  template_type_code FROM templates", "cut_off": false}
+{"id": "dev-00320", "output": "SELECT template_id ,  version_number ,  template_type_code FROM templates", "cut_off": false}
+{"id": "dev-00321", "output": "SELECT DISTINCT template_type_code FROM templates", "cut_off": false}
+{"id": "dev-00322", "output": "SELECT DISTINCT Template_Type_Code FROM templates", "cut_off": false}
+{"id": "dev-00323", "output": "SELECT template_id FROM templates WHERE template_type_code IN ('PP', 'PPT')", "cut_off": false}
+{"id": "dev-00324", "output": "SELECT template_id FROM templates WHERE template_type_code LIKE 'PP%' OR template_type_code LIKE 'PPT%'", "cut_off": false}
+{"id": "dev-00325", "output": "SELECT count(*) FROM templates WHERE template_type_code = 'CV'", "cut_off": false}
+{"id": "dev-00326", "output": "SELECT count(*) FROM templates WHERE template_type_code = 'CV'", "cut_off": false}
+{"id": "dev-00327", "output": "SELECT version_number ,  template_type_code FROM templates WHERE version_number  >  5", "cut_off": false}
+{"id": "dev-00328", "output": "SELECT version_number ,  template_type_code FROM templates WHERE version_number  >  5", "cut_off": false}
+{"id": "dev-00329", "output": "SELECT T1.template_type_code ,  count(*) FROM templates AS T1 JOIN ref_template_types AS T2 ON T1.template_type_code = T2.template_type_code GROUP BY T1.template_type_code", "cut_off": false}
+{"id": "dev-00330", "output": "SELECT template_type_code ,  count(*) FROM templates GROUP BY template_type_code", "cut_off": false}
+{"id": "dev-00331", "output": "SELECT Template_Type_Code FROM templates GROUP BY Template_Type_Code ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00332", "output": "SELECT T1.template_type_code FROM templates AS T1 JOIN ref_template_types AS T2 ON T1.template_type_code = T2.template_type_code GROUP BY T1.template_type_code ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00333", "output": "SELECT Template_Type_Code FROM templates GROUP BY Template_Type_Code HAVING count(*) < 3", "cut_off": false}
+{"id": "dev-00334", "output": "SELECT Template_Type_Code FROM templates GROUP BY Template_Type_Code HAVING count(*) < 3", "cut_off": false}
+{"id": "dev-00335", "output": "SELECT min(version_number) ,  template_type_code FROM templates", "cut_off": false}
+{"id": "dev-00336", "output": "SELECT version_number ,  template_type_code FROM templates ORDER BY version_number ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00337", "output": "SELECT T1.template_type_code FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id WHERE T2.document_name = 'Data base'", "cut_off": false}
+{"id": "dev-00338", "output": "SELECT T1.template_type_code FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id WHERE T2.document_name = 'Data base'", "cut_off": false}
+{"id": "dev-00339", "output": "SELECT T2.document_name FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id WHERE T1.template_type_code = 'BK'", "cut_off": false}
+{"id": "dev-00340", "output": "SELECT T2.document_name FROM documents AS T1 JOIN templates AS T2 ON T1.template_id = T2.template_id WHERE T2.template_type_code = 'BK'", "cut_off": false}
+{"id": "dev-00341", "output": "SELECT T1.template_type_code ,  count(*) FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id GROUP BY T1.template_type_code", "cut_off": false}
+{"id": "dev-00342", "output": "SELECT T1.template_type_code ,  count(*) FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id GROUP BY T1.template_type_code", "cut_off": false}
+{"id": "dev-00343", "output": "SELECT T1.Template_Type_Code FROM templates AS T1 JOIN documents AS T2 ON T1.Template_ID = T2.Template_ID GROUP BY T1.Template_Type_Code ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00344", "output": "SELECT T1.template_type_code FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id GROUP BY T1.template_type_code ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00345", "output": "SELECT template_type_code FROM templates WHERE template_type_code NOT IN (SELECT template_type_code FROM documents)", "cut_off": false}
+{"id": "dev-00346", "output": "SELECT template_type_code FROM templates WHERE template_type_code NOT IN (SELECT template_type_code FROM documents)", "cut_off": false}
+{"id": "dev-00347", "output": "SELECT Template_Type_Code ,  Template_Type_Description FROM Ref_Template_Types", "cut_off": false}
+{"id": "dev-00348", "output": "SELECT Template_Type_Code ,  Template_Type_Description FROM Ref_Template_Types", "cut_off": false}
+{"id": "dev-00349", "output": "SELECT template_type_description FROM ref_template_types WHERE template_type_code = 'AD'", "cut_off": false}
+{"id": "dev-00350", "output": "SELECT template_type_description FROM ref_template_types WHERE template_type_code = 'AD'", "cut_off": false}
+{"id": "dev-00351", "output": "SELECT Template_Type_Code FROM Ref_Template_Types WHERE Template_Type_Description = 'Book'", "cut_off": false}
+{"id": "dev-00352", "output": "SELECT Template_Type_Code FROM Ref_Template_Types WHERE Template_Type_Description = 'Book'", "cut_off": false}
+{"id": "dev-00353", "output": "SELECT DISTINCT T1.template_type_description FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id", "cut_off": false}
+{"id": "dev-00354", "output": "SELECT DISTINCT T2.template_type_description FROM templates AS T1 JOIN documents AS T2 ON T1.template_id = T2.template_id", "cut_off": false}
+{"id": "dev-00355", "output": "SELECT template_id FROM templates WHERE template_type_description = 'Presentation'", "cut_off": false}
+{"id": "dev-00356", "output": "SELECT template_id FROM templates WHERE template_type_description = 'Presentation'", "cut_off": false}
+{"id": "dev-00357", "output": "SELECT count(*) FROM paragraphs", "cut_off": false}
+{"id": "dev-00358", "output": "SELECT count(*) FROM paragraphs", "cut_off": false}
+{"id": "dev-00359", "output": "SELECT count(*) FROM paragraphs WHERE document_id = (SELECT document_id FROM documents WHERE document_name = 'Summer Show')", "cut_off": false}
+{"id": "dev-00360", "output": "SELECT count(*) FROM paragraphs WHERE document_name = 'Summer Show'", "cut_off": false}
+{"id": "dev-00361", "output": "SELECT T1.other_details FROM paragraphs AS T1 WHERE T1.paragraph_text LIKE '%Korea%'", "cut_off": false}
+{"id": "dev-00362", "output": "SELECT T1.other_details FROM paragraphs AS T1 JOIN documents AS T2 ON T1.document_id = T2.document_id WHERE T2.document_name LIKE '%Korea%'", "cut_off": false}
+{"id": "dev-00363", "output": "SELECT Paragraph_ID ,  Paragraph_Text FROM paragraphs WHERE document_id IN (SELECT document_id FROM documents WHERE document_name = 'Welcome to NY')", "cut_off": false}
+{"id": "dev-00364", "output": "SELECT T1.Paragraph_ID ,  T1.Paragraph_Text FROM paragraphs AS T1 JOIN documents AS T2 ON T1.Document_ID = T2.Document_ID WHERE T2.Document_Name = 'Welcome to NY'", "cut_off": false}
+{"id": "dev-00365", "output": "SELECT T2.Paragraph_Text FROM documents AS T1 JOIN paragraphs AS T2 ON T1.Document_ID = T2.Document_ID WHERE T1.Document_Name = 'Customer reviews'", "cut_off": false}
+{"id": "dev-00366", "output": "SELECT T2.paragraph_text FROM documents AS T1 JOIN paragraphs AS T2 ON T1.document_id = T2.document_id WHERE T1.document_name = 'Customer reviews'", "cut_off": false}
+{"id": "dev-00367", "output": "SELECT document_id ,  count(*) FROM paragraphs GROUP BY document_id ORDER BY document_id", "cut_off": false}
+{"id": "dev-00368", "output": "SELECT document_id ,  count(*) FROM paragraphs GROUP BY document_id ORDER BY document_id", "cut_off": false}
+{"id": "dev-00369", "output": "SELECT document_id ,  document_name ,  count(*) FROM paragraphs GROUP BY document_id", "cut_off": false}
+{"id": "dev-00370", "output": "SELECT T1.document_id ,  T1.document_name ,  count(*) FROM documents AS T1 JOIN paragraphs AS T2 ON T1.document_id  =  T2.document_id GROUP BY T1.document_id", "cut_off": false}
+{"id": "dev-00371", "output": "SELECT document_id FROM paragraphs GROUP BY document_id HAVING count(*) >= 2", "cut_off": false}
+{"id": "dev-00372", "output": "SELECT document_id FROM paragraphs GROUP BY document_id HAVING count(*) >= 2", "cut_off": false}
+{"id": "dev-00373", "output": "SELECT document_id ,  document_name FROM paragraphs GROUP BY document_id ,  document_name ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00374", "output": "SELECT document_id ,  document_name FROM documents ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00375", "output": "SELECT document_id FROM paragraphs GROUP BY document_id ORDER BY count(*) ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00376", "output": "SELECT document_id FROM paragraphs GROUP BY document_id ORDER BY count(*) ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00377", "output": "SELECT document_id FROM paragraphs WHERE document_id IN (SELECT document_id FROM documents WHERE paragraph_count BETWEEN 1 AND 2)", "cut_off": false}
+{"id": "dev-00378", "output": "SELECT document_id FROM paragraphs GROUP BY document_id HAVING count(*) BETWEEN 1 AND 2", "cut_off": false}
+{"id": "dev-00379", "output": "SELECT document_id FROM paragraphs WHERE paragraph_text LIKE '%Brazil%' INTERSECT SELECT document_id FROM paragraphs WHERE paragraph_text LIKE '%Ireland%'", "cut_off": false}
+{"id": "dev-00380", "output": "SELECT document_id FROM paragraphs WHERE paragraph_text LIKE '%Brazil%' INTERSECT SELECT document_id FROM paragraphs WHERE paragraph_text LIKE '%Ireland%'", "cut_off": false}
+{"id": "dev-00381", "output": "SELECT count(*) FROM teacher", "cut_off": false}
+{"id": "dev-00382", "output": "SELECT count(*) FROM teacher", "cut_off": false}
+{"id": "dev-00383", "output": "SELECT name FROM teacher ORDER BY age", "cut_off": false}
+{"id": "dev-00384", "output": "SELECT name FROM teacher ORDER BY age", "cut_off": false}
+{"id": "dev-00385", "output": "SELECT age ,  hometown FROM teacher", "cut_off": false}
+{"id": "dev-00386", "output": "SELECT age ,  hometown FROM teacher", "cut_off": false}
+{"id": "dev-00387", "output": "SELECT name FROM teacher WHERE hometown != 'Little Lever Urban District'", "cut_off": false}
+{"id": "dev-00388", "output": "SELECT name FROM teacher WHERE hometown != 'Little Lever Urban District'", "cut_off": false}
+{"id": "dev-00389", "output": "SELECT name FROM teacher WHERE age = 32 OR age = 33", "cut_off": false}
+{"id": "dev-00390", "output": "SELECT name FROM teacher WHERE age = 32 OR age = 33", "cut_off": false}
+{"id": "dev-00391", "output": "SELECT T2.hometown FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.teacher_id = T2.teacher_id ORDER BY T1.age ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00392", "output": "SELECT T2.hometown FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.teacher_id = T2.teacher_id ORDER BY T1.age ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00393", "output": "SELECT hometown ,  count(*) FROM teacher GROUP BY hometown", "cut_off": false}
+{"id": "dev-00394", "output": "SELECT hometown ,  count(*) FROM teacher GROUP BY hometown", "cut_off": false}
+{"id": "dev-00395", "output": "SELECT hometown FROM teacher GROUP BY hometown ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00396", "output": "SELECT hometown FROM teacher GROUP BY hometown ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00397", "output": "SELECT T1.hometown FROM teacher AS T1 JOIN teacher AS T2 ON T1.hometown = T2.hometown GROUP BY T1.hometown HAVING COUNT(*) >= 2", "cut_off": false}
+{"id": "dev-00398", "output": "SELECT T2.hometown FROM teacher AS T1 JOIN hometown AS T2 ON T1.hometown = T2.hometown GROUP BY T2.hometown HAVING COUNT(*) >= 2", "cut_off": false}
+{"id": "dev-00399", "output": "SELECT T1.name ,  T2.course FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.teacher_id  =  T2.teacher_id", "cut_off": false}
+{"id": "dev-00400", "output": "SELECT T1.name ,  T2.course FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.teacher_id  =  T2.teacher_id", "cut_off": false}
+{"id": "dev-00401", "output": "SELECT T1.name ,  T2.course FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.teacher_id  =  T2.teacher_id ORDER BY T1.name", "cut_off": false}
+{"id": "dev-00402", "output": "SELECT T1.name ,  T2.course FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.teacher_id  =  T2.teacher_id ORDER BY T1.name", "cut_off": false}
+{"id": "dev-00403", "output": "SELECT T2.name FROM course AS T1 JOIN course_arrange AS T2 ON T1.course_id = T2.course_id WHERE T1.course = 'math'", "cut_off": false}
+{"id": "dev-00404", "output": "SELECT T1.name FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.teacher_id = T2.teacher_id JOIN course AS T3 ON T2.course_id = T3.course_id WHERE T3.course = 'Math'", "cut_off": false}
+{"id": "dev-00405", "output": "SELECT T1.name ,  count(*) FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.teacher_id  =  T2.teacher_id GROUP BY T1.teacher_id", "cut_off": false}
+{"id": "dev-00406", "output": "SELECT T1.name ,  count(*) FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.teacher_id  =  T2.teacher_id GROUP BY T1.teacher_id", "cut_off": false}
+{"id": "dev-00407", "output": "SELECT T1.name FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.teacher_id = T2.teacher_id GROUP BY T1.teacher_id HAVING COUNT(*) >= 2", "cut_off": false}
+{"id": "dev-00408", "output": "SELECT T1.name FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.teacher_id = T2.teacher_id GROUP BY T1.teacher_id HAVING COUNT(*) >= 2", "cut_off": false}
+{"id": "dev-00409", "output": "SELECT name FROM teacher WHERE teacher_id NOT IN (SELECT teacher_id FROM course_arrange)", "cut_off": false}
+{"id": "dev-00410", "output": "SELECT T1.name FROM teacher AS T1 WHERE T1.teacher_id NOT IN (SELECT teacher_id FROM course_arrange)", "cut_off": false}
+{"id": "dev-00411", "output": "SELECT count(*) FROM visitor WHERE age < 30", "cut_off": false}
+{"id": "dev-00412", "output": "SELECT name FROM visitor WHERE level_of_membership  >  4 ORDER BY level_of_membership DESC", "cut_off": false}
+{"id": "dev-00413", "output": "SELECT avg(age) FROM visitor WHERE level_of_membership <= 4", "cut_off": false}
+{"id": "dev-00414", "output": "SELECT name ,  level_of_membership FROM visitor WHERE level_of_membership  >  4 ORDER BY age DESC", "cut_off": false}
+{"id": "dev-00415", "output": "SELECT museum_id ,  name FROM museum ORDER BY num_of_staff DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00416", "output": "SELECT avg(num_of_staff) FROM museum WHERE open_year < '2009'", "cut_off": false}
+{"id": "dev-00417", "output": "SELECT Open_Year ,  Num_of_Staff FROM museum WHERE name = 'Plaza Museum'", "cut_off": false}
+{"id": "dev-00418", "output": "SELECT name FROM museum WHERE num_of_staff > (SELECT min(num_of_staff) FROM museum WHERE open_year > '2010')", "cut_off": false}
+{"id": "dev-00419", "output": "SELECT T1.ID ,  T1.Name ,  T1.Age FROM visitor AS T1 JOIN visit AS T2 ON T1.ID = T2.visitor_ID GROUP BY T1.ID ,  T1.Name ,  T1.Age HAVING count(*)  >  1", "cut_off": false}
+{"id": "dev-00420", "output": "SELECT T1.ID ,  T1.Name ,  T1.Level_of_membership FROM visitor AS T1 JOIN visit AS T2 ON T1.ID = T2.visitor_ID GROUP BY T1.ID ,  T1.Name ,  T1.Level_of_membership ORDER BY SUM(T2.Total_spent) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00421", "output": "SELECT museum_id ,  name FROM visit GROUP BY museum_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00422", "output": "SELECT name FROM museum WHERE museum_id NOT IN (SELECT museum_id FROM visit)", "cut_off": false}
+{"id": "dev-00423", "output": "SELECT T1.name ,  T1.age FROM visitor AS T1 JOIN visit AS T2 ON T1.ID = T2.visitor_ID GROUP BY T1.ID ORDER BY sum(T2.num_of_ticket) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00424", "output": "SELECT avg(num_of_ticket) ,  max(num_of_ticket) FROM visit", "cut_off": false}
+{"id": "dev-00425", "output": "SELECT sum(T2.total_spent) FROM visit AS T1 JOIN visitor AS T2 ON T1.visitor_id = T2.id WHERE T2.level_of_membership = 1", "cut_off": false}
+{"id": "dev-00426", "output": "SELECT T1.name FROM visitor AS T1 JOIN visit AS T2 ON T1.ID = T2.visitor_id JOIN museum AS T3 ON T2.Museum_ID = T3.Museum_ID WHERE T3.open_year < '2009' INTERSECT SELECT T1.name FROM visitor AS T1 JOIN visit AS T2 ON T1.ID = T2.visitor_id JOIN museum AS T3 ON T2.Museum_ID = T3.Museum_ID WHERE T3.open_year > '2011'", "cut_off": false}
+{"id": "dev-00427", "output": "SELECT count(*) FROM visitor WHERE ID NOT IN (SELECT visitor_id FROM visit WHERE museum_id IN (SELECT museum_id FROM museum WHERE open_year > '2010'))", "cut_off": false}
+{"id": "dev-00428", "output": "SELECT count(*) FROM museum WHERE open_year  >  '2013' OR open_year  <  '2008'", "cut_off": false}
+{"id": "dev-00429", "output": "SELECT count(*) FROM players", "cut_off": false}
+{"id": "dev-00430", "output": "SELECT count(*) FROM players", "cut_off": false}
+{"id": "dev-00431", "output": "SELECT count(*) FROM matches", "cut_off": false}
+{"id": "dev-00432", "output": "SELECT count(*) FROM matches", "cut_off": false}
+{"id": "dev-00433", "output": "SELECT first_name ,  birth_date FROM players WHERE country_code = 'USA'", "cut_off": false}
+{"id": "dev-00434", "output": "SELECT first_name ,  birth_date FROM players WHERE country_code = 'USA'", "cut_off": false}
+{"id": "dev-00435", "output": "SELECT avg(loser_age) ,  avg(winner_age) FROM matches", "cut_off": false}
+{"id": "dev-00436", "output": "SELECT avg(loser_age) ,  avg(winner_age) FROM matches", "cut_off": false}
+{"id": "dev-00437", "output": "SELECT avg(ranking_points) FROM rankings", "cut_off": false}
+{"id": "dev-00438", "output": "SELECT avg(ranking_points) FROM rankings WHERE player_id IN (SELECT winner_id FROM matches)", "cut_off": false}
+{"id": "dev-00439", "output": "SELECT max(ranking) FROM rankings", "cut_off": false}
+{"id": "dev-00440", "output": "SELECT max(ranking) FROM rankings", "cut_off": false}
+{"id": "dev-00441", "output": "SELECT count(DISTINCT country_code) FROM players", "cut_off": false}
+{"id": "dev-00442", "output": "SELECT count(DISTINCT country_code) FROM players", "cut_off": false}
+{"id": "dev-00443", "output": "SELECT count(DISTINCT loser_name) FROM matches", "cut_off": false}
+{"id": "dev-00444", "output": "SELECT count(DISTINCT loser_name) FROM matches", "cut_off": false}
+{"id": "dev-00445", "output": "SELECT tourney_name FROM matches GROUP BY tourney_name HAVING count(*)  >  10", "cut_off": false}
+{"id": "dev-00446", "output": "SELECT DISTINCT T1.tourney_name FROM matches AS T1 JOIN rankings AS T2 ON T1.tourney_id = T2.tours GROUP BY T1.tourney_name HAVING count(*)  >  10", "cut_off": false}
+{"id": "dev-00447", "output": "SELECT T1.winner_name FROM matches AS T1 JOIN rankings AS T2 ON T1.winner_id = T2.player_id WHERE T1.year = 2013 INTERSECT SELECT T1.winner_name FROM matches AS T1 JOIN rankings AS T2 ON T1.winner_id = T2.player_id WHERE T1.year = 2016", "cut_off": false}
+{"id": "dev-00448", "output": "SELECT T1.first_name, T1.last_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id WHERE T2.ranking_date = '2013-01-01' INTERSECT SELECT T1.first_name, T1.last_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id WHERE T2.ranking_date = '2016-01-01'", "cut_off": false}
+{"id": "dev-00449", "output": "SELECT count(*) FROM matches WHERE YEAR = 2013 OR YEAR = 2016", "cut_off": false}
+{"id": "dev-00450", "output": "SELECT count(*) FROM matches WHERE YEAR = 2013 OR YEAR = 2016", "cut_off": false}
+{"id": "dev-00451", "output": "SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id WHERE T2.tourney_name = 'WTA Championships' INTERSECT SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id WHERE T2.tourney_name = 'Australian Open'", "cut_off": false}
+{"id": "dev-00452", "output": "SELECT T1.first_name ,  T1.country_code FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id WHERE T2.tourney_name = 'WTA Championships' INTERSECT SELECT T1.first_name ,  T1.country_code FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id WHERE T2.tourney_name = 'Australian Open'", "cut_off": false}
+{"id": "dev-00453", "output": "SELECT first_name ,  country_code FROM players ORDER BY birth_date ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00454", "output": "SELECT first_name ,  country_code FROM players ORDER BY birth_date ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00455", "output": "SELECT first_name ,  last_name FROM players ORDER BY birth_date", "cut_off": false}
+{"id": "dev-00456", "output": "SELECT first_name || ' ' || last_name FROM players ORDER BY birth_date", "cut_off": false}
+{"id": "dev-00457", "output": "SELECT first_name ,  last_name FROM players WHERE hand = 'L' ORDER BY birth_date", "cut_off": false}
+{"id": "dev-00458", "output": "SELECT first_name || ' ' || last_name FROM players WHERE hand = 'left' ORDER BY birth_date", "cut_off": false}
+{"id": "dev-00459", "output": "SELECT T1.first_name ,  T1.country_code FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00460", "output": "SELECT T1.first_name ,  T1.country_code FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00461", "output": "SELECT year FROM matches GROUP BY year ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00462", "output": "SELECT year FROM matches GROUP BY year ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00463", "output": "SELECT T1.winner_name, T2.ranking_points FROM matches AS T1 JOIN rankings AS T2 ON T1.winner_id = T2.player_id ORDER BY T2.ranking_points DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00464", "output": "SELECT T1.winner_name, T2.ranking_points FROM matches AS T1 JOIN rankings AS T2 ON T1.winner_id = T2.player_id ORDER BY T2.ranking_points DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00465", "output": "SELECT T1.winner_name FROM matches AS T1 JOIN rankings AS T2 ON T1.winner_id = T2.player_id WHERE T1.tourney_name = 'Australian Open' ORDER BY T2.ranking_points DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00466", "output": "SELECT T1.winner_name FROM matches AS T1 JOIN rankings AS T2 ON T1.winner_id = T2.player_id WHERE T1.tourney_name = 'Australian Open' ORDER BY T2.ranking_points DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00467", "output": "SELECT T1.winner_name ,  T1.loser_name FROM matches AS T1 JOIN rankings AS T2 ON T1.winner_id = T2.player_id WHERE T1.minutes = ( SELECT max(minutes) FROM matches )", "cut_off": false}
+{"id": "dev-00468", "output": "SELECT T1.winner_name, T1.loser_name FROM matches AS T1 ORDER BY T1.minutes DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00469", "output": "SELECT AVG(ranking_points) ,  T1.first_name FROM rankings AS T1 JOIN players AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id", "cut_off": false}
+{"id": "dev-00470", "output": "SELECT T1.first_name ,  avg(T2.ranking_points) FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.first_name", "cut_off": false}
+{"id": "dev-00471", "output": "SELECT sum(ranking_points) ,  T1.first_name FROM rankings AS T1 JOIN players AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id", "cut_off": false}
+{"id": "dev-00472", "output": "SELECT T1.first_name ,  sum(T2.ranking_points) FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.first_name", "cut_off": false}
+{"id": "dev-00473", "output": "SELECT count(*) ,  country_code FROM players GROUP BY country_code", "cut_off": false}
+{"id": "dev-00474", "output": "SELECT country_code ,  count(*) FROM players GROUP BY country_code", "cut_off": false}
+{"id": "dev-00475", "output": "SELECT country_code FROM players GROUP BY country_code ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00476", "output": "SELECT country_code FROM players GROUP BY country_code ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00477", "output": "SELECT country_code FROM players GROUP BY country_code HAVING count(*)  >  50", "cut_off": false}
+{"id": "dev-00478", "output": "SELECT country_code FROM players GROUP BY country_code HAVING count(*)  >  50", "cut_off": false}
+{"id": "dev-00479", "output": "SELECT count(*) FROM rankings GROUP BY ranking_date", "cut_off": false}
+{"id": "dev-00480", "output": "SELECT count(*) ,  ranking_date FROM rankings GROUP BY ranking_date", "cut_off": false}
+{"id": "dev-00481", "output": "SELECT year ,  count(*) FROM matches GROUP BY year", "cut_off": false}
+{"id": "dev-00482", "output": "SELECT year ,  count(*) FROM matches GROUP BY year", "cut_off": false}
+{"id": "dev-00483", "output": "SELECT T1.player_name, T1.ranking FROM rankings AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id ORDER BY T2.winner_age LIMIT 3", "cut_off": false}
+{"id": "dev-00484", "output": "SELECT T1.first_name, T1.last_name, T1.ranking FROM rankings AS T1 JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.winner_id = (SELECT winner_id FROM matches ORDER BY winner_age ASC LIMIT 3)", "cut_off": false}
+{"id": "dev-00485", "output": "SELECT count(DISTINCT T1.winner_id) FROM matches AS T1 JOIN rankings AS T2 ON T1.winner_id = T2.player_id WHERE T1.tourney_name = 'WTA Championships' AND T1.winner_hand = 'left'", "cut_off": false}
+{"id": "dev-00486", "output": "SELECT COUNT(T1.winner_id) FROM rankings AS T1 JOIN matches AS T2 ON T1.player_id = T2.winner_id WHERE T2.tourney_name = 'WTA Championships' AND T2.winner_hand = 'Left'", "cut_off": false}
+{"id": "dev-00487", "output": "SELECT T1.first_name ,  T1.country_code ,  T1.birth_date FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id ORDER BY T2.ranking_points DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00488", "output": "SELECT T1.first_name, T1.country_code, T1.birth_date FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id ORDER BY SUM(T2.ranking_points) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00489", "output": "SELECT hand ,  count(*) FROM players GROUP BY hand", "cut_off": false}
+{"id": "dev-00490", "output": "SELECT hand ,  count(*) FROM players GROUP BY hand", "cut_off": false}
+{"id": "dev-00491", "output": "SELECT count(*) FROM death WHERE disposition_of_ship = 'Captured'", "cut_off": false}
+{"id": "dev-00492", "output": "SELECT name ,  tonnage FROM ship ORDER BY name DESC", "cut_off": false}
+{"id": "dev-00493", "output": "SELECT name ,  date ,  result FROM battle", "cut_off": false}
+{"id": "dev-00494", "output": "SELECT max(killed) ,  min(killed) FROM death", "cut_off": false}
+{"id": "dev-00495", "output": "SELECT AVG(injured) FROM death", "cut_off": false}
+{"id": "dev-00496", "output": "SELECT T1.note, T2.killed, T2.injured FROM death AS T1 JOIN ship AS T2 ON T1.caused_by_ship_id = T2.id WHERE T2.tonnage = 't'", "cut_off": false}
+{"id": "dev-00497", "output": "SELECT name ,  result FROM battle WHERE bulgarian_commander != 'Boril'", "cut_off": false}
+{"id": "dev-00498", "output": "SELECT DISTINCT T1.id ,  T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2.ship_type = 'Brig'", "cut_off": false}
+{"id": "dev-00499", "output": "SELECT id ,  name FROM battle WHERE id IN (SELECT caused_by_ship_id FROM death GROUP BY caused_by_ship_id HAVING SUM(killed) > 10)", "cut_off": false}
+{"id": "dev-00500", "output": "SELECT T1.id ,  T1.name FROM death AS T1 JOIN ship AS T2 ON T1.caused_by_ship_id = T2.id GROUP BY T1.caused_by_ship_id ORDER BY sum(killed) + sum(injured) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00501", "output": "SELECT DISTINCT name FROM battle WHERE bulgarian_commander = 'Kaloyan' AND latin_commander = 'Baldwin I'", "cut_off": false}
+{"id": "dev-00502", "output": "SELECT count(DISTINCT result) FROM battle", "cut_off": false}
+{"id": "dev-00503", "output": "SELECT count(*) FROM battle WHERE id NOT IN (SELECT lost_in_battle FROM ship WHERE tonnage = '225')", "cut_off": false}
+{"id": "dev-00504", "output": "SELECT T1.name ,  T1.date FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2.name = 'Lettice' INTERSECT SELECT T1.name ,  T1.date FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2.name = 'HMS Atalanta'", "cut_off": false}
+{"id": "dev-00505", "output": "SELECT T1.name ,  T1.result ,  T1.bulgarian_commander FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2.location = 'English Channel'", "cut_off": false}
+{"id": "dev-00506", "output": "SELECT note FROM death WHERE note LIKE '%East%'", "cut_off": false}
+{"id": "dev-00507", "output": "SELECT line_1 ,  line_2 FROM addresses", "cut_off": false}
+{"id": "dev-00508", "output": "SELECT line_1 ,  line_2 FROM addresses", "cut_off": false}
+{"id": "dev-00509", "output": "SELECT count(*) FROM courses", "cut_off": false}
+{"id": "dev-00510", "output": "SELECT count(*) FROM courses", "cut_off": false}
+{"id": "dev-00511", "output": "SELECT course_description FROM courses WHERE course_name = 'Math'", "cut_off": false}
+{"id": "dev-00512", "output": "SELECT course_description FROM courses WHERE course_name LIKE 'Math%'", "cut_off": false}
+{"id": "dev-00513", "output": "SELECT zip_postcode FROM addresses WHERE city = 'Port Chelsea'", "cut_off": false}
+{"id": "dev-00514", "output": "SELECT zip_postcode FROM addresses WHERE city = 'Port Chelsea'", "cut_off": false}
+{"id": "dev-00515", "output": "SELECT department_name ,  department_id FROM degree_programs GROUP BY department_name ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00516", "output": "SELECT department_name ,  department_id FROM degree_programs GROUP BY department_name ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00517", "output": "SELECT count(*) FROM degree_programs", "cut_off": false}
+{"id": "dev-00518", "output": "SELECT count(DISTINCT department_id) FROM degree_programs", "cut_off": false}
+{"id": "dev-00519", "output": "SELECT count(DISTINCT degree_summary_name) FROM degree_programs", "cut_off": false}
+{"id": "dev-00520", "output": "SELECT count(DISTINCT degree_program_id) FROM degree_programs", "cut_off": false}
+{"id": "dev-00521", "output": "SELECT count(*) FROM degree_programs WHERE department_id = (SELECT department_id FROM departments WHERE department_name = 'Engineering')", "cut_off": false}
+{"id": "dev-00522", "output": "SELECT count(*) FROM degree_programs WHERE department_id = (SELECT department_id FROM departments WHERE department_name = 'Engineering')", "cut_off": false}
+{"id": "dev-00523", "output": "SELECT section_name, section_description FROM sections", "cut_off": false}
+{"id": "dev-00524", "output": "SELECT section_name, section_description FROM sections", "cut_off": false}
+{"id": "dev-00525", "output": "SELECT T1.course_name ,  T1.course_id FROM courses AS T1 JOIN sections AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name ,  T1.course_id HAVING count(*) <= 2", "cut_off": false}
+{"id": "dev-00526", "output": "SELECT course_name ,  course_id FROM courses WHERE course_id NOT IN (SELECT course_id FROM sections GROUP BY course_id HAVING count(*)  <  2)", "cut_off": false}
+{"id": "dev-00527", "output": "SELECT section_name FROM sections ORDER BY section_name DESC", "cut_off": false}
+{"id": "dev-00528", "output": "SELECT section_name FROM sections ORDER BY section_name DESC", "cut_off": false}
+{"id": "dev-00529", "output": "SELECT T1.semester_name ,  T1.semester_id FROM semesters AS T1 JOIN student_enrolment AS T2 ON T1.semester_id = T2.semester_id GROUP BY T1.semester_name ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00530", "output": "SELECT T1.semester_name, T1.semester_id FROM semesters AS T1 JOIN student_enrolment AS T2 ON T1.semester_id = T2.semester_id GROUP BY T1.semester_name, T1.semester_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00531", "output": "SELECT department_description FROM departments WHERE department_name LIKE '%computer%'", "cut_off": false}
+{"id": "dev-00532", "output": "SELECT department_description FROM departments WHERE department_name LIKE '%computer%'", "cut_off": false}
+{"id": "dev-00533", "output": "SELECT T1.first_name ,  T1.middle_name ,  T1.last_name ,  T1.student_id FROM student_enrolment AS T1 JOIN student_enrolment_courses AS T2 ON T1.student_enrolment_id = T2.student_enrolment_id JOIN degree_programs AS T3 ON T1.degree_program_id = T3.degree_program_id JOIN semesters AS T4 ON T1.semester_id = T4.semester_id WHERE T3.degree_summary_name = 'Bachelor of Science' AND T4.semester_name = 'Fall 2023' GROUP BY T1.student_id HAVING COUNT(*) = 2", "cut_off": false}
+{"id": "dev-00534", "output": "SELECT T1.first_name, T1.middle_name, T1.last_name, T1.student_id FROM students AS T1 JOIN student_enrolment AS T2 ON T1.student_id = T2.student_id JOIN degree_programs AS T3 ON T2.degree_program_id = T3.degree_program_id JOIN semesters AS T4 ON T2.semester_id = T4.semester_id GROUP BY T1.student_id", "cut_off": false}
+{"id": "dev-00535", "output": "SELECT T1.first_name, T1.middle_name, T1.last_name FROM students AS T1 JOIN student_enrolment AS T2 ON T1.student_id = T2.student_id JOIN degree_programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE T3.degree_summary_name = 'Bachelor'", "cut_off": false}
+{"id": "dev-00536", "output": "SELECT T1.first_name, T1.middle_name, T1.last_name FROM students AS T1 JOIN student_enrolment AS T2 ON T1.student_id = T2.student_id JOIN degree_programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE T3.degree_summary_name = 'Bachelors'", "cut_off": false}
+{"id": "dev-00537", "output": "SELECT T1.degree_summary_name FROM degree_programs AS T1 JOIN student_enrolment AS T2 ON T1.degree_program_id = T2.degree_program_id GROUP BY T1.degree_summary_name ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00538", "output": "SELECT T1.degree_summary_name FROM degree_programs AS T1 JOIN student_enrolment AS T2 ON T1.degree_program_id = T2.degree_program_id GROUP BY T1.degree_summary_name ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00539", "output": "SELECT T1.degree_program_id ,  T1.degree_summary_name FROM degree_programs AS T1 JOIN student_enrolment AS T2 ON T1.degree_program_id = T2.degree_program_id GROUP BY T1.degree_program_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00540", "output": "SELECT T1.degree_program_id ,  T1.degree_summary_name FROM degree_programs AS T1 JOIN student_enrolment AS T2 ON T1.degree_program_id = T2.degree_program_id GROUP BY T1.degree_program_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00541", "output": "SELECT T1.student_id ,  T1.first_name ,  T1.middle_name ,  T1.last_name ,  count(*) ,  T1.student_id FROM student_enrolment AS T1 JOIN student_enrolment_courses AS T2 ON T1.student_enrolment_id  =  T2.student_enrolment_id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00542", "output": "SELECT T1.first_name, T1.middle_name, T1.last_name, T1.student_id, COUNT(T2.student_enrolment_id) FROM students AS T1 JOIN student_enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id ORDER BY COUNT(T2.student_enrolment_id) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00543", "output": "SELECT T1.semester_name FROM semesters AS T1 WHERE semester_id NOT IN (SELECT semester_id FROM student_enrolment)", "cut_off": false}
+{"id": "dev-00544", "output": "SELECT T1.semester_name FROM semesters AS T1 JOIN student_enrolment AS T2 ON T1.semester_id = T2.semester_id WHERE T2.student_id IS NULL", "cut_off": false}
+{"id": "dev-00545", "output": "SELECT T1.course_name FROM courses AS T1 JOIN student_enrolment_courses AS T2 ON T1.course_id = T2.course_id JOIN student_enrolment AS T3 ON T2.student_enrolment_id = T3.student_enrolment_id", "cut_off": false}
+{"id": "dev-00546", "output": "SELECT T1.course_name FROM courses AS T1 JOIN student_enrolment_courses AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name", "cut_off": false}
+{"id": "dev-00547", "output": "SELECT T1.course_name FROM courses AS T1 JOIN student_enrolment_courses AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00548", "output": "SELECT T1.course_name FROM courses AS T1 JOIN student_enrolment_courses AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00549", "output": "SELECT T1.last_name FROM students AS T1 JOIN addresses AS T2 ON T1.current_address_id = T2.address_id WHERE T2.state_province_county = 'North Carolina' AND T1.date_first_registered IS NULL", "cut_off": false}
+{"id": "dev-00550", "output": "SELECT T1.last_name FROM students AS T1 JOIN addresses AS T2 ON T1.current_address_id = T2.address_id WHERE T2.city = 'North Carolina' AND T1.date_first_registered IS NULL", "cut_off": false}
+{"id": "dev-00551", "output": "SELECT T1.transcript_date ,  T1.transcript_id FROM transcripts AS T1 JOIN transcript_contents AS T2 ON T1.transcript_id = T2.transcript_id GROUP BY T1.transcript_id HAVING count(*) >= 2", "cut_off": false}
+{"id": "dev-00552", "output": "SELECT T1.transcript_date ,  T1.transcript_id FROM transcripts AS T1 JOIN transcript_contents AS T2 ON T1.transcript_id = T2.transcript_id GROUP BY T1.transcript_id HAVING count(*) >= 2", "cut_off": false}
+{"id": "dev-00553", "output": "SELECT cell_mobile_number FROM students WHERE first_name = 'Timmothy' AND last_name = 'Ward'", "cut_off": false}
+{"id": "dev-00554", "output": "SELECT cell_mobile_number FROM students WHERE first_name = 'Timmothy' AND last_name = 'Ward'", "cut_off": false}
+{"id": "dev-00555", "output": "SELECT first_name ,  middle_name ,  last_name FROM students ORDER BY date_first_registered LIMIT 1", "cut_off": false}
+{"id": "dev-00556", "output": "SELECT first_name, middle_name, last_name FROM students ORDER BY date_first_registered LIMIT 1", "cut_off": false}
+{"id": "dev-00557", "output": "SELECT T1.first_name, T1.middle_name, T1.last_name FROM students AS T1 JOIN student_enrolment AS T2 ON T1.student_id = T2.student_id JOIN degree_programs AS T3 ON T2.degree_program_id = T3.degree_program_id ORDER BY T1.date_first_registered ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00558", "output": "SELECT first_name, middle_name, last_name FROM students ORDER BY date_first_registered ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00559", "output": "SELECT T1.first_name FROM students AS T1 JOIN addresses AS T2 ON T1.permanent_address_id = T2.address_id WHERE T1.permanent_address_id != T1.current_address_id", "cut_off": false}
+{"id": "dev-00560", "output": "SELECT T1.first_name FROM students AS T1 JOIN addresses AS T2 ON T1.permanent_address_id = T2.address_id WHERE T1.current_address_id != T2.address_id", "cut_off": false}
+{"id": "dev-00561", "output": "SELECT T1.address_id ,  T1.line_1 ,  T1.line_2 ,  T1.line_3 ,  T1.city ,  T1.zip_postcode ,  T1.state_province_county ,  T1.country ,  T1.other_address_details FROM addresses AS T1 JOIN students AS T2 ON T1.address_id = T2.current_address_id GROUP BY T1.address_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00562", "output": "SELECT T1.address_id ,  T1.line_1 ,  T1.line_2 FROM addresses AS T1 JOIN students AS T2 ON T1.address_id = T2.current_address_id GROUP BY T1.address_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00563", "output": "SELECT avg(transcript_date) FROM transcripts", "cut_off": false}
+{"id": "dev-00564", "output": "SELECT avg(transcript_date) FROM transcripts", "cut_off": false}
+{"id": "dev-00565", "output": "SELECT T1.transcript_date, T1.other_details FROM transcripts AS T1 ORDER BY transcript_date ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00566", "output": "SELECT min(transcript_date) ,  other_details FROM transcripts", "cut_off": false}
+{"id": "dev-00567", "output": "SELECT count(*) FROM transcripts", "cut_off": false}
+{"id": "dev-00568", "output": "SELECT count(*) FROM transcripts", "cut_off": false}
+{"id": "dev-00569", "output": "SELECT max(transcript_date) FROM transcripts", "cut_off": false}
+{"id": "dev-00570", "output": "SELECT max(transcript_date) FROM transcripts", "cut_off": false}
+{"id": "dev-00571", "output": "SELECT count(*) ,  T1.student_course_id FROM student_enrolment_courses AS T1 JOIN transcripts AS T2 ON T1.transcript_id = T2.transcript_id GROUP BY T1.student_course_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00572", "output": "SELECT T2.course_id ,  max(T1.student_course_id) FROM student_enrolment_courses AS T1 JOIN courses AS T2 ON T1.course_id = T2.course_id GROUP BY T2.course_id", "cut_off": false}
+{"id": "dev-00573", "output": "SELECT T1.transcript_date ,  T1.transcript_id FROM transcripts AS T1 JOIN transcript_contents AS T2 ON T1.transcript_id = T2.transcript_id GROUP BY T1.transcript_date ORDER BY count(*) ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00574", "output": "SELECT T1.transcript_date ,  T1.transcript_id FROM transcripts AS T1 JOIN transcript_contents AS T2 ON T1.transcript_id = T2.transcript_id GROUP BY T1.transcript_id ORDER BY count(*) ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00575", "output": "SELECT T1.semester_name FROM student_enrolment AS T1 JOIN student_enrolment AS T2 ON T1.degree_program_id = T2.degree_program_id WHERE T1.degree_program_id IN (SELECT degree_program_id FROM degree_programs WHERE department_id IN (SELECT department_id FROM departments WHERE department_name = 'Master')) INTERSECT SELECT T1.semester_name FROM student_enrolment AS T1 JOIN student_enrolment AS T2 ON T1.degree_program_id = T2.degree_program_id WHERE T1.degree_program_id IN (SELECT degree_program_id FROM degree_programs WHERE department_id IN (SELECT department_id FROM departments WHERE department_name = 'Bachelor'))", "cut_off": false}
+{"id": "dev-00576", "output": "SELECT T1.semester_id FROM student_enrolment AS T1 JOIN degree_programs AS T2 ON T1.degree_program_id = T2.degree_program_id WHERE T2.degree_summary_name = 'Masters' INTERSECT SELECT T1.semester_id FROM student_enrolment AS T1 JOIN degree_programs AS T2 ON T1.degree_program_id = T2.degree_program_id WHERE T2.degree_summary_name = 'Bachelors'", "cut_off": false}
+{"id": "dev-00577", "output": "SELECT count(DISTINCT current_address_id) FROM students", "cut_off": false}
+{"id": "dev-00578", "output": "SELECT DISTINCT T1.line_1, T1.line_2, T1.line_3, T1.city, T1.zip_postcode, T1.state_province_county, T1.country FROM addresses AS T1 JOIN students AS T2 ON T1.address_id = T2.current_address_id", "cut_off": false}
+{"id": "dev-00579", "output": "SELECT * FROM students ORDER BY last_name DESC", "cut_off": false}
+{"id": "dev-00580", "output": "SELECT * FROM students ORDER BY last_name DESC", "cut_off": false}
+{"id": "dev-00581", "output": "SELECT section_name FROM sections WHERE section_id = 'h'", "cut_off": false}
+{"id": "dev-00582", "output": "SELECT section_description FROM sections WHERE section_name = 'h'", "cut_off": false}
+{"id": "dev-00583", "output": "SELECT T1.first_name FROM students AS T1 JOIN addresses AS T2 ON T1.permanent_address_id = T2.address_id WHERE T2.country = 'Haiti' OR T2.cell_mobile_number = '09700166582'", "cut_off": false}
+{"id": "dev-00584", "output": "SELECT T1.first_name FROM students AS T1 JOIN addresses AS T2 ON T1.permanent_address_id = T2.address_id WHERE T2.country = 'Haiti' OR T1.cell_mobile_number = '09700166582'", "cut_off": false}
+{"id": "dev-00585", "output": "SELECT title FROM cartoon ORDER BY title", "cut_off": false}
+{"id": "dev-00586", "output": "SELECT title FROM cartoon ORDER BY title", "cut_off": false}
+{"id": "dev-00587", "output": "SELECT Title FROM Cartoon WHERE Directed_by = 'Ben Jones'", "cut_off": false}
+{"id": "dev-00588", "output": "SELECT title FROM cartoon WHERE directed_by = 'Ben Jones'", "cut_off": false}
+{"id": "dev-00589", "output": "SELECT count(*) FROM cartoon WHERE written_by = 'Joseph Kuhr'", "cut_off": false}
+{"id": "dev-00590", "output": "SELECT count(*) FROM cartoon WHERE written_by = 'Joseph Kuhr'", "cut_off": false}
+{"id": "dev-00591", "output": "SELECT Title ,  Directed_by FROM Cartoon ORDER BY Air_Date", "cut_off": false}
+{"id": "dev-00592", "output": "SELECT Title ,  Directed_by FROM cartoon ORDER BY Air_Date", "cut_off": false}
+{"id": "dev-00593", "output": "SELECT title FROM cartoon WHERE directed_by = 'Ben Jones' OR directed_by = 'Brandon Vietti'", "cut_off": false}
+{"id": "dev-00594", "output": "SELECT title FROM cartoon WHERE directed_by = 'Ben Jones' OR directed_by = 'Brandon Vietti'", "cut_off": false}
+{"id": "dev-00595", "output": "SELECT country ,  count(*) FROM TV_channel GROUP BY country ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00596", "output": "SELECT country ,  count(*) FROM TV_channel GROUP BY country ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00597", "output": "SELECT count(DISTINCT series_name) ,  count(DISTINCT content) FROM TV_channel", "cut_off": false}
+{"id": "dev-00598", "output": "SELECT count(DISTINCT series_name) ,  count(DISTINCT content) FROM TV_channel", "cut_off": false}
+{"id": "dev-00599", "output": "SELECT content FROM TV_channel WHERE series_name = 'Sky Radio'", "cut_off": false}
+{"id": "dev-00600", "output": "SELECT content FROM TV_channel WHERE series_name = 'Sky Radio'", "cut_off": false}
+{"id": "dev-00601", "output": "SELECT Package_Option FROM TV_Channel WHERE series_name = 'Sky Radio'", "cut_off": false}
+{"id": "dev-00602", "output": "SELECT Package_Option FROM TV_Channel WHERE series_name = 'Sky Radio'", "cut_off": false}
+{"id": "dev-00603", "output": "SELECT count(*) FROM TV_Channel WHERE Language = 'English'", "cut_off": false}
+{"id": "dev-00604", "output": "SELECT count(*) FROM TV_Channel WHERE Language = 'English'", "cut_off": false}
+{"id": "dev-00605", "output": "SELECT Language ,  count(*) FROM TV_Channel GROUP BY Language ORDER BY count(*) ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00606", "output": "SELECT Language FROM TV_Channel GROUP BY Language ORDER BY count(*) ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00607", "output": "SELECT Language ,  count(*) FROM TV_Channel GROUP BY Language", "cut_off": false}
+{"id": "dev-00608", "output": "SELECT Language ,  count(*) FROM TV_Channel GROUP BY Language", "cut_off": false}
+{"id": "dev-00609", "output": "SELECT T1.series_name FROM cartoon AS T1 JOIN TV_series AS T2 ON T1.channel = T2.channel WHERE T1.title = 'The Rise of the Blue Beetle!'", "cut_off": false}
+{"id": "dev-00610", "output": "SELECT T1.series_name FROM TV_series AS T1 JOIN cartoon AS T2 ON T1.channel = T2.channel WHERE T2.title = 'The Rise of the Blue Beetle'", "cut_off": false}
+{"id": "dev-00611", "output": "SELECT T2.Title FROM cartoon AS T1 JOIN TV_series AS T2 ON T1.channel = T2.channel WHERE T2.series_name = 'Sky Radio'", "cut_off": false}
+{"id": "dev-00612", "output": "SELECT T2.Title FROM cartoon AS T1 JOIN TV_channel AS T2 ON T1.channel = T2.id WHERE T2.series_name = 'Sky Radio'", "cut_off": false}
+{"id": "dev-00613", "output": "SELECT Episode FROM TV_series ORDER BY Rating", "cut_off": false}
+{"id": "dev-00614", "output": "SELECT Episode FROM TV_series ORDER BY Rating", "cut_off": false}
+{"id": "dev-00615", "output": "SELECT Episode ,  Rating FROM TV_series ORDER BY Rating DESC LIMIT 3", "cut_off": false}
+{"id": "dev-00616", "output": "SELECT Episode, Rating FROM TV_series ORDER BY Rating DESC LIMIT 3", "cut_off": false}
+{"id": "dev-00617", "output": "SELECT min(Share) ,  max(Share) FROM TV_series", "cut_off": false}
+{"id": "dev-00618", "output": "SELECT max(Share) ,  min(Share) FROM TV_series", "cut_off": false}
+{"id": "dev-00619", "output": "SELECT Air_Date FROM TV_series WHERE Episode = 'A Love of a Lifetime'", "cut_off": false}
+{"id": "dev-00620", "output": "SELECT Air_Date FROM TV_series WHERE Episode = 'A Love of a Lifetime'", "cut_off": false}
+{"id": "dev-00621", "output": "SELECT Weekly_Rank FROM TV_series WHERE Episode = 'A Love of a Lifetime'", "cut_off": false}
+{"id": "dev-00622", "output": "SELECT Weekly_Rank FROM TV_series WHERE Episode = 'A Love of a Lifetime'", "cut_off": false}
+{"id": "dev-00623", "output": "SELECT T1.channel ,  T2.series_name FROM TV_series AS T1 JOIN TV_channel AS T2 ON T1.channel = T2.id WHERE T1.episode = 'A Love of a Lifetime'", "cut_off": false}
+{"id": "dev-00624", "output": "SELECT T2.series_name FROM cartoon AS T1 JOIN tv_series AS T2 ON T1.channel = T2.channel WHERE T1.episode = 'A Love of a Lifetime'", "cut_off": false}
+{"id": "dev-00625", "output": "SELECT T2.Episode FROM TV_series AS T1 JOIN TV_Channel AS T2 ON T1.Channel = T2.id WHERE T1.Series_name = 'Sky Radio'", "cut_off": false}
+{"id": "dev-00626", "output": "SELECT Episode FROM TV_series WHERE Channel = 'Sky Radio'", "cut_off": false}
+{"id": "dev-00627", "output": "SELECT COUNT(*) ,  T2.directed_by FROM cartoon AS T1 JOIN director AS T2 ON T1.directed_by = T2.directed_by GROUP BY T2.directed_by", "cut_off": false}
+{"id": "dev-00628", "output": "SELECT COUNT(*) ,  T2.directed_by FROM cartoon AS T1 JOIN director AS T2 ON T1.directed_by = T2.directed_by GROUP BY T2.directed_by", "cut_off": false}
+{"id": "dev-00629", "output": "SELECT Production_code ,  Channel FROM cartoon ORDER BY Air_Date DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00630", "output": "SELECT Production_code ,  Channel FROM cartoon ORDER BY Air_Date DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00631", "output": "SELECT T1.package_option ,  T2.series_name FROM TV_channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.channel WHERE T1.Hight_definition_TV = 'Yes'", "cut_off": false}
+{"id": "dev-00632", "output": "SELECT Package_Option ,  T2.Series_name FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id = T2.Channel WHERE T1.Hight_definition_TV = 'Yes'", "cut_off": false}
+{"id": "dev-00633", "output": "SELECT DISTINCT T1.Country FROM TV_channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.channel WHERE T2.written_by = 'Todd Casey'", "cut_off": false}
+{"id": "dev-00634", "output": "SELECT DISTINCT T1.Country FROM cartoon AS T1 JOIN TV_series AS T2 ON T1.Channel = T2.Channel WHERE T2.Written_by = 'Todd Casey'", "cut_off": false}
+{"id": "dev-00635", "output": "SELECT DISTINCT T1.Country FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T2.Written_by != 'Todd Casey'", "cut_off": false}
+{"id": "dev-00636", "output": "SELECT DISTINCT T1.Country FROM TV_series AS T1 JOIN Cartoon AS T2 ON T1.Channel = T2.Channel WHERE T2.Written_by != 'Todd Casey'", "cut_off": false}
+{"id": "dev-00637", "output": "SELECT T1.series_name ,  T1.Country FROM TV_channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.channel WHERE T2.directed_by = 'Ben Jones' INTERSECT SELECT T1.series_name ,  T1.Country FROM TV_channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.channel WHERE T2.directed_by = 'Michael Chang'", "cut_off": false}
+{"id": "dev-00638", "output": "SELECT T1.series_name ,  T1.Country FROM TV_series AS T1 JOIN Cartoon AS T2 ON T1.Channel = T2.Channel WHERE T2.Directed_by = 'Ben Jones' INTERSECT SELECT T1.series_name ,  T1.Country FROM TV_series AS T1 JOIN Cartoon AS T2 ON T1.Channel = T2.Channel WHERE T2.Directed_by = 'Michael Chang'", "cut_off": false}
+{"id": "dev-00639", "output": "SELECT Pixel_aspect_ratio_PAR ,  Country FROM TV_Channel WHERE Language != 'English'", "cut_off": false}
+{"id": "dev-00640", "output": "SELECT Pixel_aspect_ratio_PAR ,  Country FROM TV_Channel WHERE Language != 'English'", "cut_off": false}
+{"id": "dev-00641", "output": "SELECT id FROM TV_Channel GROUP BY Country HAVING count(*)  >  2", "cut_off": false}
+{"id": "dev-00642", "output": "SELECT id FROM TV_Channel GROUP BY id HAVING count(*)  >  2", "cut_off": false}
+{"id": "dev-00643", "output": "SELECT id FROM TV_channel WHERE id NOT IN (SELECT channel FROM cartoon WHERE directed_by = 'Ben Jones')", "cut_off": false}
+{"id": "dev-00644", "output": "SELECT id FROM TV_channel WHERE id NOT IN (SELECT channel FROM cartoon WHERE directed_by = 'Ben Jones')", "cut_off": false}
+{"id": "dev-00645", "output": "SELECT package_option FROM TV_channel WHERE channel NOT IN (SELECT channel FROM cartoon WHERE directed_by = 'Ben Jones')", "cut_off": false}
+{"id": "dev-00646", "output": "SELECT package_option FROM TV_channel WHERE channel NOT IN (SELECT channel FROM cartoon WHERE directed_by = 'Ben Jones')", "cut_off": false}
+{"id": "dev-00647", "output": "SELECT count(*) FROM poker_player", "cut_off": false}
+{"id": "dev-00648", "output": "SELECT count(*) FROM poker_player", "cut_off": false}
+{"id": "dev-00649", "output": "SELECT Earnings FROM poker_player ORDER BY Earnings DESC", "cut_off": false}
+{"id": "dev-00650", "output": "SELECT Earnings FROM poker_player ORDER BY Earnings DESC", "cut_off": false}
+{"id": "dev-00651", "output": "SELECT Final_Table_Made ,  Best_Finish FROM poker_player", "cut_off": false}
+{"id": "dev-00652", "output": "SELECT Final_Table_Made ,  Best_Finish FROM poker_player", "cut_off": false}
+{"id": "dev-00653", "output": "SELECT avg(Earnings) FROM poker_player", "cut_off": false}
+{"id": "dev-00654", "output": "SELECT avg(Earnings) FROM poker_player", "cut_off": false}
+{"id": "dev-00655", "output": "SELECT Money_Rank FROM poker_player ORDER BY Earnings DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00656", "output": "SELECT Money_Rank FROM poker_player ORDER BY Earnings DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00657", "output": "SELECT max(Final_Table_Made) FROM poker_player WHERE Earnings < 200000", "cut_off": false}
+{"id": "dev-00658", "output": "SELECT max(Final_Table_Made) FROM poker_player WHERE Earnings < 200000", "cut_off": false}
+{"id": "dev-00659", "output": "SELECT name FROM people", "cut_off": false}
+{"id": "dev-00660", "output": "SELECT name FROM poker_player", "cut_off": false}
+{"id": "dev-00661", "output": "SELECT T1.name FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.people_id WHERE T1.earnings > 300000", "cut_off": false}
+{"id": "dev-00662", "output": "SELECT T1.name FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.people_id WHERE T1.Earnings > 300000", "cut_off": false}
+{"id": "dev-00663", "output": "SELECT name FROM poker_player ORDER BY final_table_made ASC", "cut_off": false}
+{"id": "dev-00664", "output": "SELECT name FROM poker_player ORDER BY Final_Table_Made ASC", "cut_off": false}
+{"id": "dev-00665", "output": "SELECT Birth_Date FROM poker_player ORDER BY Earnings ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00666", "output": "SELECT Birth_Date FROM poker_player ORDER BY Earnings ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00667", "output": "SELECT Money_Rank FROM poker_player ORDER BY Height DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00668", "output": "SELECT Money_Rank FROM poker_player ORDER BY Height DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00669", "output": "SELECT avg(Earnings) FROM poker_player WHERE Height > 200", "cut_off": false}
+{"id": "dev-00670", "output": "SELECT avg(Earnings) FROM poker_player WHERE Height > 200", "cut_off": false}
+{"id": "dev-00671", "output": "SELECT name FROM poker_player ORDER BY earnings DESC", "cut_off": false}
+{"id": "dev-00672", "output": "SELECT name FROM poker_player ORDER BY earnings DESC", "cut_off": false}
+{"id": "dev-00673", "output": "SELECT Nationality ,  count(*) FROM people GROUP BY Nationality", "cut_off": false}
+{"id": "dev-00674", "output": "SELECT Nationality ,  count(*) FROM people GROUP BY Nationality", "cut_off": false}
+{"id": "dev-00675", "output": "SELECT Nationality FROM people GROUP BY Nationality ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00676", "output": "SELECT Nationality FROM people GROUP BY Nationality ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00677", "output": "SELECT Nationality FROM people GROUP BY Nationality HAVING COUNT(*) >= 2", "cut_off": false}
+{"id": "dev-00678", "output": "SELECT Nationality FROM people GROUP BY Nationality HAVING count(*) >= 2", "cut_off": false}
+{"id": "dev-00679", "output": "SELECT name ,  birth_date FROM people ORDER BY name", "cut_off": false}
+{"id": "dev-00680", "output": "SELECT name ,  birth_date FROM people ORDER BY name", "cut_off": false}
+{"id": "dev-00681", "output": "SELECT name FROM people WHERE nationality != 'Russia'", "cut_off": false}
+{"id": "dev-00682", "output": "SELECT name FROM people WHERE nationality != 'Russia'", "cut_off": false}
+{"id": "dev-00683", "output": "SELECT name FROM people WHERE people_id NOT IN (SELECT people_id FROM poker_player)", "cut_off": false}
+{"id": "dev-00684", "output": "SELECT name FROM people WHERE people_id NOT IN (SELECT people_id FROM poker_player)", "cut_off": false}
+{"id": "dev-00685", "output": "SELECT count(DISTINCT Nationality) FROM people", "cut_off": false}
+{"id": "dev-00686", "output": "SELECT count(DISTINCT Nationality) FROM people", "cut_off": false}
+{"id": "dev-00687", "output": "SELECT count(*) FROM area_code_state", "cut_off": false}
+{"id": "dev-00688", "output": "SELECT contestant_number ,  contestant_name FROM CONTESTANTS ORDER BY contestant_name DESC", "cut_off": false}
+{"id": "dev-00689", "output": "SELECT vote_id ,  phone_number ,  state FROM VOTES", "cut_off": false}
+{"id": "dev-00690", "output": "SELECT max(area_code) ,  min(area_code) FROM AREA_CODE_STATE", "cut_off": false}
+{"id": "dev-00691", "output": "SELECT max(created) FROM VOTES WHERE state = 'CA'", "cut_off": false}
+{"id": "dev-00692", "output": "SELECT contestant_name FROM contestants WHERE contestant_name != 'Jessie Alloway'", "cut_off": false}
+{"id": "dev-00693", "output": "SELECT DISTINCT state ,  created FROM VOTES", "cut_off": false}
+{"id": "dev-00694", "output": "SELECT T1.contestant_number ,  T1.contestant_name FROM CONTESTANTS AS T1 JOIN VOTES AS T2 ON T1.contestant_number = T2.contestant_number GROUP BY T1.contestant_number ,  T1.contestant_name HAVING COUNT(*) >= 2", "cut_off": false}
+{"id": "dev-00695", "output": "SELECT contestant_number ,  contestant_name FROM VOTES GROUP BY contestant_number ,  contestant_name ORDER BY count(*) ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00696", "output": "SELECT count(*) FROM VOTES WHERE state IN ('NY', 'CA')", "cut_off": false}
+{"id": "dev-00697", "output": "SELECT count(*) FROM CONTESTANTS WHERE contestant_number NOT IN (SELECT contestant_number FROM VOTES)", "cut_off": false}
+{"id": "dev-00698", "output": "SELECT T1.area_code FROM area_code_state AS T1 JOIN votes AS T2 ON T1.state = T2.state GROUP BY T1.area_code ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00699", "output": "SELECT created ,  state ,  phone_number FROM VOTES WHERE contestant_number = (SELECT contestant_number FROM CONTESTANTS WHERE contestant_name = 'Tabatha Gehling')", "cut_off": false}
+{"id": "dev-00700", "output": "SELECT T1.area_code FROM VOTES AS T1 JOIN CONTESTANTS AS T2 ON T1.contestant_number = T2.contestant_number WHERE T2.contestant_name = 'Tabatha Gehling' INTERSECT SELECT T1.area_code FROM VOTES AS T1 JOIN CONTESTANTS AS T2 ON T1.contestant_number = T2.contestant_number WHERE T2.contestant_name = 'Kelly Clauss'", "cut_off": false}
+{"id": "dev-00701", "output": "SELECT contestant_name FROM contestants WHERE contestant_name LIKE '%Al%'", "cut_off": false}
+{"id": "dev-00702", "output": "SELECT name FROM country WHERE indepyear > 1950", "cut_off": false}
+{"id": "dev-00703", "output": "SELECT name FROM country WHERE IndepYear > 1950", "cut_off": false}
+{"id": "dev-00704", "output": "SELECT count(*) FROM country WHERE GovernmentForm = 'Republic'", "cut_off": false}
+{"id": "dev-00705", "output": "SELECT count(*) FROM country WHERE governmentform = 'Republic'", "cut_off": false}
+{"id": "dev-00706", "output": "SELECT sum(surfacearea) FROM country WHERE region = 'Caribbean'", "cut_off": false}
+{"id": "dev-00707", "output": "SELECT sum(surfacearea) FROM country WHERE region = 'Caribbean'", "cut_off": false}
+{"id": "dev-00708", "output": "SELECT continent FROM country WHERE name = 'Anguilla'", "cut_off": false}
+{"id": "dev-00709", "output": "SELECT T1.continent FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' AND T1.name = 'Anguilla'", "cut_off": false}
+{"id": "dev-00710", "output": "SELECT T2.region FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.code WHERE T1.name = 'Kabul'", "cut_off": false}
+{"id": "dev-00711", "output": "SELECT region FROM country WHERE name = 'Kabul'", "cut_off": false}
+{"id": "dev-00712", "output": "SELECT T2.language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.name = 'Aruba' ORDER BY T2.percentage DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00713", "output": "SELECT T2.language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.name = 'Aruba'", "cut_off": false}
+{"id": "dev-00714", "output": "SELECT Population ,  LifeExpectancy FROM country WHERE Name = 'Brazil'", "cut_off": false}
+{"id": "dev-00715", "output": "SELECT Population ,  LifeExpectancy FROM country WHERE Name = 'Brazil'", "cut_off": false}
+{"id": "dev-00716", "output": "SELECT region ,  population FROM country WHERE name = 'Angola'", "cut_off": false}
+{"id": "dev-00717", "output": "SELECT T1.region ,  T1.population FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' AND T1.name = 'Angola'", "cut_off": false}
+{"id": "dev-00718", "output": "SELECT avg(LifeExpectancy) FROM country WHERE Region = 'Central Africa'", "cut_off": false}
+{"id": "dev-00719", "output": "SELECT avg(LifeExpectancy) FROM country WHERE Region = 'Central Africa'", "cut_off": false}
+{"id": "dev-00720", "output": "SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' AND T2.percentage > 50 AND T1.continent = 'Asia' ORDER BY T1.lifeexpectancy ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00721", "output": "SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.continent = 'Asia' ORDER BY T1.lifeexpectancy ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00722", "output": "SELECT sum(population) ,  max(GNP) FROM country WHERE region = 'Asia'", "cut_off": false}
+{"id": "dev-00723", "output": "SELECT count(*) ,  max(GNP) FROM country WHERE continent  =  'Asia'", "cut_off": false}
+{"id": "dev-00724", "output": "SELECT avg(LifeExpectancy) FROM country WHERE Continent = 'Africa' AND GovernmentForm = 'Republic'", "cut_off": false}
+{"id": "dev-00725", "output": "SELECT avg(LifeExpectancy) FROM country WHERE Continent = 'Africa' AND GovernmentForm = 'Republic'", "cut_off": false}
+{"id": "dev-00726", "output": "SELECT sum(surfacearea) FROM country WHERE continent = 'Asia' INTERSECT SELECT sum(surfacearea) FROM country WHERE continent = 'Europe'", "cut_off": false}
+{"id": "dev-00727", "output": "SELECT sum(surfacearea) FROM country WHERE continent = 'Asia' OR continent = 'Europe'", "cut_off": false}
+{"id": "dev-00728", "output": "SELECT Population FROM city WHERE District = 'Gelderland'", "cut_off": false}
+{"id": "dev-00729", "output": "SELECT sum(population) FROM city WHERE district = 'Gelderland'", "cut_off": false}
+{"id": "dev-00730", "output": "SELECT avg(GNP) ,  sum(population) FROM country WHERE governmentform = 'US'", "cut_off": false}
+{"id": "dev-00731", "output": "SELECT avg(GNP) ,  sum(population) FROM country WHERE Code2 = 'US'", "cut_off": false}
+{"id": "dev-00732", "output": "SELECT count(DISTINCT language) FROM countrylanguage", "cut_off": false}
+{"id": "dev-00733", "output": "SELECT count(DISTINCT language) FROM countrylanguage", "cut_off": false}
+{"id": "dev-00734", "output": "SELECT count(DISTINCT GovernmentForm) FROM country WHERE Region = 'Africa'", "cut_off": false}
+{"id": "dev-00735", "output": "SELECT count(DISTINCT GovernmentForm) FROM country WHERE Region = 'Africa'", "cut_off": false}
+{"id": "dev-00736", "output": "SELECT count(*) FROM countrylanguage WHERE countrycode = 'AW'", "cut_off": false}
+{"id": "dev-00737", "output": "SELECT count(*) FROM countrylanguage WHERE countrycode = 'AW'", "cut_off": false}
+{"id": "dev-00738", "output": "SELECT count(*) FROM countrylanguage WHERE countrycode = 'AFG' AND isofficial = 'T'", "cut_off": false}
+{"id": "dev-00739", "output": "SELECT count(*) FROM countrylanguage WHERE countrycode = 'AF' AND isofficial = 'T'", "cut_off": false}
+{"id": "dev-00740", "output": "SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T1.name ORDER BY sum(T2.percentage) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00741", "output": "SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T1.name ORDER BY sum(T2.percentage) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00742", "output": "SELECT T1.continent FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T1.continent ORDER BY sum(T2.percentage) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00743", "output": "SELECT T1.continent FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T1.continent ORDER BY sum(T2.percentage) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00744", "output": "SELECT count(*) FROM countrylanguage WHERE language = 'English' INTERSECT SELECT count(*) FROM countrylanguage WHERE language = 'Dutch'", "cut_off": false}
+{"id": "dev-00745", "output": "SELECT count(*) FROM countrylanguage WHERE language = 'English' INTERSECT SELECT count(*) FROM countrylanguage WHERE language = 'Dutch'", "cut_off": false}
+{"id": "dev-00746", "output": "SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' INTERSECT SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'French'", "cut_off": false}
+{"id": "dev-00747", "output": "SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' INTERSECT SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'French'", "cut_off": false}
+{"id": "dev-00748", "output": "SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' INTERSECT SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'French'", "cut_off": false}
+{"id": "dev-00749", "output": "SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' INTERSECT SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'French'", "cut_off": false}
+{"id": "dev-00750", "output": "SELECT count(DISTINCT continent) FROM countrylanguage WHERE language = 'Chinese'", "cut_off": false}
+{"id": "dev-00751", "output": "SELECT count(*) FROM countrylanguage WHERE Language = 'Chinese' AND IsOfficial = 'official'", "cut_off": false}
+{"id": "dev-00752", "output": "SELECT DISTINCT T1.region FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' OR T2.language = 'Dutch'", "cut_off": false}
+{"id": "dev-00753", "output": "SELECT T1.region FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'Dutch' OR T2.language = 'English'", "cut_off": false}
+{"id": "dev-00754", "output": "SELECT DISTINCT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' OR T2.language = 'Dutch'", "cut_off": false}
+{"id": "dev-00755", "output": "SELECT name FROM country WHERE code2 IN ('EN', 'NL')", "cut_off": false}
+{"id": "dev-00756", "output": "SELECT T1.language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.continent = 'Asia' ORDER BY T2.percentage DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00757", "output": "SELECT T2.language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.continent = 'Asia' GROUP BY T2.language ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00758", "output": "SELECT T1.language FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.code WHERE T2.governmentform = 'republic' GROUP BY T1.language HAVING COUNT(*) = 1", "cut_off": false}
+{"id": "dev-00759", "output": "SELECT T1.language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.governmentform = 'republic' GROUP BY T1.language HAVING count(*) = 1", "cut_off": false}
+{"id": "dev-00760", "output": "SELECT T1.name FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.code JOIN countrylanguage AS T3 ON T2.code = T3.CountryCode WHERE T3.Language = 'English' ORDER BY T1.population DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00761", "output": "SELECT T1.name FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.code JOIN countrylanguage AS T3 ON T2.code = T3.CountryCode WHERE T3.language = 'English' ORDER BY T1.population DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00762", "output": "SELECT T1.name ,  T1.population ,  T1.LifeExpectancy FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' AND T1.Continent = 'Asia' ORDER BY T1.SurfaceArea DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00763", "output": "SELECT T1.name ,  T1.population ,  T1.lifeExpectancy FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'Chinese' ORDER BY T1.SurfaceArea DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00764", "output": "SELECT avg(LifeExpectancy) FROM country WHERE Code2 != 'EN'", "cut_off": false}
+{"id": "dev-00765", "output": "SELECT avg(LifeExpectancy) FROM country WHERE Code2 != 'EN'", "cut_off": false}
+{"id": "dev-00766", "output": "SELECT sum(population) FROM country WHERE code NOT IN (SELECT countrycode FROM countrylanguage WHERE language = 'English')", "cut_off": false}
+{"id": "dev-00767", "output": "SELECT count(*) FROM country WHERE code2 NOT IN (SELECT code2 FROM countrylanguage WHERE language = 'English')", "cut_off": false}
+{"id": "dev-00768", "output": "SELECT T1.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.HeadOfState = 'Beatrix' AND T2.IsOfficial = 'T'", "cut_off": false}
+{"id": "dev-00769", "output": "SELECT T1.language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.headofstate = 'Beatrix'", "cut_off": false}
+{"id": "dev-00770", "output": "SELECT count(DISTINCT T1.language) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.indepyear < 1930", "cut_off": false}
+{"id": "dev-00771", "output": "SELECT count(DISTINCT T2.language) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.indepyear < 1930", "cut_off": false}
+{"id": "dev-00772", "output": "SELECT name FROM country WHERE surfacearea  >  (SELECT max(surfacearea) FROM country WHERE region  =  'Europe')", "cut_off": false}
+{"id": "dev-00773", "output": "SELECT name FROM country WHERE surfacearea  >  ( SELECT max(surfacearea) FROM country WHERE region  =  'Europe' )", "cut_off": false}
+{"id": "dev-00774", "output": "SELECT T1.name FROM country AS T1 JOIN country AS T2 ON T1.Code = T2.Code WHERE T1.continent = 'Africa' AND T1.population < (SELECT min(population) FROM country WHERE continent = 'Asia')", "cut_off": false}
+{"id": "dev-00775", "output": "SELECT T1.name FROM country AS T1 JOIN country AS T2 ON T1.Code = T2.Code WHERE T1.continent = 'Africa' AND T1.population < (SELECT min(population) FROM country WHERE continent = 'Asia')", "cut_off": false}
+{"id": "dev-00776", "output": "SELECT T1.name FROM country AS T1 JOIN country AS T2 ON T1.Code = T2.Code WHERE T1.continent = 'Asia' INTERSECT SELECT T1.name FROM country AS T1 JOIN country AS T2 ON T1.Code = T2.Code WHERE T1.continent = 'Africa' ORDER BY T2.population DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00777", "output": "SELECT T1.name FROM country AS T1 JOIN country AS T2 ON T1.Code = T2.Code WHERE T1.continent = 'Asia' INTERSECT SELECT T1.name FROM country AS T1 JOIN country AS T2 ON T1.Code = T2.Code WHERE T1.continent = 'Africa' ORDER BY T1.population DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00778", "output": "SELECT Code FROM country WHERE Code NOT IN (SELECT CountryCode FROM countrylanguage WHERE Language = 'English')", "cut_off": false}
+{"id": "dev-00779", "output": "SELECT Code FROM country WHERE Code NOT IN (SELECT CountryCode FROM countrylanguage WHERE Language = 'English')", "cut_off": false}
+{"id": "dev-00780", "output": "SELECT T1.code FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language != 'English'", "cut_off": false}
+{"id": "dev-00781", "output": "SELECT T1.code FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language != 'English'", "cut_off": false}
+{"id": "dev-00782", "output": "SELECT code FROM country WHERE code NOT IN (SELECT countrycode FROM countrylanguage WHERE language = 'English') AND governmentform != 'Republic'", "cut_off": false}
+{"id": "dev-00783", "output": "SELECT code FROM country WHERE code NOT IN (SELECT countrycode FROM countrylanguage WHERE language = 'English') AND governmentform != 'Republic'", "cut_off": false}
+{"id": "dev-00784", "output": "SELECT T1.name FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.code JOIN countrylanguage AS T3 ON T2.code = T3.CountryCode WHERE T2.continent = 'Europe' AND T3.language != 'English'", "cut_off": false}
+{"id": "dev-00785", "output": "SELECT T1.name FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.code JOIN countrylanguage AS T3 ON T2.code = T3.CountryCode WHERE T3.Language != 'English' AND T2.continent = 'Europe'", "cut_off": false}
+{"id": "dev-00786", "output": "SELECT DISTINCT T1.name FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.code JOIN countrylanguage AS T3 ON T2.code = T3.CountryCode WHERE T3.Language = 'Chinese' AND T2.Continent = 'Asia'", "cut_off": false}
+{"id": "dev-00787", "output": "SELECT DISTINCT T1.name FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.code JOIN countrylanguage AS T3 ON T2.code = T3.CountryCode WHERE T2.continent = 'Asia' AND T3.language = 'Chinese'", "cut_off": false}
+{"id": "dev-00788", "output": "SELECT name ,  IndepYear ,  SurfaceArea FROM country ORDER BY Population ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00789", "output": "SELECT name ,  IndepYear ,  SurfaceArea FROM country ORDER BY population ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00790", "output": "SELECT T1.name ,  T1.Population ,  T2.HeadOfState FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode ORDER BY T1.SurfaceArea DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00791", "output": "SELECT T1.name ,  T1.population ,  T1.headOfState FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode ORDER BY T1.SurfaceArea DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00792", "output": "SELECT T1.name ,  count(*) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T1.name HAVING count(*) >= 3", "cut_off": false}
+{"id": "dev-00793", "output": "SELECT T1.name ,  count(*) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T1.name HAVING count(*)  >  2", "cut_off": false}
+{"id": "dev-00794", "output": "SELECT count(*) ,  district FROM city GROUP BY district HAVING population  >  ( SELECT avg(population) FROM city )", "cut_off": false}
+{"id": "dev-00795", "output": "SELECT T1.district ,  count(*) FROM city AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code GROUP BY T1.district HAVING avg(T1.population)  >  (SELECT avg(population) FROM city)", "cut_off": false}
+{"id": "dev-00796", "output": "SELECT T1.GovernmentForm ,  sum(T2.Population) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.LifeExpectancy  >  72 GROUP BY T1.GovernmentForm", "cut_off": false}
+{"id": "dev-00797", "output": "SELECT T1.GovernmentForm ,  sum(T2.Population) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.LifeExpectancy  >  72 GROUP BY T1.GovernmentForm", "cut_off": false}
+{"id": "dev-00798", "output": "SELECT T1.continent ,  avg(T2.lifeExpectancy) ,  sum(T2.population) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE avg(T2.lifeExpectancy) < 72 GROUP BY T1.continent", "cut_off": false}
+{"id": "dev-00799", "output": "SELECT T1.continent ,  sum(T1.population) ,  avg(T1.lifeexpectancy) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.continent NOT IN ( SELECT continent FROM country WHERE avg(T1.lifeexpectancy) >= 72 ) GROUP BY T1.continent", "cut_off": false}
+{"id": "dev-00800", "output": "SELECT name ,  surfacearea FROM country ORDER BY surfacearea DESC LIMIT 5", "cut_off": false}
+{"id": "dev-00801", "output": "SELECT name ,  surfacearea FROM country ORDER BY surfacearea DESC LIMIT 5", "cut_off": false}
+{"id": "dev-00802", "output": "SELECT name FROM country ORDER BY population DESC LIMIT 3", "cut_off": false}
+{"id": "dev-00803", "output": "SELECT name FROM country ORDER BY population DESC LIMIT 3", "cut_off": false}
+{"id": "dev-00804", "output": "SELECT name FROM country ORDER BY population ASC LIMIT 3", "cut_off": false}
+{"id": "dev-00805", "output": "SELECT name FROM country ORDER BY population LIMIT 3", "cut_off": false}
+{"id": "dev-00806", "output": "SELECT count(*) FROM country WHERE region = 'Asia'", "cut_off": false}
+{"id": "dev-00807", "output": "SELECT count(*) FROM country WHERE region = 'Asia'", "cut_off": false}
+{"id": "dev-00808", "output": "SELECT name FROM country WHERE continent = 'Europe' AND population = 80000", "cut_off": false}
+{"id": "dev-00809", "output": "SELECT name FROM country WHERE continent = 'Europe' AND population = 80000", "cut_off": false}
+{"id": "dev-00810", "output": "SELECT sum(population) ,  avg(surfacearea) FROM country WHERE continent = 'North America' AND surfacearea  >  3000", "cut_off": false}
+{"id": "dev-00811", "output": "SELECT sum(population) ,  avg(surfacearea) FROM country WHERE continent = 'North America' AND surfacearea  >  3000", "cut_off": false}
+{"id": "dev-00812", "output": "SELECT name FROM city WHERE population BETWEEN 160000 AND 900000", "cut_off": false}
+{"id": "dev-00813", "output": "SELECT name FROM city WHERE population BETWEEN 160000 AND 900000", "cut_off": false}
+{"id": "dev-00814", "output": "SELECT T2.language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T2.language ORDER BY sum(T2.percentage) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00815", "output": "SELECT T2.language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T2.language ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00816", "output": "SELECT T1.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode GROUP BY T1.Code ORDER BY T2.Percentage DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00817", "output": "SELECT T1.Code ,  T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode ORDER BY T2.Percentage DESC", "cut_off": false}
+{"id": "dev-00818", "output": "SELECT count(*) FROM countrylanguage WHERE language = 'Spanish' ORDER BY percentage DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00819", "output": "SELECT count(*) FROM countrylanguage WHERE Language = 'Spanish'", "cut_off": false}
+{"id": "dev-00820", "output": "SELECT T1.code FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'Spanish' ORDER BY T2.percentage DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00821", "output": "SELECT T1.code FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'Spanish'", "cut_off": false}
+{"id": "dev-00822", "output": "SELECT count(*) FROM conductor", "cut_off": false}
+{"id": "dev-00823", "output": "SELECT count(*) FROM conductor", "cut_off": false}
+{"id": "dev-00824", "output": "SELECT name FROM conductor ORDER BY age ASC", "cut_off": false}
+{"id": "dev-00825", "output": "SELECT name FROM conductor ORDER BY age", "cut_off": false}
+{"id": "dev-00826", "output": "SELECT name FROM conductor WHERE nationality != 'USA'", "cut_off": false}
+{"id": "dev-00827", "output": "SELECT name FROM conductor WHERE nationality != 'USA'", "cut_off": false}
+{"id": "dev-00828", "output": "SELECT Record_Company FROM orchestra ORDER BY Year_of_Founded DESC", "cut_off": false}
+{"id": "dev-00829", "output": "SELECT Record_Company FROM orchestra ORDER BY Year_of_Founded DESC", "cut_off": false}
+{"id": "dev-00830", "output": "SELECT avg(Attendance) FROM show", "cut_off": false}
+{"id": "dev-00831", "output": "SELECT avg(attendance) FROM show", "cut_off": false}
+{"id": "dev-00832", "output": "SELECT max(share) ,  min(share) FROM performance WHERE type != 'Live final'", "cut_off": false}
+{"id": "dev-00833", "output": "SELECT max(share) ,  min(share) FROM performance WHERE type != 'Live final'", "cut_off": false}
+{"id": "dev-00834", "output": "SELECT count(DISTINCT Nationality) FROM conductor", "cut_off": false}
+{"id": "dev-00835", "output": "SELECT count(DISTINCT Nationality) FROM conductor", "cut_off": false}
+{"id": "dev-00836", "output": "SELECT name FROM conductor ORDER BY year_of_work DESC", "cut_off": false}
+{"id": "dev-00837", "output": "SELECT name FROM conductor ORDER BY year_of_work DESC", "cut_off": false}
+{"id": "dev-00838", "output": "SELECT name FROM conductor ORDER BY year_of_work DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00839", "output": "SELECT name FROM conductor ORDER BY year_of_work DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00840", "output": "SELECT T1.name ,  T2.orchestra FROM conductor AS T1 JOIN orchestra AS T2 ON T1.conductor_id  =  T2.conductor_id", "cut_off": false}
+{"id": "dev-00841", "output": "SELECT T1.name ,  T2.orchestra FROM conductor AS T1 JOIN orchestra AS T2 ON T1.conductor_id  =  T2.conductor_id", "cut_off": false}
+{"id": "dev-00842", "output": "SELECT name FROM conductor WHERE conductor_id IN (SELECT conductor_id FROM orchestra GROUP BY conductor_id HAVING count(*)  >  1)", "cut_off": false}
+{"id": "dev-00843", "output": "SELECT name FROM conductor WHERE conductor_id IN (SELECT conductor_id FROM orchestra GROUP BY conductor_id HAVING count(*)  >  1)", "cut_off": false}
+{"id": "dev-00844", "output": "SELECT T1.name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID = T2.Conductor_ID GROUP BY T1.name ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00845", "output": "SELECT T1.name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID = T2.Conductor_ID GROUP BY T1.name ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00846", "output": "SELECT T1.name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID = T2.Conductor_ID WHERE T2.Year_of_Founded > 2008", "cut_off": false}
+{"id": "dev-00847", "output": "SELECT T1.name FROM conductor AS T1 JOIN orchestra AS T2 ON T1.Conductor_ID = T2.Conductor_ID WHERE T2.Year_of_Founded > 2008", "cut_off": false}
+{"id": "dev-00848", "output": "SELECT Record_Company ,  count(*) FROM orchestra GROUP BY Record_Company", "cut_off": false}
+{"id": "dev-00849", "output": "SELECT count(*) ,  record_company FROM orchestra GROUP BY record_company", "cut_off": false}
+{"id": "dev-00850", "output": "SELECT major_record_format FROM orchestra GROUP BY major_record_format ORDER BY count(*) ASC", "cut_off": false}
+{"id": "dev-00851", "output": "SELECT major_record_format FROM orchestra GROUP BY major_record_format ORDER BY count(*) DESC", "cut_off": false}
+{"id": "dev-00852", "output": "SELECT Record_Company FROM orchestra GROUP BY Record_Company ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00853", "output": "SELECT Record_Company FROM orchestra GROUP BY Record_Company ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00854", "output": "SELECT orchestra FROM orchestra WHERE orchestra_id NOT IN (SELECT orchestra_id FROM performance)", "cut_off": false}
+{"id": "dev-00855", "output": "SELECT orchestra FROM orchestra WHERE orchestra_id NOT IN (SELECT orchestra_id FROM performance)", "cut_off": false}
+{"id": "dev-00856", "output": "SELECT Record_Company FROM orchestra WHERE YEAR_of_Founded < 2003 INTERSECT SELECT Record_Company FROM orchestra WHERE YEAR_of_Founded > 2003", "cut_off": false}
+{"id": "dev-00857", "output": "SELECT Record_Company FROM orchestra WHERE Year_of_Founded < 2003 INTERSECT SELECT Record_Company FROM orchestra WHERE Year_of_Founded > 2003", "cut_off": false}
+{"id": "dev-00858", "output": "SELECT count(*) FROM orchestra WHERE major_record_format IN ('CD', 'DVD')", "cut_off": false}
+{"id": "dev-00859", "output": "SELECT count(*) FROM orchestra WHERE major_record_format = 'CD' OR major_record_format = 'DVD'", "cut_off": false}
+{"id": "dev-00860", "output": "SELECT DISTINCT YEAR_of_Founded FROM orchestra WHERE Orchestra_ID IN (SELECT Orchestra_ID FROM performance GROUP BY Orchestra_ID HAVING COUNT(*) > 1)", "cut_off": false}
+{"id": "dev-00861", "output": "SELECT year_of_founded FROM orchestra GROUP BY year_of_founded HAVING count(*)  >  1", "cut_off": false}
+{"id": "dev-00862", "output": "SELECT count(*) FROM highschooler", "cut_off": false}
+{"id": "dev-00863", "output": "SELECT count(*) FROM highschooler", "cut_off": false}
+{"id": "dev-00864", "output": "SELECT name ,  grade FROM highschooler", "cut_off": false}
+{"id": "dev-00865", "output": "SELECT name ,  grade FROM highschooler", "cut_off": false}
+{"id": "dev-00866", "output": "SELECT grade FROM highschooler", "cut_off": false}
+{"id": "dev-00867", "output": "SELECT grade FROM highschooler", "cut_off": false}
+{"id": "dev-00868", "output": "SELECT grade FROM highschooler WHERE name = 'Kyle'", "cut_off": false}
+{"id": "dev-00869", "output": "SELECT grade FROM highschooler WHERE name = 'Kyle'", "cut_off": false}
+{"id": "dev-00870", "output": "SELECT name FROM highschooler WHERE grade = 10", "cut_off": false}
+{"id": "dev-00871", "output": "SELECT name FROM highschooler WHERE grade = 10", "cut_off": false}
+{"id": "dev-00872", "output": "SELECT ID FROM highschooler WHERE name = 'Kyle'", "cut_off": false}
+{"id": "dev-00873", "output": "SELECT id FROM highschooler WHERE name = 'Kyle'", "cut_off": false}
+{"id": "dev-00874", "output": "SELECT count(*) FROM highschooler WHERE grade  =  9 OR grade  =  10", "cut_off": false}
+{"id": "dev-00875", "output": "SELECT count(*) FROM highschooler WHERE grade  =  9 OR grade  =  10", "cut_off": false}
+{"id": "dev-00876", "output": "SELECT grade ,  count(*) FROM highschooler GROUP BY grade", "cut_off": false}
+{"id": "dev-00877", "output": "SELECT grade ,  count(*) FROM highschooler GROUP BY grade", "cut_off": false}
+{"id": "dev-00878", "output": "SELECT grade FROM highschooler GROUP BY grade ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00879", "output": "SELECT grade FROM highschooler GROUP BY grade ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00880", "output": "SELECT grade FROM highschooler GROUP BY grade HAVING count(*) >= 4", "cut_off": false}
+{"id": "dev-00881", "output": "SELECT grade FROM highschooler GROUP BY grade HAVING count(*) >= 4", "cut_off": false}
+{"id": "dev-00882", "output": "SELECT student_id ,  count(*) FROM friend GROUP BY student_id", "cut_off": false}
+{"id": "dev-00883", "output": "SELECT count(*) FROM friend GROUP BY student_id", "cut_off": false}
+{"id": "dev-00884", "output": "SELECT T1.name ,  count(*) FROM highschooler AS T1 JOIN friend AS T2 ON T1.id  =  T2.student_id GROUP BY T1.name", "cut_off": false}
+{"id": "dev-00885", "output": "SELECT T1.name ,  count(*) FROM highschooler AS T1 JOIN friend AS T2 ON T1.id  =  T2.student_id GROUP BY T1.name", "cut_off": false}
+{"id": "dev-00886", "output": "SELECT name FROM highschooler WHERE id = (SELECT student_id FROM friend GROUP BY student_id ORDER BY count(*) DESC LIMIT 1)", "cut_off": false}
+{"id": "dev-00887", "output": "SELECT name FROM highschooler WHERE id = (SELECT student_id FROM friend GROUP BY student_id ORDER BY count(*) DESC LIMIT 1)", "cut_off": false}
+{"id": "dev-00888", "output": "SELECT name FROM highschooler WHERE id IN (SELECT student_id FROM friend GROUP BY student_id HAVING count(*) >= 3)", "cut_off": false}
+{"id": "dev-00889", "output": "SELECT name FROM highschooler WHERE id IN (SELECT student_id FROM friend GROUP BY student_id HAVING count(*) >= 3)", "cut_off": false}
+{"id": "dev-00890", "output": "SELECT T1.name FROM highschooler AS T1 JOIN friend AS T2 ON T1.id = T2.student_id JOIN highschooler AS T3 ON T2.friend_id = T3.id WHERE T3.name = 'Kyle'", "cut_off": false}
+{"id": "dev-00891", "output": "SELECT T2.name FROM highschooler AS T1 JOIN friend AS T2 ON T1.id = T2.student_id WHERE T1.name = 'Kyle'", "cut_off": false}
+{"id": "dev-00892", "output": "SELECT count(*) FROM friend WHERE student_id = 1", "cut_off": false}
+{"id": "dev-00893", "output": "SELECT count(*) FROM friend WHERE friend_id = (SELECT id FROM highschooler WHERE name = 'Kyle')", "cut_off": false}
+{"id": "dev-00894", "output": "SELECT id FROM highschooler WHERE id NOT IN (SELECT student_id FROM friend)", "cut_off": false}
+{"id": "dev-00895", "output": "SELECT id FROM highschooler WHERE id NOT IN (SELECT student_id FROM friend)", "cut_off": false}
+{"id": "dev-00896", "output": "SELECT name FROM highschooler WHERE id NOT IN (SELECT student_id FROM friend)", "cut_off": false}
+{"id": "dev-00897", "output": "SELECT name FROM highschooler WHERE id NOT IN (SELECT student_id FROM friend)", "cut_off": false}
+{"id": "dev-00898", "output": "SELECT DISTINCT T1.id FROM highschooler AS T1 JOIN friend AS T2 ON T1.id = T2.student_id JOIN likes AS T3 ON T3.liked_id = T2.friend_id", "cut_off": false}
+{"id": "dev-00899", "output": "SELECT student_id FROM friend INTERSECT SELECT student_id FROM likes", "cut_off": false}
+{"id": "dev-00900", "output": "SELECT name FROM highschooler WHERE id IN (SELECT student_id FROM friend INTERSECT SELECT liked_id FROM likes)", "cut_off": false}
+{"id": "dev-00901", "output": "SELECT T1.name FROM highschooler AS T1 JOIN friend AS T2 ON T1.id = T2.student_id JOIN likes AS T3 ON T3.liked_id = T2.friend_id", "cut_off": false}
+{"id": "dev-00902", "output": "SELECT student_id ,  count(*) FROM likes GROUP BY student_id", "cut_off": false}
+{"id": "dev-00903", "output": "SELECT student_id ,  count(*) FROM likes GROUP BY student_id", "cut_off": false}
+{"id": "dev-00904", "output": "SELECT T1.name ,  count(*) FROM likes AS T1 JOIN highschooler AS T2 ON T1.liked_id = T2.id GROUP BY T1.liked_id", "cut_off": false}
+{"id": "dev-00905", "output": "SELECT T1.name ,  count(*) FROM highschooler AS T1 JOIN likes AS T2 ON T1.id  =  T2.liked_id GROUP BY T1.name", "cut_off": false}
+{"id": "dev-00906", "output": "SELECT name FROM highschooler WHERE id = (SELECT student_id FROM likes GROUP BY student_id ORDER BY count(*) DESC LIMIT 1)", "cut_off": false}
+{"id": "dev-00907", "output": "SELECT name FROM highschooler WHERE id = (SELECT student_id FROM likes GROUP BY student_id ORDER BY count(*) DESC LIMIT 1)", "cut_off": false}
+{"id": "dev-00908", "output": "SELECT name FROM highschooler WHERE id IN (SELECT student_id FROM likes GROUP BY student_id HAVING count(*) >= 2)", "cut_off": false}
+{"id": "dev-00909", "output": "SELECT name FROM highschooler WHERE id IN (SELECT student_id FROM likes GROUP BY student_id HAVING count(*) >= 2)", "cut_off": false}
+{"id": "dev-00910", "output": "SELECT name FROM highschooler WHERE grade > 5 INTERSECT SELECT name FROM highschooler WHERE id IN (SELECT student_id FROM friend GROUP BY student_id HAVING count(*) >= 2)", "cut_off": false}
+{"id": "dev-00911", "output": "SELECT name FROM highschooler WHERE grade > 5 INTERSECT SELECT name FROM highschooler WHERE id IN (SELECT student_id FROM friend GROUP BY student_id HAVING count(*) >= 2)", "cut_off": false}
+{"id": "dev-00912", "output": "SELECT count(*) FROM likes WHERE liked_id = (SELECT id FROM highschooler WHERE name = 'Kyle')", "cut_off": false}
+{"id": "dev-00913", "output": "SELECT count(*) FROM likes WHERE student_id = (SELECT id FROM highschooler WHERE name = 'Kyle')", "cut_off": false}
+{"id": "dev-00914", "output": "SELECT avg(grade) FROM highschooler WHERE id IN (SELECT student_id FROM friend)", "cut_off": false}
+{"id": "dev-00915", "output": "SELECT avg(grade) FROM highschooler WHERE id IN (SELECT student_id FROM friend)", "cut_off": false}
+{"id": "dev-00916", "output": "SELECT min(grade) FROM highschooler WHERE id NOT IN (SELECT student_id FROM friend)", "cut_off": false}
+{"id": "dev-00917", "output": "SELECT min(grade) FROM highschooler WHERE id NOT IN (SELECT student_id FROM friend)", "cut_off": false}
+{"id": "dev-00918", "output": "SELECT DISTINCT T1.state FROM owners AS T1 JOIN professionals AS T2 ON T1.state = T2.state", "cut_off": false}
+{"id": "dev-00919", "output": "SELECT DISTINCT T1.state FROM owners AS T1 JOIN professionals AS T2 ON T1.state = T2.state", "cut_off": false}
+{"id": "dev-00920", "output": "SELECT avg(age) FROM dogs WHERE dog_id IN (SELECT dog_id FROM treatments)", "cut_off": false}
+{"id": "dev-00921", "output": "SELECT avg(age) FROM dogs WHERE dog_id IN (SELECT dog_id FROM treatments)", "cut_off": false}
+{"id": "dev-00922", "output": "SELECT T1.professional_id ,  T1.last_name ,  T1.cell_number FROM professionals AS T1 JOIN treatments AS T2 ON T1.professional_id = T2.professional_id WHERE T1.state = 'Indiana' OR count(*)  >  2", "cut_off": false}
+{"id": "dev-00923", "output": "SELECT T1.professional_id ,  T1.last_name ,  T1.cell_number FROM professionals AS T1 JOIN owners AS T2 ON T1.home_phone = T2.home_phone WHERE T2.state = 'Indiana' OR T1.professional_id IN (SELECT professional_id FROM treatments GROUP BY professional_id HAVING count(*)  >  2)", "cut_off": false}
+{"id": "dev-00924", "output": "SELECT T1.name FROM dogs AS T1 JOIN treatments AS T2 ON T1.dog_id = T2.dog_id WHERE T2.cost_of_treatment <= 1000", "cut_off": false}
+{"id": "dev-00925", "output": "SELECT T1.name FROM dogs AS T1 JOIN owners AS T2 ON T1.owner_id = T2.owner_id JOIN treatments AS T3 ON T1.dog_id = T3.dog_id WHERE T2.home_phone NOT IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home_phone IN (SELECT home_phone FROM owners WHERE home", "cut_off": true}
+{"id": "dev-00926", "output": "SELECT first_name FROM professionals EXCEPT SELECT name FROM dogs UNION SELECT first_name FROM owners EXCEPT SELECT name FROM dogs", "cut_off": false}
+{"id": "dev-00927", "output": "SELECT first_name FROM professionals EXCEPT SELECT name FROM dogs UNION SELECT first_name FROM owners EXCEPT SELECT name FROM dogs", "cut_off": false}
+{"id": "dev-00928", "output": "SELECT T1.professional_id ,  T1.role_code ,  T1.email_address FROM professionals AS T1 JOIN treatments AS T2 ON T1.professional_id = T2.professional_id WHERE T2.treatment_id IS NULL", "cut_off": false}
+{"id": "dev-00929", "output": "SELECT T1.professional_id ,  T1.role_code ,  T1.email_address FROM professionals AS T1 WHERE T1.professional_id NOT IN (SELECT professional_id FROM treatments)", "cut_off": false}
+{"id": "dev-00930", "output": "SELECT T1.owner_id ,  T1.first_name ,  T1.last_name FROM owners AS T1 JOIN dogs AS T2 ON T1.owner_id = T2.owner_id GROUP BY T1.owner_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00931", "output": "SELECT T1.owner_id ,  T1.first_name ,  T1.last_name FROM owners AS T1 JOIN dogs AS T2 ON T1.owner_id = T2.owner_id GROUP BY T1.owner_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00932", "output": "SELECT T1.professional_id, T1.role_code, T1.first_name FROM professionals AS T1 JOIN treatments AS T2 ON T1.professional_id = T2.professional_id GROUP BY T1.professional_id HAVING COUNT(*) >= 2", "cut_off": false}
+{"id": "dev-00933", "output": "SELECT T1.professional_id ,  T1.role_code ,  T1.first_name FROM professionals AS T1 JOIN treatments AS T2 ON T1.professional_id = T2.professional_id GROUP BY T1.professional_id ,  T1.role_code ,  T1.first_name HAVING count(*) >= 2", "cut_off": false}
+{"id": "dev-00934", "output": "SELECT T1.breed_name FROM breeds AS T1 JOIN dogs AS T2 ON T1.breed_code = T2.breed_code GROUP BY T1.breed_name ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00935", "output": "SELECT T1.breed_name FROM dogs AS T1 JOIN breeds AS T2 ON T1.breed_code = T2.breed_code GROUP BY T2.breed_name ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00936", "output": "SELECT T1.owner_id ,  T1.last_name FROM owners AS T1 JOIN dogs AS T2 ON T1.owner_id = T2.owner_id JOIN treatments AS T3 ON T2.dog_id = T3.dog_id GROUP BY T1.owner_id ORDER BY sum(T3.cost_of_treatment) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00937", "output": "SELECT T1.owner_id ,  T1.last_name FROM owners AS T1 JOIN dogs AS T2 ON T1.owner_id = T2.owner_id JOIN treatments AS T3 ON T2.dog_id = T3.dog_id GROUP BY T1.owner_id ORDER BY sum(T3.cost_of_treatment) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00938", "output": "SELECT T1.treatment_type_description FROM treatment_types AS T1 JOIN treatments AS T2 ON T1.treatment_type_code = T2.treatment_type_code GROUP BY T1.treatment_type_description ORDER BY sum(T2.cost_of_treatment) ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00939", "output": "SELECT T1.treatment_type_description FROM treatment_types AS T1 JOIN treatments AS T2 ON T1.treatment_type_code = T2.treatment_type_code GROUP BY T1.treatment_type_description ORDER BY sum(T2.cost_of_treatment) ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00940", "output": "SELECT T1.owner_id ,  T1.zip_code FROM owners AS T1 JOIN dogs AS T2 ON T1.owner_id = T2.owner_id JOIN treatments AS T3 ON T2.dog_id = T3.dog_id GROUP BY T1.owner_id ,  T1.zip_code ORDER BY sum(T3.cost_of_treatment) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00941", "output": "SELECT T1.owner_id ,  T1.zip_code FROM owners AS T1 JOIN dogs AS T2 ON T1.owner_id = T2.owner_id JOIN treatments AS T3 ON T2.dog_id = T3.dog_id GROUP BY T1.owner_id ,  T1.zip_code ORDER BY sum(T3.cost_of_treatment) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00942", "output": "SELECT T1.professional_id ,  T1.cell_number FROM professionals AS T1 JOIN treatments AS T2 ON T1.professional_id = T2.professional_id GROUP BY T1.professional_id HAVING count(*) >= 2", "cut_off": false}
+{"id": "dev-00943", "output": "SELECT professional_id ,  cell_number FROM professionals GROUP BY professional_id HAVING count(*)  >=  2", "cut_off": false}
+{"id": "dev-00944", "output": "SELECT T1.first_name, T1.last_name FROM professionals AS T1 JOIN treatments AS T2 ON T1.professional_id = T2.professional_id WHERE T2.cost_of_treatment < (SELECT avg(cost_of_treatment) FROM treatments)", "cut_off": false}
+{"id": "dev-00945", "output": "SELECT T1.first_name, T1.last_name FROM professionals AS T1 JOIN treatments AS T2 ON T1.professional_id = T2.professional_id WHERE T2.cost_of_treatment < (SELECT avg(cost_of_treatment) FROM treatments)", "cut_off": false}
+{"id": "dev-00946", "output": "SELECT T2.date_of_treatment ,  T3.first_name FROM treatments AS T1 JOIN professionals AS T2 ON T1.professional_id = T2.professional_id JOIN owners AS T3 ON T3.owner_id = T1.dog_id", "cut_off": false}
+{"id": "dev-00947", "output": "SELECT T1.date_of_treatment ,  T2.first_name FROM treatments AS T1 JOIN professionals AS T2 ON T1.professional_id = T2.professional_id", "cut_off": false}
+{"id": "dev-00948", "output": "SELECT T2.treatment_type_description, T1.cost_of_treatment FROM treatments AS T1 JOIN treatment_types AS T2 ON T1.treatment_type_code = T2.treatment_type_code", "cut_off": false}
+{"id": "dev-00949", "output": "SELECT T2.cost_of_treatment ,  T3.treatment_type_description FROM treatments AS T1 JOIN professionals AS T2 ON T1.professional_id = T2.professional_id JOIN treatment_types AS T3 ON T1.treatment_type_code = T3.treatment_type_code", "cut_off": false}
+{"id": "dev-00950", "output": "SELECT T1.first_name, T1.last_name, T2.size_description FROM owners AS T1 JOIN dogs AS T2 ON T1.owner_id = T2.owner_id", "cut_off": false}
+{"id": "dev-00951", "output": "SELECT T1.first_name, T1.last_name, T2.size_description FROM owners AS T1 JOIN dogs AS T2 ON T1.owner_id = T2.owner_id", "cut_off": false}
+{"id": "dev-00952", "output": "SELECT T1.first_name ,  T2.name FROM owners AS T1 JOIN dogs AS T2 ON T1.owner_id = T2.owner_id", "cut_off": false}
+{"id": "dev-00953", "output": "SELECT T1.first_name ,  T2.name FROM owners AS T1 JOIN dogs AS T2 ON T1.owner_id = T2.owner_id", "cut_off": false}
+{"id": "dev-00954", "output": "SELECT T1.name FROM dogs AS T1 JOIN breeds AS T2 ON T1.breed_code = T2.breed_code ORDER BY T2.breed_name ASC LIMIT 1 JOIN treatments AS T3 ON T1.dog_id = T3.dog_id ORDER BY T3.date_of_treatment ASC", "cut_off": false}
+{"id": "dev-00955", "output": "SELECT T1.name ,  T2.date_of_treatment FROM dogs AS T1 JOIN treatments AS T2 ON T1.dog_id = T2.dog_id ORDER BY T1.breed_code ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00956", "output": "SELECT T1.first_name, T1.last_name, T2.name FROM owners AS T1 JOIN dogs AS T2 ON T1.owner_id = T2.owner_id WHERE T1.state = 'Virginia'", "cut_off": false}
+{"id": "dev-00957", "output": "SELECT T1.first_name, T2.name FROM owners AS T1 JOIN dogs AS T2 ON T1.owner_id = T2.owner_id WHERE T1.state = 'Virginia'", "cut_off": false}
+{"id": "dev-00958", "output": "SELECT date_arrived ,  date_departed FROM dogs WHERE dog_id IN (SELECT dog_id FROM treatments)", "cut_off": false}
+{"id": "dev-00959", "output": "SELECT date_arrived ,  date_departed FROM dogs WHERE dog_id IN (SELECT dog_id FROM treatments)", "cut_off": false}
+{"id": "dev-00960", "output": "SELECT T1.last_name FROM owners AS T1 JOIN dogs AS T2 ON T1.owner_id = T2.owner_id ORDER BY T2.age ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00961", "output": "SELECT T1.last_name FROM dogs AS T1 JOIN owners AS T2 ON T1.owner_id = T2.owner_id ORDER BY T1.age ASC LIMIT 1", "cut_off": false}
+{"id": "dev-00962", "output": "SELECT email_address FROM professionals WHERE state = 'Hawaii' OR state = 'Wisconsin'", "cut_off": false}
+{"id": "dev-00963", "output": "SELECT email_address FROM professionals WHERE state = 'Hawaii' OR state = 'Wisconsin'", "cut_off": false}
+{"id": "dev-00964", "output": "SELECT date_arrived ,  date_departed FROM dogs", "cut_off": false}
+{"id": "dev-00965", "output": "SELECT date_arrived ,  date_departed FROM dogs", "cut_off": false}
+{"id": "dev-00966", "output": "SELECT count(*) FROM dogs WHERE dog_id IN (SELECT dog_id FROM treatments)", "cut_off": false}
+{"id": "dev-00967", "output": "SELECT count(*) FROM treatments", "cut_off": false}
+{"id": "dev-00968", "output": "SELECT count(*) FROM professionals WHERE professional_id IN (SELECT professional_id FROM treatments)", "cut_off": false}
+{"id": "dev-00969", "output": "SELECT count(*) FROM professionals WHERE professional_id IN (SELECT professional_id FROM treatments)", "cut_off": false}
+{"id": "dev-00970", "output": "SELECT T1.role_code ,  T1.street ,  T1.city ,  T1.state FROM professionals AS T1 JOIN owners AS T2 ON T1.owner_id = T2.owner_id WHERE T2.city LIKE '%West%'", "cut_off": false}
+{"id": "dev-00971", "output": "SELECT T1.role_code ,  T1.street ,  T1.city ,  T1.state FROM professionals AS T1 JOIN owners AS T2 ON T1.owner_id = T2.owner_id WHERE T2.city LIKE '%West%'", "cut_off": false}
+{"id": "dev-00972", "output": "SELECT T1.first_name, T1.last_name, T1.email_address FROM owners AS T1 JOIN addresses AS T2 ON T1.address_id = T2.address_id WHERE T2.city LIKE '%North%'", "cut_off": false}
+{"id": "dev-00973", "output": "SELECT first_name ,  last_name ,  email_address FROM owners WHERE city LIKE '%North%'", "cut_off": false}
+{"id": "dev-00974", "output": "SELECT count(*) FROM dogs WHERE age  <  (SELECT avg(age) FROM dogs)", "cut_off": false}
+{"id": "dev-00975", "output": "SELECT count(*) FROM dogs WHERE age  <  (SELECT avg(age) FROM dogs)", "cut_off": false}
+{"id": "dev-00976", "output": "SELECT max(cost_of_treatment) FROM treatments", "cut_off": false}
+{"id": "dev-00977", "output": "SELECT cost_of_treatment FROM treatments ORDER BY date_of_treatment DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00978", "output": "SELECT count(*) FROM dogs WHERE dog_id NOT IN (SELECT dog_id FROM treatments)", "cut_off": false}
+{"id": "dev-00979", "output": "SELECT count(*) FROM dogs WHERE dog_id NOT IN (SELECT dog_id FROM treatments)", "cut_off": false}
+{"id": "dev-00980", "output": "SELECT count(*) FROM owners WHERE dog_id IS NULL", "cut_off": false}
+{"id": "dev-00981", "output": "SELECT count(*) FROM owners WHERE owner_id NOT IN (SELECT owner_id FROM dogs)", "cut_off": false}
+{"id": "dev-00982", "output": "SELECT count(*) FROM professionals WHERE professional_id NOT IN (SELECT professional_id FROM treatments)", "cut_off": false}
+{"id": "dev-00983", "output": "SELECT count(*) FROM professionals WHERE professional_id NOT IN (SELECT professional_id FROM treatments)", "cut_off": false}
+{"id": "dev-00984", "output": "SELECT name ,  age ,  weight FROM dogs WHERE abandoned_yn = '1'", "cut_off": false}
+{"id": "dev-00985", "output": "SELECT name ,  age ,  weight FROM dogs WHERE abandoned_yn = '1'", "cut_off": false}
+{"id": "dev-00986", "output": "SELECT avg(age) FROM dogs", "cut_off": false}
+{"id": "dev-00987", "output": "SELECT avg(age) FROM dogs", "cut_off": false}
+{"id": "dev-00988", "output": "SELECT age FROM dogs ORDER BY age DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00989", "output": "SELECT age FROM dogs ORDER BY age DESC LIMIT 1", "cut_off": false}
+{"id": "dev-00990", "output": "SELECT charge_type ,  charge_amount FROM charges", "cut_off": false}
+{"id": "dev-00991", "output": "SELECT charge_type ,  charge_amount FROM charges", "cut_off": false}
+{"id": "dev-00992", "output": "SELECT max(charge_amount) FROM charges", "cut_off": false}
+{"id": "dev-00993", "output": "SELECT max(charge_amount) FROM charges", "cut_off": false}
+{"id": "dev-00994", "output": "SELECT email_address ,  cell_number ,  home_phone FROM professionals", "cut_off": false}
+{"id": "dev-00995", "output": "SELECT email_address ,  cell_number ,  home_phone FROM professionals", "cut_off": false}
+{"id": "dev-00996", "output": "SELECT breed_type_code ,  size_code FROM breeds JOIN sizes ON breeds.breed_code = sizes.size_code", "cut_off": false}
+{"id": "dev-00997", "output": "SELECT DISTINCT T1.breed_type, T2.size_type FROM breeds AS T1 JOIN sizes AS T2 ON T1.breed_code = T2.breed_code", "cut_off": false}
+{"id": "dev-00998", "output": "SELECT T1.first_name ,  T2.treatment_type_description FROM professionals AS T1 JOIN treatments AS T2 ON T1.professional_id = T2.professional_id", "cut_off": false}
+{"id": "dev-00999", "output": "SELECT T1.first_name, T2.treatment_type_description FROM professionals AS T1 JOIN treatments AS T2 ON T1.professional_id = T2.professional_id", "cut_off": false}
+{"id": "dev-01000", "output": "SELECT count(*) FROM singer", "cut_off": false}
+{"id": "dev-01001", "output": "SELECT count(*) FROM singer", "cut_off": false}
+{"id": "dev-01002", "output": "SELECT name FROM singer ORDER BY net_worth_millions ASC", "cut_off": false}
+{"id": "dev-01003", "output": "SELECT name FROM singer ORDER BY net_worth_millions ASC", "cut_off": false}
+{"id": "dev-01004", "output": "SELECT Birth_Year ,  Citizenship FROM singer", "cut_off": false}
+{"id": "dev-01005", "output": "SELECT Birth_Year ,  Citizenship FROM singer", "cut_off": false}
+{"id": "dev-01006", "output": "SELECT name FROM singer WHERE citizenship != 'France'", "cut_off": false}
+{"id": "dev-01007", "output": "SELECT name FROM singer WHERE citizenship != 'French'", "cut_off": false}
+{"id": "dev-01008", "output": "SELECT name FROM singer WHERE birth_year = 1948 OR birth_year = 1949", "cut_off": false}
+{"id": "dev-01009", "output": "SELECT name FROM singer WHERE birth_year = 1948 OR birth_year = 1949", "cut_off": false}
+{"id": "dev-01010", "output": "SELECT name FROM singer ORDER BY net_worth_millions DESC LIMIT 1", "cut_off": false}
+{"id": "dev-01011", "output": "SELECT name FROM singer ORDER BY net_worth_millions DESC LIMIT 1", "cut_off": false}
+{"id": "dev-01012", "output": "SELECT citizenship ,  count(*) FROM singer GROUP BY citizenship", "cut_off": false}
+{"id": "dev-01013", "output": "SELECT citizenship ,  count(*) FROM singer GROUP BY citizenship", "cut_off": false}
+{"id": "dev-01014", "output": "SELECT citizenship FROM singer GROUP BY citizenship ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-01015", "output": "SELECT citizenship FROM singer GROUP BY citizenship ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "dev-01016", "output": "SELECT citizenship ,  max(net_worth_millions) FROM singer GROUP BY citizenship", "cut_off": false}
+{"id": "dev-01017", "output": "SELECT citizenship ,  max(net_worth_millions) FROM singer GROUP BY citizenship", "cut_off": false}
+{"id": "dev-01018", "output": "SELECT T1.title ,  T2.name FROM song AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id", "cut_off": false}
+{"id": "dev-01019", "output": "SELECT T1.title ,  T2.name FROM song AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id", "cut_off": false}
+{"id": "dev-01020", "output": "SELECT DISTINCT T1.name FROM singer AS T1 JOIN song AS T2 ON T1.singer_id = T2.singer_id WHERE T2.sales > 300000", "cut_off": false}
+{"id": "dev-01021", "output": "SELECT DISTINCT T1.name FROM singer AS T1 JOIN song AS T2 ON T1.singer_id = T2.singer_id WHERE T2.sales > 300000", "cut_off": false}
+{"id": "dev-01022", "output": "SELECT name FROM singer GROUP BY name HAVING count(*)  >  1", "cut_off": false}
+{"id": "dev-01023", "output": "SELECT name FROM singer WHERE singer_id IN (SELECT singer_id FROM song GROUP BY singer_id HAVING count(*)  >  1)", "cut_off": false}
+{"id": "dev-01024", "output": "SELECT T1.name ,  sum(T2.sales) FROM singer AS T1 JOIN song AS T2 ON T1.singer_id = T2.singer_id GROUP BY T1.singer_id", "cut_off": false}
+{"id": "dev-01025", "output": "SELECT T1.name, sum(T2.sales) FROM singer AS T1 JOIN song AS T2 ON T1.singer_id = T2.singer_id GROUP BY T1.name", "cut_off": false}
+{"id": "dev-01026", "output": "SELECT name FROM singer WHERE singer_id NOT IN (SELECT singer_id FROM song)", "cut_off": false}
+{"id": "dev-01027", "output": "SELECT name FROM singer WHERE singer_id NOT IN (SELECT singer_id FROM song)", "cut_off": false}
+{"id": "dev-01028", "output": "SELECT citizenship FROM singer WHERE Birth_Year < 1945 INTERSECT SELECT citizenship FROM singer WHERE Birth_Year > 1955", "cut_off": false}
+{"id": "dev-01029", "output": "SELECT citizenship FROM singer WHERE Birth_Year < 1945 INTERSECT SELECT citizenship FROM singer WHERE Birth_Year > 1955", "cut_off": false}
+{"id": "dev-01030", "output": "SELECT count(*) FROM other_available_features", "cut_off": false}
+{"id": "dev-01031", "output": "SELECT feature_type_name FROM other_available_features WHERE feature_name = 'AirCon'", "cut_off": false}
+{"id": "dev-01032", "output": "SELECT T2.property_type_description FROM properties AS T1 JOIN ref_property_types AS T2 ON T1.property_type_code = T2.property_type_code WHERE T1.property_id = 1", "cut_off": false}
+{"id": "dev-01033", "output": "SELECT T1.property_name FROM properties AS T1 JOIN ref_property_types AS T2 ON T1.property_type_code = T2.property_type_code WHERE T2.property_type_description IN ('House', 'Apartment') AND T1.room_count > 1", "cut_off": false}
