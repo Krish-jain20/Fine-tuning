@@ -261,3 +261,8 @@ model trained on the data is not settled, so the card names the data and its lic
 
 ### Upload as private first
 Krish reads the page and then makes it public, because a published mistake can be copied right away.
+
+### Published
+The adapter is public at
+[krishjain2020/qwen2.5-coder-1.5b-text-to-sql-lora](https://huggingface.co/krishjain2020/qwen2.5-coder-1.5b-text-to-sql-lora).
+We checked that its file has the same fingerprint as the model that took the final test.

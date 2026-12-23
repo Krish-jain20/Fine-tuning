@@ -2,6 +2,8 @@
 
 Measuring how much QLoRA fine-tuning improves a small open model at turning questions into SQL.
 
+**Model:** [on Hugging Face](https://huggingface.co/krishjain2020/qwen2.5-coder-1.5b-text-to-sql-lora), with a code example.
+
 **Result:** on 1,034 test questions on 20 databases kept out of training, the fine-tuned model answered
 72.1% correctly, up from 65.2% before training. The gain is 7.0 points (95% interval 3.1 to 11.6).
 
