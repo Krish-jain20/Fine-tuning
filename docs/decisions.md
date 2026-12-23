@@ -112,7 +112,7 @@ intervals.
 | Split | Simple prompt | Strong prompt | Strong minus simple |
 |---|---|---|---|
 | Validation (538) | 69.7% | 66.4% | -3.3 points (-7.5 to +0.9) |
-| Test (1,034) | 65.2% (57.3 to 73.7) | 66.4% (58.9 to 74.6) | +1.3 points (-2.2 to +4.8) |
+| Test (1,034) | 65.2% (57.2 to 73.7) | 66.4% (58.9 to 74.6) | +1.3 points (-2.2 to +4.8) |
 
 - **The strong prompt gave no clear gain.** It scored a little lower on validation and a little higher
   on test, and both intervals include zero. We won't rewrite it now that we have seen test scores.
@@ -218,7 +218,7 @@ Numbers from [`results/final/report.json`](../results/final/report.json), with 9
 
 | Model | Correct on the test (1,034) | Without `pets_1` (992) |
 |---|---|---|
-| Untrained, simple prompt | 65.2% (57.3 to 73.7) | 65.5% |
+| Untrained, simple prompt | 65.2% (57.2 to 73.7) | 65.5% |
 | Untrained, strong prompt | 66.4% (58.9 to 74.6) | 66.6% |
 | **Fine-tuned** | **72.1% (63.0 to 82.2)** | **72.9%** |
 
@@ -244,3 +244,20 @@ table, five guess a stored value the prompt doesn't show, four miss part of the 
 debatable question or reference. So a perfect score isn't realistic on this test.
 Showing the model a few stored values is the most promising next step. We haven't tried it: this test
 set is now used, so a new version should be judged on data it hasn't touched.
+
+## Step 6: Publish the model
+
+### Publish only the adapter
+The adapter is the part we trained, and it is small. Anyone can load it on top of the original model.
+The upload checks the file's fingerprint, so the published model is the one that took the final test.
+
+### Build the model card from the results files
+A script fills in every score, so the card can't disagree with `results/`. A test checks that the code
+example builds the same prompt as training did, because other wording could lower the accuracy.
+
+### License: Apache 2.0, with credit to Spider
+This is the base model's license. The training data is CC BY-SA 4.0. Whether that license reaches a
+model trained on the data is not settled, so the card names the data and its license openly.
+
+### Upload as private first
+Krish reads the page and then makes it public, because a published mistake can be copied right away.

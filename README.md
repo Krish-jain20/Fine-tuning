@@ -7,7 +7,7 @@ Measuring how much QLoRA fine-tuning improves a small open model at turning ques
 
 | Qwen2.5-Coder 1.5B on the test set | Correct | 95% interval |
 |---|---|---|
-| Untrained, simple prompt | 65.2% | 57.3 to 73.7 |
+| Untrained, simple prompt | 65.2% | 57.2 to 73.7 |
 | Untrained, strong prompt with six examples | 66.4% | 58.9 to 74.6 |
 | **Fine-tuned with QLoRA, rank 16** | **72.1%** | 63.0 to 82.2 |
 
@@ -72,6 +72,11 @@ python -m scripts.compare_ranks
 
 [`notebooks/05_final_test.ipynb`](notebooks/05_final_test.ipynb) scores the fine-tuned model on the
 test set and writes `results/final/report.json`.
+
+## Publish the model
+
+[`notebooks/06_publish.ipynb`](notebooks/06_publish.ipynb) uploads the adapter and its model card to
+Hugging Face. [`examples/ask.py`](examples/ask.py) shows how to use it.
 
 ## Run the tests
 
