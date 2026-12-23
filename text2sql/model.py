@@ -1,6 +1,9 @@
 """Load the model and generate answers."""
 
+from pathlib import Path
+
 import torch
+from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 MODEL = "Qwen/Qwen2.5-Coder-1.5B-Instruct"
@@ -14,8 +17,13 @@ def load_tokenizer(name: str = MODEL, revision: str | None = REVISION):
     return AutoTokenizer.from_pretrained(name, revision=revision, padding_side="left")
 
 
-def load_model(name: str = MODEL, revision: str | None = REVISION):
-    """fp16 on a GPU, because the T4 has no fast bf16. Full precision on a CPU, for tests."""
+def load_model(
+    name: str = MODEL, revision: str | None = REVISION, adapter: Path | None = None
+):
+    """fp16 on a GPU, because the T4 has no fast bf16. Full precision on a CPU, for tests.
+
+    With an adapter, add the fine-tuned LoRA weights on top of the same base model.
+    """
     gpu = torch.cuda.is_available()
     model = AutoModelForCausalLM.from_pretrained(
         name,
@@ -23,6 +31,8 @@ def load_model(name: str = MODEL, revision: str | None = REVISION):
         dtype=torch.float16 if gpu else torch.float32,
         device_map={"": 0 if gpu else "cpu"},
     )
+    if adapter is not None:
+        model = PeftModel.from_pretrained(model, str(adapter))
     return model.eval()
 
 

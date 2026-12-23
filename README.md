@@ -48,6 +48,18 @@ python -m scripts.compare_prompts   # after all four runs
 
 Scoring needs no GPU, so anyone can re-check the saved answers.
 
+## Fine-tune
+
+[`notebooks/03_train.ipynb`](notebooks/03_train.ipynb) trains one LoRA rank on a free Kaggle GPU and
+scores it on the validation set. To run it yourself:
+
+```bash
+python -m scripts.train --rank 16   # run it again to continue after an interruption
+python -m scripts.run_model --split validation --prompt simple \
+    --adapter runs/rank16/adapter --out results/finetuned/rank16
+python -m scripts.score_answers results/finetuned/rank16/simple_validation.answers.jsonl
+```
+
 ## Run the tests
 
 ```bash
