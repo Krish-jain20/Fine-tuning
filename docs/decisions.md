@@ -104,3 +104,31 @@ penalty is turned off, because correct SQL has to repeat names from the schema.
 ### Run in fp16, without 4-bit
 The T4 has no hardware support for bf16. The base model and the fine-tuned one will both be scored
 this way, so the only difference between them is the training.
+
+### Result: about two thirds correct with either prompt
+Numbers from [`results/baseline/comparison.json`](../results/baseline/comparison.json), with 95%
+intervals.
+
+| Split | Simple prompt | Strong prompt | Strong minus simple |
+|---|---|---|---|
+| Validation (538) | 69.7% | 66.4% | -3.3 points (-7.5 to +0.9) |
+| Test (1,034) | 65.2% (57.3 to 73.7) | 66.4% (58.9 to 74.6) | +1.3 points (-2.2 to +4.8) |
+
+- **The strong prompt gave no clear gain.** It scored a little lower on validation and a little higher
+  on test, and both intervals include zero. We won't rewrite it now that we have seen test scores.
+- **Fine-tuning must beat both prompts on the test set.** The higher one is 66.4%.
+- **The most common SQL error is a column that doesn't exist** in the tables used. That is a clear
+  thing for training to improve.
+- **The intervals are wide** because they redraw whole databases, not single questions, and the test
+  has only 20. Step 1 estimated about 3 points by treating questions as independent. Comparing two
+  models on the same questions gives a narrower interval, so that is what we will report.
+
+The Kaggle run was interrupted once and continued. All 3,144 answers are there, once each, and the
+prompts match the code. Scoring them again on another machine gave the same number correct. Three
+wrong answers moved from "SQL error" to "wrong result", because SQLite versions treat those invalid
+queries differently.
+
+### QLoRA works on Kaggle's GPU
+Ten training steps on four examples brought the loss from 2.30 to 0.29, using 3.8 GB of the T4's
+memory ([`results/training_check.json`](../results/training_check.json)). This shows that training
+runs, not that it helps: the model was only repeating the same four examples.

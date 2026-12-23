@@ -2,7 +2,17 @@
 
 Measuring how much QLoRA fine-tuning improves a small open model at turning questions into SQL.
 
-**Status:** the data and the baseline code are ready. Baseline scores: not measured yet.
+**Status:** the data and the baseline are done. Fine-tuned model: not measured yet.
+
+| Qwen2.5-Coder 1.5B on the test set (1,034 questions) | Correct | 95% interval |
+|---|---|---|
+| Untrained, simple prompt | 65.2% | 57.3 to 73.7 |
+| Untrained, strong prompt with six examples | 66.4% | 58.9 to 74.6 |
+
+"Correct" means the query returns the right result. Source:
+[`results/baseline/comparison.json`](results/baseline/comparison.json).
+
+## Data
 
 | Split | Questions | Databases |
 |---|---|---|
@@ -33,6 +43,7 @@ To run one part yourself, after rebuilding the data:
 pip install -r requirements-gpu.txt   # also needs PyTorch
 python -m scripts.run_model --split validation --prompt simple
 python -m scripts.score_answers results/baseline/simple_validation.answers.jsonl
+python -m scripts.compare_prompts   # after all four runs
 ```
 
 Scoring needs no GPU, so anyone can re-check the saved answers.

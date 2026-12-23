@@ -1,0 +1,538 @@
+{"id": "train-00016", "outcome": "correct", "sql": "SELECT count(*) FROM farm", "error": null}
+{"id": "train-00017", "outcome": "correct", "sql": "SELECT count(*) FROM farm", "error": null}
+{"id": "train-00018", "outcome": "wrong_result", "sql": "SELECT SUM(Total_Horses) FROM farm", "error": null}
+{"id": "train-00019", "outcome": "wrong_result", "sql": "SELECT T1.Farm_ID, SUM(T1.Total_Horses) AS Total_Horses FROM farm AS T1 INNER JOIN competition_record AS T2 ON T1.Farm_ID = T2.Farm_ID GROUP BY T1.Farm_ID ORDER BY Total_Horses ASC", "error": null}
+{"id": "train-00020", "outcome": "sql_error", "sql": "SELECT DISTINCT T2.Hosts FROM farm_competition AS T1 INNER JOIN city AS T2 ON T1.Host_city_ID = T2.City_ID WHERE T1.Theme != \"Aliens\"", "error": "no such column: T2.Hosts"}
+{"id": "train-00021", "outcome": "sql_error", "sql": "SELECT DISTINCT T2.Hosts FROM farm_competition AS T1 INNER JOIN city AS T2 ON T1.Host_city_ID = T2.City_ID WHERE T1.Theme != 'Aliens'", "error": "no such column: T2.Hosts"}
+{"id": "train-00022", "outcome": "correct", "sql": "SELECT Theme FROM farm_competition ORDER BY Year ASC", "error": null}
+{"id": "train-00023", "outcome": "correct", "sql": "SELECT Theme FROM farm_competition ORDER BY Year ASC", "error": null}
+{"id": "train-00024", "outcome": "sql_error", "sql": "SELECT AVG(T2.Working_Horses) FROM farm AS T1 INNER JOIN farm_competition AS T2 ON T1.Farm_ID = T2.Farm_ID WHERE T1.Total_Horses > 5000", "error": "no such column: T2.Working_Horses"}
+{"id": "train-00025", "outcome": "sql_error", "sql": "SELECT AVG(T2.Working_Horses) FROM farm AS T1 INNER JOIN farm_competition AS T2 ON T1.Farm_ID = T2.Farm_ID WHERE T1.Total_Horses > 5000", "error": "no such column: T2.Working_Horses"}
+{"id": "train-00026", "outcome": "correct", "sql": "SELECT max(Cows) ,  min(Cows) FROM farm", "error": null}
+{"id": "train-00027", "outcome": "correct", "sql": "SELECT max(Cows) ,  min(Cows) FROM farm", "error": null}
+{"id": "train-00028", "outcome": "correct", "sql": "SELECT count(DISTINCT status) FROM city", "error": null}
+{"id": "train-00029", "outcome": "correct", "sql": "SELECT count(DISTINCT status) FROM city", "error": null}
+{"id": "train-00030", "outcome": "correct", "sql": "SELECT Official_Name FROM city ORDER BY Population DESC", "error": null}
+{"id": "train-00031", "outcome": "correct", "sql": "SELECT Official_Name FROM city ORDER BY Population DESC", "error": null}
+{"id": "train-00032", "outcome": "correct", "sql": "SELECT Official_Name, Status FROM city ORDER BY Population DESC LIMIT 1", "error": null}
+{"id": "train-00033", "outcome": "correct", "sql": "SELECT Official_Name, Status FROM city ORDER BY Population DESC LIMIT 1", "error": null}
+{"id": "train-00034", "outcome": "sql_error", "sql": "SELECT T1.Year, T1.Official_Name FROM farm_competition AS T1 INNER JOIN city AS T2 ON T1.Host_city_ID = T2.City_ID", "error": "no such column: T1.Official_Name"}
+{"id": "train-00035", "outcome": "sql_error", "sql": "SELECT T1.Year, T1.Official_Name FROM city AS T1 INNER JOIN farm_competition AS T2 ON T1.City_ID = T2.Host_city_ID", "error": "no such column: T1.Year"}
+{"id": "train-00036", "outcome": "correct", "sql": "SELECT T1.Official_Name FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID = T2.Host_city_ID GROUP BY T1.Official_Name HAVING COUNT(*) > 1", "error": null}
+{"id": "train-00037", "outcome": "correct", "sql": "SELECT T1.Official_Name FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID = T2.Host_city_ID GROUP BY T1.Official_Name HAVING COUNT(*) > 1", "error": null}
+{"id": "train-00038", "outcome": "correct", "sql": "SELECT T1.Status FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID = T2.Host_city_ID GROUP BY T1.Status ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-00039", "outcome": "correct", "sql": "SELECT T1.Status FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID = T2.Host_city_ID GROUP BY T1.Status ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-00040", "outcome": "sql_error", "sql": "SELECT T2.Theme FROM farm_competition AS T1 INNER JOIN city AS T2 ON T1.Host_city_ID = T2.City_ID WHERE T2.Population > 1000", "error": "no such column: T2.Theme"}
+{"id": "train-00041", "outcome": "sql_error", "sql": "SELECT T2.Theme FROM farm_competition AS T1 INNER JOIN city AS T2 ON T1.Host_city_ID = T2.City_ID WHERE T2.Population > 1000", "error": "no such column: T2.Theme"}
+{"id": "train-00042", "outcome": "correct", "sql": "SELECT Status, AVG(Population) FROM city GROUP BY Status", "error": null}
+{"id": "train-00043", "outcome": "correct", "sql": "SELECT Status, AVG(Population) FROM city GROUP BY Status", "error": null}
+{"id": "train-00044", "outcome": "wrong_result", "sql": "SELECT Status, COUNT(*) FROM city GROUP BY Status ORDER BY COUNT(*) DESC", "error": null}
+{"id": "train-00045", "outcome": "correct", "sql": "SELECT Status FROM city GROUP BY Status ORDER BY COUNT(*) ASC", "error": null}
+{"id": "train-00046", "outcome": "correct", "sql": "SELECT Status FROM city GROUP BY Status ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-00047", "outcome": "correct", "sql": "SELECT status FROM city GROUP BY status ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "train-00048", "outcome": "correct", "sql": "SELECT Official_Name FROM city WHERE City_ID NOT IN (SELECT Host_city_ID FROM farm_competition)", "error": null}
+{"id": "train-00049", "outcome": "correct", "sql": "SELECT Official_Name FROM city WHERE City_ID NOT IN (SELECT Host_city_ID FROM farm_competition)", "error": null}
+{"id": "train-00050", "outcome": "wrong_result", "sql": "SELECT Status FROM city WHERE Population > 1500 AND Population < 500", "error": null}
+{"id": "train-00051", "outcome": "correct", "sql": "SELECT Status FROM city WHERE Population > 1500 INTERSECT SELECT Status FROM city WHERE Population < 500", "error": null}
+{"id": "train-00052", "outcome": "correct", "sql": "SELECT Official_Name FROM city WHERE Population > 1500 OR Population < 500", "error": null}
+{"id": "train-00053", "outcome": "correct", "sql": "SELECT Official_Name FROM city WHERE Population > 1500 OR Population < 500", "error": null}
+{"id": "train-00054", "outcome": "correct", "sql": "SELECT Census_Ranking FROM city WHERE Status != \"Village\"", "error": null}
+{"id": "train-00055", "outcome": "correct", "sql": "SELECT Census_Ranking FROM city WHERE Status != \"Village\"", "error": null}
+{"id": "train-00274", "outcome": "correct", "sql": "SELECT email FROM user_profiles WHERE name = 'Mary'", "error": null}
+{"id": "train-00275", "outcome": "correct", "sql": "SELECT partitionid FROM user_profiles WHERE name = 'Iron Man'", "error": null}
+{"id": "train-00276", "outcome": "correct", "sql": "SELECT count(*) FROM user_profiles", "error": null}
+{"id": "train-00277", "outcome": "wrong_result", "sql": "SELECT T1.uid, T1.followers FROM user_profiles AS T1 INNER JOIN follows AS T2 ON T1.uid = T2.f1", "error": null}
+{"id": "train-00278", "outcome": "wrong_result", "sql": "SELECT COUNT(f2) AS followers, f1 FROM follows GROUP BY f1", "error": null}
+{"id": "train-00279", "outcome": "correct", "sql": "SELECT count(*) FROM tweets", "error": null}
+{"id": "train-00280", "outcome": "correct", "sql": "SELECT COUNT(DISTINCT T1.uid) FROM tweets AS T1 INNER JOIN user_profiles AS T2 ON T1.uid = T2.uid", "error": null}
+{"id": "train-00281", "outcome": "correct", "sql": "SELECT name, email FROM user_profiles WHERE name LIKE '%Swift%'", "error": null}
+{"id": "train-00282", "outcome": "correct", "sql": "SELECT name FROM user_profiles WHERE email LIKE '%superstar%' OR email LIKE '%edu%'", "error": null}
+{"id": "train-00283", "outcome": "sql_error", "sql": "SELECT T2.text FROM tweets AS T1 INNER JOIN user_profiles AS T2 ON T1.uid = T2.uid WHERE T1.text LIKE '%intern%'", "error": "no such column: T2.text"}
+{"id": "train-00284", "outcome": "correct", "sql": "SELECT name, email FROM user_profiles WHERE followers > 1000", "error": null}
+{"id": "train-00285", "outcome": "sql_error", "sql": "SELECT T1.name FROM user_profiles AS T1 INNER JOIN follows AS T2 ON T1.uid = T2.f1 WHERE T1.name = 'Tyler Swift' AND T1.followers > (SELECT SUM(T2.followers) FROM follows AS T2 WHERE T2.f1 = T1.uid)", "error": "no such column: T2.followers"}
+{"id": "train-00286", "outcome": "correct", "sql": "SELECT T1.name, T1.email FROM user_profiles AS T1 JOIN follows AS T2 ON T1.uid = T2.f1 GROUP BY T1.uid HAVING COUNT(*) > 1", "error": null}
+{"id": "train-00287", "outcome": "wrong_result", "sql": "SELECT name FROM user_profiles WHERE uid IN (SELECT f1 FROM follows GROUP BY f1 HAVING COUNT(*) > 1)", "error": null}
+{"id": "train-00288", "outcome": "sql_error", "sql": "SELECT DISTINCT T1.id FROM follows AS T1 INNER JOIN user_profiles AS T2 ON T1.f1 = T2.uid WHERE T2.name = 'Mary' INTERSECT SELECT DISTINCT T1.id FROM follows AS T1 INNER JOIN user_profiles AS T2 ON T1.f1 = T2.uid WHERE T2.name = 'Susan'", "error": "no such column: T1.id"}
+{"id": "train-00289", "outcome": "sql_error", "sql": "SELECT DISTINCT T1.id FROM follows AS T1 INNER JOIN user_profiles AS T2 ON T1.f1 = T2.uid WHERE T2.name = 'Mary' OR T2.name = 'Susan'", "error": "no such column: T1.id"}
+{"id": "train-00290", "outcome": "correct", "sql": "SELECT name FROM user_profiles WHERE followers = (SELECT MAX(followers) FROM user_profiles)", "error": null}
+{"id": "train-00291", "outcome": "wrong_result", "sql": "SELECT T1.name, T1.email\nFROM user_profiles AS T1\nJOIN follows AS T2 ON T1.uid = T2.f1\nGROUP BY T1.uid\nORDER BY COUNT(T2.f2) ASC\nLIMIT 1", "error": null}
+{"id": "train-00292", "outcome": "wrong_result", "sql": "SELECT T1.name, T1.followers FROM user_profiles AS T1 INNER JOIN follows AS T2 ON T1.uid = T2.f1 ORDER BY T1.followers DESC", "error": null}
+{"id": "train-00293", "outcome": "wrong_result", "sql": "SELECT T1.name FROM user_profiles AS T1 JOIN follows AS T2 ON T1.uid = T2.f1 GROUP BY T1.uid ORDER BY count(*) DESC LIMIT 5", "error": null}
+{"id": "train-00294", "outcome": "correct", "sql": "SELECT text FROM tweets ORDER BY createdate", "error": null}
+{"id": "train-00295", "outcome": "correct", "sql": "SELECT T1.name, COUNT(T2.id) FROM user_profiles AS T1 JOIN tweets AS T2 ON T1.uid = T2.uid GROUP BY T1.name", "error": null}
+{"id": "train-00296", "outcome": "correct", "sql": "SELECT T1.name, T1.partitionid FROM user_profiles AS T1 JOIN tweets AS T2 ON T1.uid = T2.uid GROUP BY T1.uid HAVING COUNT(T2.id) < 2", "error": null}
+{"id": "train-00297", "outcome": "correct", "sql": "SELECT T1.name, COUNT(T2.id) AS tweet_count\nFROM user_profiles AS T1\nJOIN tweets AS T2 ON T1.uid = T2.uid\nGROUP BY T1.uid\nHAVING COUNT(T2.id) > 1", "error": null}
+{"id": "train-00298", "outcome": "wrong_result", "sql": "SELECT AVG(followers) FROM user_profiles WHERE uid NOT IN (SELECT f2 FROM follows)", "error": null}
+{"id": "train-00299", "outcome": "wrong_result", "sql": "SELECT AVG(followers) FROM user_profiles WHERE uid IN (SELECT f2 FROM follows WHERE f1 IN (SELECT uid FROM tweets))", "error": null}
+{"id": "train-00300", "outcome": "correct", "sql": "SELECT MAX(followers) AS max_followers, SUM(followers) AS total_followers FROM user_profiles", "error": null}
+{"id": "train-01110", "outcome": "correct", "sql": "SELECT count(*) FROM climber", "error": null}
+{"id": "train-01111", "outcome": "correct", "sql": "SELECT count(*) FROM climber", "error": null}
+{"id": "train-01112", "outcome": "correct", "sql": "SELECT Name FROM climber ORDER BY Points DESC", "error": null}
+{"id": "train-01113", "outcome": "correct", "sql": "SELECT Name FROM climber ORDER BY Points DESC", "error": null}
+{"id": "train-01114", "outcome": "correct", "sql": "SELECT Name FROM climber WHERE Country != 'Switzerland'", "error": null}
+{"id": "train-01115", "outcome": "correct", "sql": "SELECT Name FROM climber WHERE Country != 'Switzerland'", "error": null}
+{"id": "train-01116", "outcome": "correct", "sql": "SELECT MAX(Points) FROM climber WHERE Country = 'United Kingdom'", "error": null}
+{"id": "train-01117", "outcome": "correct", "sql": "SELECT MAX(Points) FROM climber WHERE Country = 'United Kingdom'", "error": null}
+{"id": "train-01118", "outcome": "correct", "sql": "SELECT count(DISTINCT country) FROM climber", "error": null}
+{"id": "train-01119", "outcome": "correct", "sql": "SELECT count(DISTINCT country) FROM climber", "error": null}
+{"id": "train-01120", "outcome": "correct", "sql": "SELECT Name FROM mountain ORDER BY Name ASC", "error": null}
+{"id": "train-01121", "outcome": "correct", "sql": "SELECT Name FROM mountain ORDER BY Name ASC", "error": null}
+{"id": "train-01122", "outcome": "correct", "sql": "SELECT Country FROM mountain WHERE Height > 5000", "error": null}
+{"id": "train-01123", "outcome": "correct", "sql": "SELECT Country FROM mountain WHERE Height > 5000", "error": null}
+{"id": "train-01124", "outcome": "correct", "sql": "SELECT Name FROM mountain ORDER BY Height DESC LIMIT 1", "error": null}
+{"id": "train-01125", "outcome": "correct", "sql": "SELECT Name FROM mountain ORDER BY Height DESC LIMIT 1", "error": null}
+{"id": "train-01126", "outcome": "correct", "sql": "SELECT DISTINCT Range FROM mountain ORDER BY Prominence DESC LIMIT 3", "error": null}
+{"id": "train-01127", "outcome": "correct", "sql": "SELECT DISTINCT Range FROM mountain ORDER BY Prominence DESC LIMIT 3", "error": null}
+{"id": "train-01128", "outcome": "correct", "sql": "SELECT T1.Name, T2.Name FROM climber AS T1 JOIN mountain AS T2 ON T1.Mountain_ID = T2.Mountain_ID", "error": null}
+{"id": "train-01129", "outcome": "correct", "sql": "SELECT T1.Name, T2.Name FROM climber AS T1 JOIN mountain AS T2 ON T1.Mountain_ID = T2.Mountain_ID", "error": null}
+{"id": "train-01130", "outcome": "correct", "sql": "SELECT c.Name, m.Height FROM climber c JOIN mountain m ON c.Mountain_ID = m.Mountain_ID", "error": null}
+{"id": "train-01131", "outcome": "correct", "sql": "SELECT T1.Name, T2.Height FROM climber AS T1 INNER JOIN mountain AS T2 ON T1.Mountain_ID = T2.Mountain_ID", "error": null}
+{"id": "train-01132", "outcome": "correct", "sql": "SELECT T1.Height FROM mountain AS T1 INNER JOIN climber AS T2 ON T1.Mountain_ID = T2.Mountain_ID ORDER BY T2.Points DESC LIMIT 1", "error": null}
+{"id": "train-01133", "outcome": "correct", "sql": "SELECT T1.Height FROM mountain AS T1 INNER JOIN climber AS T2 ON T1.Mountain_ID = T2.Mountain_ID ORDER BY T2.Points DESC LIMIT 1", "error": null}
+{"id": "train-01134", "outcome": "correct", "sql": "SELECT DISTINCT T1.Name FROM mountain AS T1 INNER JOIN climber AS T2 ON T1.Mountain_ID = T2.Mountain_ID WHERE T2.Country = 'West Germany'", "error": null}
+{"id": "train-01135", "outcome": "correct", "sql": "SELECT DISTINCT T1.Name FROM mountain AS T1 INNER JOIN climber AS T2 ON T1.Mountain_ID = T2.Mountain_ID WHERE T2.Country = 'West Germany'", "error": null}
+{"id": "train-01136", "outcome": "correct", "sql": "SELECT T2.Time FROM mountain AS T1 INNER JOIN climber AS T2 ON T1.Mountain_ID = T2.Mountain_ID WHERE T1.Country = 'Uganda'", "error": null}
+{"id": "train-01137", "outcome": "correct", "sql": "SELECT DISTINCT T2.Time FROM mountain AS T1 INNER JOIN climber AS T2 ON T1.Mountain_ID = T2.Mountain_ID WHERE T1.Country = 'Uganda'", "error": null}
+{"id": "train-01138", "outcome": "correct", "sql": "SELECT Country, COUNT(*) FROM climber GROUP BY Country", "error": null}
+{"id": "train-01139", "outcome": "correct", "sql": "SELECT Country, COUNT(*) FROM climber GROUP BY Country", "error": null}
+{"id": "train-01140", "outcome": "correct", "sql": "SELECT Country FROM mountain GROUP BY Country HAVING count(*)  >  1", "error": null}
+{"id": "train-01141", "outcome": "correct", "sql": "SELECT Country FROM mountain GROUP BY Country HAVING count(*)  >  1", "error": null}
+{"id": "train-01142", "outcome": "correct", "sql": "SELECT Name FROM mountain WHERE Mountain_ID NOT IN (SELECT Mountain_ID FROM climber)", "error": null}
+{"id": "train-01143", "outcome": "correct", "sql": "SELECT Name FROM mountain WHERE Mountain_ID NOT IN (SELECT Mountain_ID FROM climber)", "error": null}
+{"id": "train-01144", "outcome": "wrong_result", "sql": "SELECT Country FROM mountain WHERE Height > 5600 OR Height < 5200", "error": null}
+{"id": "train-01145", "outcome": "correct", "sql": "SELECT DISTINCT Country FROM mountain WHERE Height > 5600 INTERSECT SELECT DISTINCT Country FROM mountain WHERE Height < 5200", "error": null}
+{"id": "train-01146", "outcome": "correct", "sql": "SELECT Range FROM mountain GROUP BY Range ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-01147", "outcome": "correct", "sql": "SELECT Range FROM mountain GROUP BY Range ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-01148", "outcome": "correct", "sql": "SELECT Name FROM mountain WHERE Height > 5000 OR Prominence > 1000", "error": null}
+{"id": "train-01149", "outcome": "correct", "sql": "SELECT Name FROM mountain WHERE Height > 5000 OR Prominence > 1000", "error": null}
+{"id": "train-01150", "outcome": "correct", "sql": "SELECT count(*) FROM body_builder", "error": null}
+{"id": "train-01151", "outcome": "correct", "sql": "SELECT Total FROM body_builder ORDER BY Total ASC", "error": null}
+{"id": "train-01152", "outcome": "correct", "sql": "SELECT Snatch, Clean_Jerk FROM body_builder ORDER BY Snatch ASC", "error": null}
+{"id": "train-01153", "outcome": "correct", "sql": "SELECT AVG(Snatch) FROM body_builder", "error": null}
+{"id": "train-01154", "outcome": "sql_error", "sql": "SELECT T2.Clean_Jerk, T2.Total FROM body_builder AS T1 INNER JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T1.Total DESC LIMIT 1", "error": "no such column: T2.Clean_Jerk"}
+{"id": "train-01155", "outcome": "correct", "sql": "SELECT Birth_Date FROM people ORDER BY Height ASC", "error": null}
+{"id": "train-01156", "outcome": "wrong_result", "sql": "SELECT Name FROM people", "error": null}
+{"id": "train-01157", "outcome": "sql_error", "sql": "SELECT T1.Name FROM body_builder AS T1 INNER JOIN people AS T2 ON T1.People_ID = T2.People_ID WHERE T1.Total > 300", "error": "no such column: T1.Name"}
+{"id": "train-01158", "outcome": "wrong_result", "sql": "SELECT Name FROM people WHERE People_ID = (SELECT People_ID FROM body_builder ORDER BY Weight DESC LIMIT 1)", "error": null}
+{"id": "train-01159", "outcome": "correct", "sql": "SELECT Birth_Date, Birth_Place FROM people WHERE People_ID = (SELECT People_ID FROM body_builder ORDER BY Total DESC LIMIT 1)", "error": null}
+{"id": "train-01160", "outcome": "sql_error", "sql": "SELECT T1.Height FROM body_builder AS T1 INNER JOIN people AS T2 ON T1.People_ID = T2.People_ID WHERE T1.Total < 315", "error": "no such column: T1.Height"}
+{"id": "train-01161", "outcome": "sql_error", "sql": "SELECT AVG(Total) FROM body_builder WHERE Height > 200", "error": "no such column: Height"}
+{"id": "train-01162", "outcome": "sql_error", "sql": "SELECT Name FROM body_builder ORDER BY Total DESC", "error": "no such column: Name"}
+{"id": "train-01163", "outcome": "correct", "sql": "SELECT Birth_Place, COUNT(*) FROM people GROUP BY Birth_Place", "error": null}
+{"id": "train-01164", "outcome": "correct", "sql": "SELECT Birth_Place FROM people GROUP BY Birth_Place ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-01165", "outcome": "correct", "sql": "SELECT Birth_Place FROM people GROUP BY Birth_Place HAVING COUNT(*) >= 2", "error": null}
+{"id": "train-01166", "outcome": "correct", "sql": "SELECT Height, Weight FROM people ORDER BY Height DESC", "error": null}
+{"id": "train-01167", "outcome": "correct", "sql": "SELECT * FROM body_builder", "error": null}
+{"id": "train-01168", "outcome": "correct", "sql": "SELECT Name, Birth_Place FROM people WHERE People_ID NOT IN (SELECT People_ID FROM body_builder)", "error": null}
+{"id": "train-01169", "outcome": "correct", "sql": "SELECT count(DISTINCT Birth_Place) FROM people", "error": null}
+{"id": "train-01170", "outcome": "correct", "sql": "SELECT COUNT(*) FROM people WHERE People_ID NOT IN (SELECT People_ID FROM body_builder)", "error": null}
+{"id": "train-01171", "outcome": "correct", "sql": "SELECT T2.Weight FROM body_builder AS T1 INNER JOIN people AS T2 ON T1.People_ID = T2.People_ID WHERE T1.Snatch > 140 OR T2.Height > 200", "error": null}
+{"id": "train-01172", "outcome": "correct", "sql": "SELECT SUM(T1.Total) FROM body_builder AS T1 INNER JOIN people AS T2 ON T1.People_ID = T2.People_ID WHERE T2.Birth_Date LIKE \"%January%\"", "error": null}
+{"id": "train-01173", "outcome": "correct", "sql": "SELECT MIN(Snatch) FROM body_builder", "error": null}
+{"id": "train-01293", "outcome": "correct", "sql": "SELECT T1.name AS country_name, T2.name AS league_name FROM Country AS T1 INNER JOIN League AS T2 ON T1.id = T2.country_id", "error": null}
+{"id": "train-01294", "outcome": "correct", "sql": "SELECT COUNT(*) FROM League WHERE country_id = (SELECT id FROM Country WHERE name = 'England')", "error": null}
+{"id": "train-01295", "outcome": "correct", "sql": "SELECT AVG(weight) FROM Player", "error": null}
+{"id": "train-01296", "outcome": "wrong_result", "sql": "SELECT max(height) ,  min(height) FROM Player", "error": null}
+{"id": "train-01297", "outcome": "sql_error", "sql": "SELECT T1.player_name FROM Player_Attributes AS T1 INNER JOIN Player AS T2 ON T1.player_api_id = T2.player_api_id WHERE T1.overall_rating > (SELECT AVG(overall_rating) FROM Player_Attributes)", "error": "no such column: T1.player_name"}
+{"id": "train-01298", "outcome": "sql_error", "sql": "SELECT T1.player_name FROM Player_Attributes AS T1 INNER JOIN Player AS T2 ON T1.player_api_id = T2.player_api_id ORDER BY T1.dribbling DESC LIMIT 1", "error": "no such column: T1.player_name"}
+{"id": "train-01299", "outcome": "sql_error", "sql": "SELECT T1.player_name FROM Player_Attributes AS T1 INNER JOIN Player AS T2 ON T1.player_api_id = T2.player_api_id WHERE T1.crossing > 90 AND T1.preferred_foot = 'right'", "error": "no such column: T1.player_name"}
+{"id": "train-01300", "outcome": "sql_error", "sql": "SELECT T1.player_name FROM Player_Attributes AS T1 INNER JOIN Player AS T2 ON T1.player_api_id = T2.player_api_id WHERE T1.preferred_foot = 'left' AND T1.overall_rating BETWEEN 85 AND 90", "error": "no such column: T1.player_name"}
+{"id": "train-01301", "outcome": "sql_error", "sql": "SELECT AVG(T1.overall_rating) FROM Player_Attributes AS T1 INNER JOIN Player AS T2 ON T1.player_api_id = T2.player_api_id WHERE T2.preferred_foot = 'right' UNION SELECT AVG(T1.overall_rating) FROM Player_Attributes AS T1 INNER JOIN Player AS T2 ON T1.player_api_id = T2.player_api_id WHERE T2.preferred_foot = 'left'", "error": "no such column: T2.preferred_foot"}
+{"id": "train-01302", "outcome": "wrong_result", "sql": "SELECT COUNT(*) FROM Player_Attributes WHERE overall_rating > 80 AND preferred_foot IN ('Right', 'Left')", "error": null}
+{"id": "train-01303", "outcome": "sql_error", "sql": "SELECT player_api_id FROM Player_Attributes WHERE height >= 180 AND overall_rating > 85", "error": "no such column: height"}
+{"id": "train-01304", "outcome": "sql_error", "sql": "SELECT player_api_id FROM Player_Attributes WHERE preferred_foot = 'left' AND height BETWEEN 180 AND 190", "error": "no such column: height"}
+{"id": "train-01305", "outcome": "sql_error", "sql": "SELECT T1.player_name FROM Player_Attributes AS T1 INNER JOIN Player AS T2 ON T1.player_api_id = T2.player_api_id ORDER BY T1.overall_rating DESC LIMIT 3", "error": "no such column: T1.player_name"}
+{"id": "train-01306", "outcome": "sql_error", "sql": "SELECT T1.player_name, T1.birthday FROM Player_Attributes AS T1 INNER JOIN Player AS T2 ON T1.player_api_id = T2.player_api_id ORDER BY T1.potential DESC LIMIT 5", "error": "no such column: T1.player_name"}
+{"id": "train-01884", "outcome": "correct", "sql": "SELECT count(*) FROM school", "error": null}
+{"id": "train-01885", "outcome": "correct", "sql": "SELECT count(*) FROM school", "error": null}
+{"id": "train-01886", "outcome": "correct", "sql": "SELECT school_name FROM school ORDER BY school_name ASC", "error": null}
+{"id": "train-01887", "outcome": "correct", "sql": "SELECT School_name, Location, Mascot FROM School", "error": null}
+{"id": "train-01888", "outcome": "correct", "sql": "SELECT sum(enrollment) ,  avg(enrollment) FROM school", "error": null}
+{"id": "train-01889", "outcome": "correct", "sql": "SELECT mascot FROM School WHERE enrollment > (SELECT AVG(enrollment) FROM School)", "error": null}
+{"id": "train-01890", "outcome": "correct", "sql": "SELECT School_name FROM School ORDER BY Enrollment ASC LIMIT 1", "error": null}
+{"id": "train-01891", "outcome": "correct", "sql": "SELECT avg(enrollment) ,  max(enrollment) ,  min(enrollment) FROM school", "error": null}
+{"id": "train-01892", "outcome": "correct", "sql": "SELECT County, COUNT(*) AS Number_of_Schools, SUM(Enrollment) AS Total_Enrollment\nFROM School\nGROUP BY County", "error": null}
+{"id": "train-01893", "outcome": "correct", "sql": "SELECT COUNT(DISTINCT donator_name) FROM endowment WHERE school_id = (SELECT school_id FROM school WHERE school_name = 'Glenn')", "error": null}
+{"id": "train-01894", "outcome": "correct", "sql": "SELECT donator_name, amount FROM endowment ORDER BY amount DESC", "error": null}
+{"id": "train-01895", "outcome": "correct", "sql": "SELECT school_name FROM school WHERE school_id NOT IN (SELECT school_id FROM endowment)", "error": null}
+{"id": "train-01896", "outcome": "wrong_result", "sql": "SELECT T1.school_name FROM school AS T1 JOIN endowment AS T2 ON T1.school_id = T2.school_id WHERE T2.amount <= 10", "error": null}
+{"id": "train-01897", "outcome": "correct", "sql": "SELECT donator_name FROM endowment WHERE school_id IN (SELECT school_id FROM school WHERE school_name = 'Glenn' INTERSECT SELECT school_id FROM school WHERE school_name = 'Triton')", "error": null}
+{"id": "train-01898", "outcome": "correct", "sql": "SELECT donator_name FROM endowment WHERE amount >= 9", "error": null}
+{"id": "train-01899", "outcome": "correct", "sql": "SELECT amount, donator_name FROM endowment ORDER BY amount DESC LIMIT 1", "error": null}
+{"id": "train-01900", "outcome": "correct", "sql": "SELECT COUNT(*) FROM budget WHERE Year <= 2001 AND Budgeted > 3000", "error": null}
+{"id": "train-01901", "outcome": "correct", "sql": "SELECT count(*) FROM budget WHERE year <= 2001 AND budgeted > 3000", "error": null}
+{"id": "train-01902", "outcome": "correct", "sql": "SELECT T1.school_name, T2.budgeted, T2.invested FROM school AS T1 INNER JOIN budget AS T2 ON T1.school_id = T2.school_id WHERE T2.year >= 2002", "error": null}
+{"id": "train-01903", "outcome": "correct", "sql": "SELECT donator_name FROM endowment", "error": null}
+{"id": "train-01904", "outcome": "correct", "sql": "SELECT COUNT(*) FROM budget WHERE budgeted < invested", "error": null}
+{"id": "train-01905", "outcome": "correct", "sql": "SELECT SUM(Budgeted) FROM budget WHERE School_id = (SELECT School_id FROM School WHERE School_name = 'Glenn')", "error": null}
+{"id": "train-01906", "outcome": "wrong_result", "sql": "SELECT T1.school_name FROM school AS T1 JOIN budget AS T2 ON T1.school_id = T2.school_id WHERE T2.total_budget_percent_budgeted > 100 OR T2.total_budget_percent_invested > 10", "error": null}
+{"id": "train-01907", "outcome": "correct", "sql": "SELECT DISTINCT T1.school_name FROM school AS T1 JOIN endowment AS T2 ON T1.school_id = T2.school_id WHERE T2.amount > 8.5 GROUP BY T1.school_name HAVING COUNT(DISTINCT T2.donator_name) > 1", "error": null}
+{"id": "train-01908", "outcome": "wrong_result", "sql": "SELECT COUNT(DISTINCT School_id) FROM endowment WHERE amount < 8.5 GROUP BY School_id HAVING COUNT(DISTINCT donator_name) > 1", "error": null}
+{"id": "train-01909", "outcome": "sql_error", "sql": "SELECT T1.school_name, T1.IHSAA_Football_Class, T1.Mascot \nFROM School AS T1 \nJOIN budget AS T2 ON T1.school_id = T2.school_id \nWHERE T2.budgeted > 6000 OR T1.founded < 2003 \nORDER BY T2.total_budget_percent_invested DESC, T2.budgeted DESC", "error": "no such column: T1.founded"}
+{"id": "train-01910", "outcome": "correct", "sql": "SELECT count(*) FROM building", "error": null}
+{"id": "train-01911", "outcome": "correct", "sql": "SELECT name, street_address, floors FROM building ORDER BY floors", "error": null}
+{"id": "train-01912", "outcome": "correct", "sql": "SELECT Name FROM building ORDER BY Height_feet DESC LIMIT 1", "error": null}
+{"id": "train-01913", "outcome": "correct", "sql": "SELECT avg(floors) ,  max(floors) ,  min(floors) FROM building", "error": null}
+{"id": "train-01914", "outcome": "correct", "sql": "SELECT count(*) FROM building WHERE height_feet  >  (SELECT avg(height_feet) FROM building) OR floors  >  (SELECT avg(floors) FROM building)", "error": null}
+{"id": "train-01915", "outcome": "correct", "sql": "SELECT Name FROM building WHERE Height_feet >= 200 AND Floors >= 20", "error": null}
+{"id": "train-01916", "outcome": "correct", "sql": "SELECT T1.Institution, T1.Location FROM Institution AS T1 INNER JOIN building AS T2 ON T1.building_id = T2.building_id WHERE T1.Founded > 1990 AND T1.Type = \"Private\"", "error": null}
+{"id": "train-01917", "outcome": "sql_error", "sql": "SELECT T2.type ,  count(*) ,  sum(T1.enrollment) FROM institution AS T1 JOIN institution_type AS T2 ON T1.type = T2.type GROUP BY T2.type", "error": "no such table: institution_type"}
+{"id": "train-01918", "outcome": "correct", "sql": "SELECT TYPE FROM institution GROUP BY TYPE ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "train-01919", "outcome": "sql_error", "sql": "SELECT T2.type FROM institution AS T1 JOIN protein AS T2 ON T1.institution_id = T2.institution_id WHERE T1.founded > 1990 AND T1.enrollment >= 1000", "error": "no such column: T2.type"}
+{"id": "train-01920", "outcome": "correct", "sql": "SELECT name FROM building WHERE building_id NOT IN (SELECT building_id FROM institution)", "error": null}
+{"id": "train-01921", "outcome": "correct", "sql": "SELECT Name FROM building WHERE building_id NOT IN (SELECT building_id FROM Institution WHERE Founded = 2003)", "error": null}
+{"id": "train-01922", "outcome": "correct", "sql": "SELECT b.Name, COUNT(i.Institution_id) FROM building b JOIN Institution i ON b.building_id = i.building_id GROUP BY b.Name", "error": null}
+{"id": "train-01923", "outcome": "correct", "sql": "SELECT T1.Name, T1.Height_feet FROM building AS T1 JOIN institution AS T2 ON T1.building_id = T2.building_id WHERE T2.Founded > 1880 GROUP BY T1.Name, T1.Height_feet HAVING COUNT(*) >= 2", "error": null}
+{"id": "train-01924", "outcome": "correct", "sql": "SELECT DISTINCT TYPE FROM Institution", "error": null}
+{"id": "train-01925", "outcome": "correct", "sql": "SELECT T2.institution, COUNT(T1.common_name) FROM protein AS T1 JOIN institution AS T2 ON T1.institution_id = T2.institution_id GROUP BY T2.institution", "error": null}
+{"id": "train-01926", "outcome": "correct", "sql": "SELECT COUNT(T1.common_name) FROM protein AS T1 INNER JOIN institution AS T2 ON T1.institution_id = T2.institution_id WHERE T2.founded > 1880 OR T2.type = \"Private\"", "error": null}
+{"id": "train-01927", "outcome": "correct", "sql": "SELECT T1.protein_name, T2.institution FROM protein AS T1 JOIN institution AS T2 ON T1.institution_id = T2.institution_id", "error": null}
+{"id": "train-01928", "outcome": "correct", "sql": "SELECT COUNT(T1.common_name) FROM protein AS T1 INNER JOIN institution AS T2 ON T1.institution_id = T2.institution_id INNER JOIN building AS T3 ON T2.building_id = T3.building_id WHERE T3.floors >= 20", "error": null}
+{"id": "train-01929", "outcome": "correct", "sql": "SELECT count(*) FROM institution WHERE institution_id NOT IN (SELECT institution_id FROM protein)", "error": null}
+{"id": "train-03728", "outcome": "correct", "sql": "SELECT Name FROM channel WHERE Owner != 'CCTV'", "error": null}
+{"id": "train-03729", "outcome": "correct", "sql": "SELECT Name FROM channel WHERE Owner != 'CCTV'", "error": null}
+{"id": "train-03730", "outcome": "correct", "sql": "SELECT Name FROM channel ORDER BY Rating_in_percent DESC", "error": null}
+{"id": "train-03731", "outcome": "correct", "sql": "SELECT Name FROM channel ORDER BY Rating_in_percent DESC", "error": null}
+{"id": "train-03732", "outcome": "sql_error", "sql": "SELECT T2.Owner FROM channel AS T1 INNER JOIN broadcast AS T2 ON T1.Channel_ID = T2.Channel_ID ORDER BY T2.Rating_in_percent / T1.Share_in_percent DESC LIMIT 1", "error": "no such column: T2.Owner"}
+{"id": "train-03733", "outcome": "correct", "sql": "SELECT Owner FROM channel ORDER BY Rating_in_percent DESC LIMIT 1", "error": null}
+{"id": "train-03734", "outcome": "correct", "sql": "SELECT count(*) FROM program", "error": null}
+{"id": "train-03735", "outcome": "correct", "sql": "SELECT count(*) FROM program", "error": null}
+{"id": "train-03736", "outcome": "correct", "sql": "SELECT Name FROM program ORDER BY Launch", "error": null}
+{"id": "train-03737", "outcome": "correct", "sql": "SELECT Name FROM program ORDER BY Launch", "error": null}
+{"id": "train-03738", "outcome": "correct", "sql": "SELECT Name, Origin, Owner FROM program", "error": null}
+{"id": "train-03739", "outcome": "correct", "sql": "SELECT Name, Origin, Owner FROM program", "error": null}
+{"id": "train-03740", "outcome": "correct", "sql": "SELECT Name FROM program ORDER BY Launch DESC LIMIT 1", "error": null}
+{"id": "train-03741", "outcome": "correct", "sql": "SELECT Name FROM program ORDER BY Launch DESC LIMIT 1", "error": null}
+{"id": "train-03742", "outcome": "correct", "sql": "SELECT SUM(Share_in_percent) FROM channel WHERE Owner = 'CCTV'", "error": null}
+{"id": "train-03743", "outcome": "wrong_result", "sql": "SELECT SUM(T2.Share_in_percent) FROM channel AS T1 INNER JOIN broadcast_share AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T1.Owner = 'CCTV'", "error": null}
+{"id": "train-03744", "outcome": "sql_error", "sql": "SELECT T2.Name FROM channel AS T1 INNER JOIN broadcast AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T2.Time_of_day = 'Morning'", "error": "no such column: T2.Name"}
+{"id": "train-03745", "outcome": "sql_error", "sql": "SELECT T2.Name FROM channel AS T1 INNER JOIN broadcast AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T2.Time_of_day = 'Morning'", "error": "no such column: T2.Name"}
+{"id": "train-03746", "outcome": "correct", "sql": "SELECT DISTINCT T1.Name FROM channel AS T1 JOIN broadcast AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T2.Time_of_day = 'Morning' INTERSECT SELECT DISTINCT T1.Name FROM channel AS T1 JOIN broadcast AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T2.Time_of_day = 'Night'", "error": null}
+{"id": "train-03747", "outcome": "correct", "sql": "SELECT DISTINCT T1.Name FROM channel AS T1 JOIN broadcast AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T2.Time_of_day = 'Morning' INTERSECT SELECT DISTINCT T1.Name FROM channel AS T1 JOIN broadcast AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T2.Time_of_day = 'Night'", "error": null}
+{"id": "train-03748", "outcome": "correct", "sql": "SELECT T1.Time_of_day, COUNT(T1.Program_ID) FROM broadcast AS T1 JOIN program AS T2 ON T1.Program_ID = T2.Program_ID GROUP BY T1.Time_of_day", "error": null}
+{"id": "train-03749", "outcome": "correct", "sql": "SELECT T1.Time_of_day, COUNT(T1.Program_ID) FROM broadcast AS T1 JOIN program AS T2 ON T1.Program_ID = T2.Program_ID GROUP BY T1.Time_of_day", "error": null}
+{"id": "train-03750", "outcome": "correct", "sql": "SELECT COUNT(DISTINCT T1.Name) FROM program AS T1 INNER JOIN broadcast AS T2 ON T1.Program_ID = T2.Program_ID WHERE T2.Time_of_day = 'Night'", "error": null}
+{"id": "train-03751", "outcome": "sql_error", "sql": "SELECT COUNT(DISTINCT T1.Name) FROM broadcast AS T1 INNER JOIN program AS T2 ON T1.Program_ID = T2.Program_ID WHERE T1.Time_of_day = 'Night'", "error": "no such column: T1.Name"}
+{"id": "train-03752", "outcome": "correct", "sql": "SELECT Name FROM program WHERE Program_ID NOT IN (SELECT Program_ID FROM broadcast WHERE Time_of_day = 'Morning')", "error": null}
+{"id": "train-03753", "outcome": "correct", "sql": "SELECT Name FROM program WHERE Program_ID NOT IN (SELECT Program_ID FROM broadcast WHERE Time_of_day = 'Morning')", "error": null}
+{"id": "train-03754", "outcome": "wrong_result", "sql": "SELECT DISTINCT T1.Owner FROM program AS T1 JOIN broadcast AS T2 ON T1.Program_ID = T2.Program_ID WHERE T2.Time_of_day IN ('Morning', 'Night')", "error": null}
+{"id": "train-03755", "outcome": "correct", "sql": "SELECT DISTINCT T1.Owner FROM program AS T1 INNER JOIN broadcast AS T2 ON T1.Program_ID = T2.Program_ID WHERE T2.Time_of_day = 'Morning' INTERSECT SELECT DISTINCT T1.Owner FROM program AS T1 INNER JOIN broadcast AS T2 ON T1.Program_ID = T2.Program_ID WHERE T2.Time_of_day = 'Night'", "error": null}
+{"id": "train-03756", "outcome": "correct", "sql": "SELECT DISTINCT Origin FROM program ORDER BY Origin ASC", "error": null}
+{"id": "train-03757", "outcome": "correct", "sql": "SELECT DISTINCT Origin FROM program ORDER BY Origin ASC", "error": null}
+{"id": "train-03758", "outcome": "correct", "sql": "SELECT count(DISTINCT owner) FROM channel", "error": null}
+{"id": "train-03759", "outcome": "correct", "sql": "SELECT count(DISTINCT owner) FROM channel", "error": null}
+{"id": "train-03760", "outcome": "correct", "sql": "SELECT Name FROM program WHERE Origin != 'Beijing'", "error": null}
+{"id": "train-03761", "outcome": "correct", "sql": "SELECT Name FROM program WHERE Origin != \"Beijing\"", "error": null}
+{"id": "train-03762", "outcome": "correct", "sql": "SELECT Name FROM channel WHERE Owner = 'CCTV' OR Owner = 'HBS'", "error": null}
+{"id": "train-03763", "outcome": "correct", "sql": "SELECT Name FROM channel WHERE Owner = 'CCTV' OR Owner = 'HBS'", "error": null}
+{"id": "train-03764", "outcome": "sql_error", "sql": "SELECT T1.Owner, SUM(T2.Rating_in_percent) / COUNT(T2.Rating_in_percent) AS Rating_Ratio\nFROM channel AS T1\nJOIN broadcast AS T2 ON T1.Channel_ID = T2.Channel_ID\nGROUP BY T1.Owner", "error": "no such column: T2.Rating_in_percent"}
+{"id": "train-03765", "outcome": "sql_error", "sql": "SELECT T1.Owner, SUM(T2.Rating_in_percent) as Total_Rating\nFROM channel AS T1\nJOIN broadcast AS T2 ON T1.Channel_ID = T2.Channel_ID\nGROUP BY T1.Owner", "error": "no such column: T2.Rating_in_percent"}
+{"id": "train-03766", "outcome": "correct", "sql": "SELECT T1.Name FROM program AS T1 JOIN broadcast AS T2 ON T1.Program_ID = T2.Program_ID GROUP BY T1.Name ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-03767", "outcome": "correct", "sql": "SELECT T1.Name FROM program AS T1 JOIN broadcast AS T2 ON T1.Program_ID = T2.Program_ID GROUP BY T1.Name ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-03768", "outcome": "correct", "sql": "SELECT count(*) FROM Courses", "error": null}
+{"id": "train-03769", "outcome": "correct", "sql": "SELECT count(*) FROM Courses", "error": null}
+{"id": "train-03770", "outcome": "correct", "sql": "SELECT course_description FROM Courses WHERE course_name = 'database'", "error": null}
+{"id": "train-03771", "outcome": "correct", "sql": "SELECT course_description FROM Courses WHERE course_name = 'database'", "error": null}
+{"id": "train-03772", "outcome": "correct", "sql": "SELECT address_line_1 FROM Course_Authors_and_Tutors WHERE personal_name = 'Cathrine'", "error": null}
+{"id": "train-03773", "outcome": "sql_error", "sql": "SELECT T1.address_line_1 FROM Course_Authors_and_Tutors AS T1 INNER JOIN Students AS T2 ON T1.author_id = T2.author_id WHERE T2.personal_name = 'Cathrine'", "error": "no such column: T2.author_id"}
+{"id": "train-03774", "outcome": "correct", "sql": "SELECT address_line_1 FROM Course_Authors_and_Tutors", "error": null}
+{"id": "train-03775", "outcome": "correct", "sql": "SELECT address_line_1 FROM Course_Authors_and_Tutors", "error": null}
+{"id": "train-03776", "outcome": "correct", "sql": "SELECT login_name, family_name FROM Course_Authors_and_Tutors", "error": null}
+{"id": "train-03777", "outcome": "correct", "sql": "SELECT login_name, family_name FROM Course_Authors_and_Tutors", "error": null}
+{"id": "train-03778", "outcome": "correct", "sql": "SELECT date_of_enrolment, date_of_completion FROM Student_Course_Enrolment", "error": null}
+{"id": "train-03779", "outcome": "correct", "sql": "SELECT date_of_enrolment ,  date_of_completion FROM Student_Course_Enrolment", "error": null}
+{"id": "train-03780", "outcome": "correct", "sql": "SELECT count(DISTINCT student_id) FROM student_course_enrolment", "error": null}
+{"id": "train-03781", "outcome": "correct", "sql": "SELECT count(DISTINCT student_id) FROM student_course_enrolment", "error": null}
+{"id": "train-03782", "outcome": "wrong_result", "sql": "SELECT count(DISTINCT course_id) FROM student_course_enrolment", "error": null}
+{"id": "train-03783", "outcome": "wrong_result", "sql": "SELECT count(DISTINCT course_id) FROM student_course_enrolment", "error": null}
+{"id": "train-03784", "outcome": "sql_error", "sql": "SELECT T2.date_test_taken FROM Student_Tests_Taken AS T1 INNER JOIN Student_Course_Enrolment AS T2 ON T1.registration_id = T2.registration_id WHERE T1.test_result = 'Pass'", "error": "no such column: T2.date_test_taken"}
+{"id": "train-03785", "outcome": "correct", "sql": "SELECT date_test_taken FROM Student_Tests_Taken WHERE test_result = 'Pass'", "error": null}
+{"id": "train-03786", "outcome": "correct", "sql": "SELECT COUNT(*) FROM Student_Tests_Taken WHERE test_result = 'Fail'", "error": null}
+{"id": "train-03787", "outcome": "correct", "sql": "SELECT COUNT(*) FROM Student_Tests_Taken WHERE test_result = 'Fail'", "error": null}
+{"id": "train-03788", "outcome": "correct", "sql": "SELECT login_name FROM Students WHERE family_name = 'Ward'", "error": null}
+{"id": "train-03789", "outcome": "correct", "sql": "SELECT login_name FROM Students WHERE family_name = 'Ward'", "error": null}
+{"id": "train-03790", "outcome": "correct", "sql": "SELECT date_of_latest_logon FROM Students WHERE family_name IN ('Jaskolski', 'Langosh')", "error": null}
+{"id": "train-03791", "outcome": "sql_error", "sql": "SELECT T2.date_of_latest_logon FROM Students AS T1 INNER JOIN Student_Course_Enrolment AS T2 ON T1.student_id = T2.student_id WHERE T1.family_name = 'Jaskolski' OR T1.family_name = 'Langosh' ORDER BY T2.date_of_latest_logon DESC LIMIT 1", "error": "no such column: T2.date_of_latest_logon"}
+{"id": "train-03792", "outcome": "correct", "sql": "SELECT COUNT(*) FROM Students WHERE personal_name LIKE \"%son%\"", "error": null}
+{"id": "train-03793", "outcome": "correct", "sql": "SELECT COUNT(*) FROM Students WHERE personal_name LIKE '%son%'", "error": null}
+{"id": "train-03794", "outcome": "correct", "sql": "SELECT subject_name FROM Subjects", "error": null}
+{"id": "train-03795", "outcome": "correct", "sql": "SELECT subject_name FROM Subjects", "error": null}
+{"id": "train-03796", "outcome": "wrong_result", "sql": "SELECT personal_name FROM Course_Authors_and_Tutors ORDER BY personal_name ASC", "error": null}
+{"id": "train-03797", "outcome": "wrong_result", "sql": "SELECT personal_name FROM Course_Authors_and_Tutors ORDER BY personal_name ASC", "error": null}
+{"id": "train-03798", "outcome": "correct", "sql": "SELECT personal_name, family_name FROM Students ORDER BY family_name ASC", "error": null}
+{"id": "train-03799", "outcome": "correct", "sql": "SELECT personal_name, family_name FROM Students ORDER BY family_name", "error": null}
+{"id": "train-03800", "outcome": "correct", "sql": "SELECT test_result ,  count(*) FROM Student_Tests_Taken GROUP BY test_result ORDER BY count(*) DESC", "error": null}
+{"id": "train-03801", "outcome": "wrong_result", "sql": "SELECT test_result, COUNT(*) FROM Student_Tests_Taken GROUP BY test_result", "error": null}
+{"id": "train-03802", "outcome": "correct", "sql": "SELECT T1.login_name FROM Course_Authors_and_Tutors AS T1 INNER JOIN Courses AS T2 ON T1.author_id = T2.author_id WHERE T2.course_name = 'advanced database'", "error": null}
+{"id": "train-03803", "outcome": "correct", "sql": "SELECT T1.login_name FROM Course_Authors_and_Tutors AS T1 INNER JOIN Courses AS T2 ON T1.author_id = T2.author_id WHERE T2.course_name = 'advanced database'", "error": null}
+{"id": "train-03804", "outcome": "correct", "sql": "SELECT T1.address_line_1 FROM Course_Authors_and_Tutors AS T1 INNER JOIN Courses AS T2 ON T1.author_id = T2.author_id WHERE T2.course_name = 'operating system' OR T2.course_name = 'data structure'", "error": null}
+{"id": "train-03805", "outcome": "correct", "sql": "SELECT T1.address_line_1 FROM Course_Authors_and_Tutors AS T1 INNER JOIN Courses AS T2 ON T1.author_id = T2.author_id WHERE T2.course_name = 'operating system' OR T2.course_name = 'data structure'", "error": null}
+{"id": "train-03806", "outcome": "correct", "sql": "SELECT T1.personal_name, T1.family_name, T1.author_id FROM Course_Authors_and_Tutors AS T1 JOIN Courses AS T2 ON T1.author_id = T2.author_id GROUP BY T1.author_id ORDER BY COUNT(T2.course_id) DESC LIMIT 1", "error": null}
+{"id": "train-03807", "outcome": "correct", "sql": "SELECT T1.personal_name, T1.family_name, T1.author_id FROM Course_Authors_and_Tutors AS T1 JOIN Courses AS T2 ON T1.author_id = T2.author_id GROUP BY T1.author_id ORDER BY COUNT(T2.course_id) DESC LIMIT 1", "error": null}
+{"id": "train-03808", "outcome": "correct", "sql": "SELECT T1.address_line_1, T1.author_id FROM Course_Authors_and_Tutors AS T1 JOIN Courses AS T2 ON T1.author_id = T2.author_id GROUP BY T1.author_id HAVING COUNT(T2.course_id) >= 2", "error": null}
+{"id": "train-03809", "outcome": "wrong_result", "sql": "SELECT T1.author_id, T1.address_line_1, T1.personal_name, T1.middle_name, T1.family_name FROM Course_Authors_and_Tutors AS T1 JOIN Courses AS T2 ON T1.author_id = T2.author_id GROUP BY T1.author_id HAVING COUNT(DISTINCT T2.course_id) >= 2", "error": null}
+{"id": "train-03810", "outcome": "correct", "sql": "SELECT T1.course_name FROM Courses AS T1 INNER JOIN Course_Authors_and_Tutors AS T2 ON T1.author_id = T2.author_id WHERE T2.personal_name = 'Julio'", "error": null}
+{"id": "train-03811", "outcome": "correct", "sql": "SELECT T1.course_name FROM Courses AS T1 INNER JOIN Course_Authors_and_Tutors AS T2 ON T1.author_id = T2.author_id WHERE T2.personal_name = 'Julio'", "error": null}
+{"id": "train-03812", "outcome": "correct", "sql": "SELECT T1.course_name, T1.course_description FROM Courses AS T1 INNER JOIN Subjects AS T2 ON T1.subject_id = T2.subject_id WHERE T2.subject_name = 'Computer Science'", "error": null}
+{"id": "train-03813", "outcome": "correct", "sql": "SELECT T1.course_name, T1.course_description FROM Courses AS T1 INNER JOIN Subjects AS T2 ON T1.subject_id = T2.subject_id WHERE T2.subject_name = 'Computer Science'", "error": null}
+{"id": "train-03814", "outcome": "correct", "sql": "SELECT T1.subject_id, T1.subject_name, COUNT(T2.course_id) AS available_courses\nFROM Subjects AS T1\nLEFT JOIN Courses AS T2 ON T1.subject_id = T2.subject_id\nGROUP BY T1.subject_id, T1.subject_name", "error": null}
+{"id": "train-03815", "outcome": "correct", "sql": "SELECT T1.subject_id, T1.subject_name, COUNT(T2.course_id) AS available_courses\nFROM Subjects AS T1\nLEFT JOIN Courses AS T2 ON T1.subject_id = T2.subject_id\nGROUP BY T1.subject_id, T1.subject_name", "error": null}
+{"id": "train-03816", "outcome": "correct", "sql": "SELECT T2.subject_id, T2.subject_name, COUNT(T1.course_id) AS course_count FROM Courses AS T1 INNER JOIN Subjects AS T2 ON T1.subject_id = T2.subject_id GROUP BY T2.subject_id ORDER BY course_count ASC", "error": null}
+{"id": "train-03817", "outcome": "correct", "sql": "SELECT T1.subject_id, T1.subject_name, COUNT(T2.course_id) FROM Subjects AS T1 INNER JOIN Courses AS T2 ON T1.subject_id = T2.subject_id GROUP BY T1.subject_id ORDER BY COUNT(T2.course_id) ASC", "error": null}
+{"id": "train-03818", "outcome": "sql_error", "sql": "SELECT date_of_enrolment FROM Student_Course_Enrolment WHERE course_name = 'Spanish'", "error": "no such column: course_name"}
+{"id": "train-03819", "outcome": "wrong_result", "sql": "SELECT date_of_enrolment FROM Student_Course_Enrolment WHERE course_id = (SELECT course_id FROM Courses WHERE subject_id = (SELECT subject_id FROM Subjects WHERE subject_name = 'Spanish'))", "error": null}
+{"id": "train-03820", "outcome": "correct", "sql": "SELECT T1.course_name FROM Courses AS T1 INNER JOIN Student_Course_Enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name ORDER BY COUNT(T2.registration_id) DESC LIMIT 1", "error": null}
+{"id": "train-03821", "outcome": "correct", "sql": "SELECT T1.course_name FROM Courses AS T1 INNER JOIN Student_Course_Enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name ORDER BY COUNT(T2.registration_id) DESC LIMIT 1", "error": null}
+{"id": "train-03822", "outcome": "correct", "sql": "SELECT T1.course_name FROM Courses AS T1 INNER JOIN Student_Course_Enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name HAVING COUNT(T2.registration_id) = 1", "error": null}
+{"id": "train-03823", "outcome": "correct", "sql": "SELECT T1.course_name FROM Courses AS T1 INNER JOIN Student_Course_Enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name HAVING COUNT(*) = 1", "error": null}
+{"id": "train-03824", "outcome": "correct", "sql": "SELECT T1.course_description, T1.course_name FROM Courses AS T1 INNER JOIN Student_Course_Enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_id HAVING COUNT(T2.registration_id) > 2", "error": null}
+{"id": "train-03825", "outcome": "correct", "sql": "SELECT T1.course_description, T1.course_name FROM Courses AS T1 INNER JOIN Student_Course_Enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_id HAVING COUNT(T2.registration_id) > 2", "error": null}
+{"id": "train-03826", "outcome": "correct", "sql": "SELECT T1.course_name, COUNT(T2.registration_id) FROM Courses AS T1 INNER JOIN Student_Course_Enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name", "error": null}
+{"id": "train-03827", "outcome": "correct", "sql": "SELECT T1.course_name, COUNT(T2.student_id) FROM Courses AS T1 INNER JOIN Student_Course_Enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name", "error": null}
+{"id": "train-03828", "outcome": "correct", "sql": "SELECT T1.date_of_enrolment FROM Student_Course_Enrolment AS T1 INNER JOIN Student_Tests_Taken AS T2 ON T1.registration_id = T2.registration_id WHERE T2.test_result = 'Pass'", "error": null}
+{"id": "train-03829", "outcome": "correct", "sql": "SELECT T1.date_of_enrolment FROM Student_Course_Enrolment AS T1 INNER JOIN Student_Tests_Taken AS T2 ON T1.registration_id = T2.registration_id WHERE T2.test_result = 'Pass'", "error": null}
+{"id": "train-03830", "outcome": "sql_error", "sql": "SELECT date_of_completion FROM Student_Tests_Taken WHERE test_result = 'Fail'", "error": "no such column: date_of_completion"}
+{"id": "train-03831", "outcome": "sql_error", "sql": "SELECT date_of_completion FROM Student_Tests_Taken WHERE test_result = 'Fail'", "error": "no such column: date_of_completion"}
+{"id": "train-03832", "outcome": "sql_error", "sql": "SELECT date_of_enrolment, date_of_completion FROM Student_Course_Enrolment WHERE personal_name = 'Karson'", "error": "no such column: personal_name"}
+{"id": "train-03833", "outcome": "correct", "sql": "SELECT T1.date_of_enrolment, T1.date_of_completion FROM Student_Course_Enrolment AS T1 INNER JOIN Students AS T2 ON T1.student_id = T2.student_id WHERE T2.personal_name = 'Karson'", "error": null}
+{"id": "train-03834", "outcome": "sql_error", "sql": "SELECT date_of_enrolment, date_of_completion FROM Student_Course_Enrolment WHERE personal_name = 'Bernie' AND family_name = 'Zieme'", "error": "no such column: personal_name"}
+{"id": "train-03835", "outcome": "correct", "sql": "SELECT T1.date_of_enrolment, T1.date_of_completion FROM Student_Course_Enrolment AS T1 INNER JOIN Students AS T2 ON T1.student_id = T2.student_id WHERE T2.family_name = 'Zieme' AND T2.personal_name = 'Bernie'", "error": null}
+{"id": "train-03836", "outcome": "sql_error", "sql": "SELECT T1.student_id, T1.login_name FROM Student_Course_Enrolment AS T1 JOIN Students AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id ORDER BY COUNT(*) DESC LIMIT 1", "error": "no such column: T1.login_name"}
+{"id": "train-03837", "outcome": "sql_error", "sql": "SELECT T1.student_id, T1.login_name FROM Student_Course_Enrolment AS T1 JOIN Students AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id ORDER BY COUNT(T1.course_id) DESC LIMIT 1", "error": "no such column: T1.login_name"}
+{"id": "train-03838", "outcome": "correct", "sql": "SELECT T1.student_id, T1.personal_name FROM Students AS T1 INNER JOIN Student_Course_Enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id HAVING COUNT(*) >= 2", "error": null}
+{"id": "train-03839", "outcome": "correct", "sql": "SELECT T1.student_id, T1.personal_name FROM Students AS T1 INNER JOIN Student_Course_Enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id HAVING COUNT(T2.course_id) >= 2", "error": null}
+{"id": "train-03840", "outcome": "correct", "sql": "SELECT T1.student_id, T1.middle_name FROM Students AS T1 INNER JOIN Student_Course_Enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id HAVING COUNT(*) <= 2", "error": null}
+{"id": "train-03841", "outcome": "correct", "sql": "SELECT T1.student_id, T1.middle_name FROM Students AS T1 INNER JOIN Student_Course_Enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id HAVING COUNT(T2.course_id) <= 2", "error": null}
+{"id": "train-03842", "outcome": "correct", "sql": "SELECT personal_name FROM Students WHERE student_id NOT IN (SELECT student_id FROM Student_Course_Enrolment)", "error": null}
+{"id": "train-03843", "outcome": "correct", "sql": "SELECT T1.personal_name FROM Students AS T1 WHERE T1.student_id NOT IN (SELECT student_id FROM Student_Course_Enrolment)", "error": null}
+{"id": "train-03844", "outcome": "correct", "sql": "SELECT COUNT(student_id) FROM Students WHERE student_id NOT IN (SELECT student_id FROM Student_Course_Enrolment)", "error": null}
+{"id": "train-03845", "outcome": "correct", "sql": "SELECT COUNT(*) FROM Students WHERE student_id NOT IN (SELECT student_id FROM Student_Course_Enrolment)", "error": null}
+{"id": "train-03846", "outcome": "correct", "sql": "SELECT login_name FROM Course_Authors_and_Tutors INTERSECT SELECT login_name FROM Students", "error": null}
+{"id": "train-03847", "outcome": "correct", "sql": "SELECT login_name FROM Course_Authors_and_Tutors INTERSECT SELECT login_name FROM Students", "error": null}
+{"id": "train-03848", "outcome": "sql_error", "sql": "SELECT T1.personal_name FROM Course_Authors_and_Tutors AS T1 INNER JOIN Students AS T2 ON T1.author_id = T2.author_id", "error": "no such column: T2.author_id"}
+{"id": "train-03849", "outcome": "correct", "sql": "SELECT personal_name FROM Course_Authors_and_Tutors INTERSECT SELECT personal_name FROM Students", "error": null}
+{"id": "train-04320", "outcome": "correct", "sql": "SELECT DISTINCT T1.grant_amount FROM Grants AS T1 INNER JOIN Documents AS T2 ON T1.grant_id = T2.grant_id WHERE T2.sent_date < '1986-08-26 20:49:27' AND T1.grant_end_date > '1989-03-16 18:27:16'", "error": null}
+{"id": "train-04321", "outcome": "sql_error", "sql": "SELECT DISTINCT T1.grant_amount FROM Documents AS T1 INNER JOIN Grants AS T2 ON T1.grant_id = T2.grant_id WHERE T1.sent_date < '1986-08-26 20:49:27' AND T2.grant_end_date > '1989-03-16 18:27:16'", "error": "no such column: T1.grant_amount"}
+{"id": "train-04322", "outcome": "wrong_result", "sql": "SELECT T1.project_details FROM Projects AS T1 INNER JOIN Project_Outcomes AS T2 ON T1.project_id = T2.project_id WHERE T2.outcome_code = 'Patent' OR T2.outcome_code = 'Paper'", "error": null}
+{"id": "train-04323", "outcome": "wrong_result", "sql": "SELECT T1.project_id, T1.project_details FROM Projects AS T1 INNER JOIN Project_Outcomes AS T2 ON T1.project_id = T2.project_id WHERE T2.outcome_code = 'Patents' INTERSECT SELECT T1.project_id, T1.project_details FROM Projects AS T1 INNER JOIN Project_Outcomes AS T2 ON T1.project_id = T2.project_id WHERE T2.outcome_code = 'Papers'", "error": null}
+{"id": "train-04324", "outcome": "sql_error", "sql": "SELECT SUM(grant_amount) FROM Grants WHERE organisation_type = 'Research'", "error": "no such column: organisation_type"}
+{"id": "train-04325", "outcome": "sql_error", "sql": "SELECT SUM(grant_amount) FROM Grants WHERE grant_type = 'Research'", "error": "no such column: grant_type"}
+{"id": "train-04326", "outcome": "sql_error", "sql": "SELECT T1.date_from, T1.date_to FROM Project_Staff AS T1 INNER JOIN Projects AS T2 ON T1.project_id = T2.project_id ORDER BY COUNT(T1.staff_id) DESC LIMIT 1", "error": "misuse of aggregate: COUNT()"}
+{"id": "train-04327", "outcome": "wrong_result", "sql": "SELECT T1.date_from, T1.date_to FROM Project_Staff AS T1 INNER JOIN Staff_Roles AS T2 ON T1.role_code = T2.role_code WHERE T2.role_code = 'Leader' GROUP BY T1.project_id ORDER BY COUNT(T1.staff_id) DESC LIMIT 1", "error": null}
+{"id": "train-04328", "outcome": "wrong_result", "sql": "SELECT organisation_id, organisation_details FROM Organisations", "error": null}
+{"id": "train-04329", "outcome": "correct", "sql": "SELECT T1.organisation_id, T1.organisation_details FROM Organisations AS T1 INNER JOIN Grants AS T2 ON T1.organisation_id = T2.organisation_id WHERE T2.grant_amount > 6000", "error": null}
+{"id": "train-04330", "outcome": "correct", "sql": "SELECT T1.organisation_type, T1.organisation_id FROM Organisations AS T1 INNER JOIN Research_Staff AS T2 ON T1.organisation_id = T2.employer_organisation_id GROUP BY T1.organisation_id ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-04331", "outcome": "wrong_result", "sql": "SELECT T1.organisation_type, T1.organisation_id FROM Organisations AS T1 INNER JOIN Research_Staff AS T2 ON T1.organisation_id = T2.employer_organisation_id GROUP BY T1.organisation_type, T1.organisation_id ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-04332", "outcome": "sql_error", "sql": "SELECT T1.organisation_type_description FROM Organisation_Types AS T1 INNER JOIN Research_Staff AS T2 ON T1.organisation_id = T2.employer_organisation_id GROUP BY T1.organisation_type_description ORDER BY COUNT(*) DESC LIMIT 1", "error": "no such column: T1.organisation_id"}
+{"id": "train-04333", "outcome": "correct", "sql": "SELECT T1.organisation_type FROM Organisations AS T1 INNER JOIN Research_Staff AS T2 ON T1.organisation_id = T2.employer_organisation_id GROUP BY T1.organisation_type ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-04334", "outcome": "sql_error", "sql": "SELECT T1.sent_date FROM Documents AS T1 INNER JOIN Grants AS T2 ON T1.grant_id = T2.grant_id INNER JOIN Organisation_Types AS T3 ON T2.organisation_id = T3.organisation_id WHERE T2.grant_amount > 5000 AND T3.organisation_type_description = 'Research'", "error": "no such column: T3.organisation_id"}
+{"id": "train-04335", "outcome": "wrong_result", "sql": "SELECT T1.sent_date FROM Documents AS T1 INNER JOIN Grants AS T2 ON T1.grant_id = T2.grant_id WHERE T2.grant_amount > 5000", "error": null}
+{"id": "train-04336", "outcome": "sql_error", "sql": "SELECT T2.response_received_date FROM Documents AS T1 INNER JOIN Documents AS T2 ON T1.document_id = T2.document_id WHERE T1.document_type_code = 'Regular' OR T2.grant_amount > 100", "error": "no such column: T2.grant_amount"}
+{"id": "train-04337", "outcome": "sql_error", "sql": "SELECT T2.response_received_date FROM Documents AS T1 INNER JOIN Grants AS T2 ON T1.grant_id = T2.grant_id WHERE T1.document_description = 'Regular' AND T2.grant_amount > 100", "error": "no such column: T2.response_received_date"}
+{"id": "train-04338", "outcome": "wrong_result", "sql": "SELECT T1.project_details FROM Projects AS T1 INNER JOIN Project_Staff AS T2 ON T1.project_id = T2.project_id WHERE T2.role_code != 'Researcher'", "error": null}
+{"id": "train-04339", "outcome": "wrong_result", "sql": "SELECT T1.project_id, T1.project_details FROM Projects AS T1 WHERE T1.project_id NOT IN (SELECT T2.project_id FROM Project_Staff AS T2 JOIN Staff_Roles AS T3 ON T2.role_code = T3.role_code WHERE T3.role_code = 'Research')", "error": null}
+{"id": "train-04340", "outcome": "sql_error", "sql": "SELECT T1.task_details, T1.task_id, T1.project_id FROM Tasks AS T1 INNER JOIN Project_Outcomes AS T2 ON T1.project_id = T2.project_id WHERE T2.outcome_details LIKE 'omnis' OR COUNT(T2.outcome_code) > 2", "error": "misuse of aggregate function COUNT()"}
+{"id": "train-04341", "outcome": "sql_error", "sql": "SELECT T1.task_details, T1.task_id, T1.project_id FROM Tasks AS T1 INNER JOIN Project_Outcomes AS T2 ON T1.project_id = T2.project_id WHERE T2.outcome_details LIKE 'omnis' OR COUNT(T2.outcome_code) >= 3", "error": "misuse of aggregate function COUNT()"}
+{"id": "train-04342", "outcome": "sql_error", "sql": "SELECT T1.date_from, T1.date_to FROM Staff_Roles AS T1 INNER JOIN Project_Staff AS T2 ON T1.role_code = T2.role_code WHERE T1.role_code = 'Researcher'", "error": "no such column: T1.date_from"}
+{"id": "train-04343", "outcome": "wrong_result", "sql": "SELECT T1.date_from, T1.date_to FROM Project_Staff AS T1 INNER JOIN Projects AS T2 ON T1.project_id = T2.project_id", "error": null}
+{"id": "train-04344", "outcome": "correct", "sql": "SELECT count(DISTINCT role_code) FROM Staff_Roles", "error": null}
+{"id": "train-04345", "outcome": "correct", "sql": "SELECT count(DISTINCT role_code) FROM Project_Staff", "error": null}
+{"id": "train-04346", "outcome": "sql_error", "sql": "SELECT T1.organisation_id, SUM(T2.grant_amount) as total_grants\nFROM Grants AS T1\nJOIN Documents AS T2 ON T1.grant_id = T2.grant_id\nGROUP BY T1.organisation_id", "error": "no such column: T2.grant_amount"}
+{"id": "train-04347", "outcome": "sql_error", "sql": "SELECT T1.organisation_id, SUM(T2.grant_amount) as total_grant_amount FROM Grants AS T1 INNER JOIN Documents AS T2 ON T1.grant_id = T2.grant_id GROUP BY T1.organisation_id", "error": "no such column: T2.grant_amount"}
+{"id": "train-04348", "outcome": "sql_error", "sql": "SELECT project_details FROM Projects WHERE project_id IN (SELECT project_id FROM Project_Outcomes WHERE outcome_description LIKE '%Published%')", "error": "no such column: outcome_description"}
+{"id": "train-04349", "outcome": "wrong_result", "sql": "SELECT T1.project_details FROM Projects AS T1 INNER JOIN Project_Staff AS T2 ON T1.project_id = T2.project_id INNER JOIN Research_Staff AS T3 ON T2.staff_id = T3.staff_id WHERE T3.employer_organisation_id IS NOT NULL", "error": null}
+{"id": "train-04350", "outcome": "correct", "sql": "SELECT T1.project_id ,  count(*) FROM Project_Staff AS T1 JOIN Projects AS T2 ON T1.project_id  =  T2.project_id GROUP BY T1.project_id ORDER BY count(*) ASC", "error": null}
+{"id": "train-04351", "outcome": "correct", "sql": "SELECT project_id, COUNT(*) FROM Project_Staff GROUP BY project_id ORDER BY COUNT(*) ASC", "error": null}
+{"id": "train-04352", "outcome": "wrong_result", "sql": "SELECT role_description FROM Staff_Roles WHERE role_code = 'Researcher'", "error": null}
+{"id": "train-04353", "outcome": "sql_error", "sql": "SELECT T2.role_description FROM Staff_Roles AS T1 INNER JOIN Research_Staff AS T2 ON T1.role_code = T2.role_code WHERE T1.role_code = 'Researcher'", "error": "no such column: T2.role_description"}
+{"id": "train-04354", "outcome": "correct", "sql": "SELECT T1.date_from FROM Project_Staff AS T1 INNER JOIN Projects AS T2 ON T1.project_id = T2.project_id ORDER BY T1.date_from ASC LIMIT 1", "error": null}
+{"id": "train-04355", "outcome": "correct", "sql": "SELECT date_from FROM Project_Staff ORDER BY date_from ASC LIMIT 1", "error": null}
+{"id": "train-04356", "outcome": "correct", "sql": "SELECT T1.project_details, T1.project_id FROM Projects AS T1 INNER JOIN Project_Outcomes AS T2 ON T1.project_id = T2.project_id GROUP BY T1.project_id ORDER BY COUNT(T2.outcome_code) DESC LIMIT 1", "error": null}
+{"id": "train-04357", "outcome": "wrong_result", "sql": "SELECT T1.project_id, T1.project_details, T1.project_id FROM Projects AS T1 JOIN Project_Outcomes AS T2 ON T1.project_id = T2.project_id GROUP BY T1.project_id ORDER BY COUNT(T2.outcome_code) DESC LIMIT 1", "error": null}
+{"id": "train-04358", "outcome": "correct", "sql": "SELECT project_details FROM Projects WHERE project_id NOT IN (SELECT project_id FROM Project_Outcomes)", "error": null}
+{"id": "train-04359", "outcome": "correct", "sql": "SELECT project_details FROM Projects WHERE project_id NOT IN (SELECT project_id FROM Project_Outcomes)", "error": null}
+{"id": "train-04360", "outcome": "correct", "sql": "SELECT T1.organisation_id, T1.organisation_type, T1.organisation_details FROM Organisations AS T1 INNER JOIN Research_Staff AS T2 ON T1.organisation_id = T2.employer_organisation_id GROUP BY T1.organisation_id ORDER BY COUNT(T2.staff_id) DESC LIMIT 1", "error": null}
+{"id": "train-04361", "outcome": "correct", "sql": "SELECT T1.organisation_id, T1.organisation_type, T1.organisation_details FROM Organisations AS T1 INNER JOIN Research_Staff AS T2 ON T1.organisation_id = T2.employer_organisation_id GROUP BY T1.organisation_id ORDER BY COUNT(T2.staff_id) DESC LIMIT 1", "error": null}
+{"id": "train-04362", "outcome": "wrong_result", "sql": "SELECT T2.role_description, T1.project_id FROM Project_Staff AS T1 INNER JOIN Staff_Roles AS T2 ON T1.role_code = T2.role_code GROUP BY T1.project_id ORDER BY COUNT(T1.project_id) DESC LIMIT 1", "error": null}
+{"id": "train-04363", "outcome": "wrong_result", "sql": "SELECT T1.role_description FROM Staff_Roles AS T1 JOIN Project_Staff AS T2 ON T1.role_code = T2.role_code GROUP BY T1.role_code ORDER BY COUNT(T2.project_id) DESC LIMIT 1", "error": null}
+{"id": "train-04364", "outcome": "correct", "sql": "SELECT document_type_code FROM Document_Types WHERE document_description LIKE 'Initial%'", "error": null}
+{"id": "train-04365", "outcome": "correct", "sql": "SELECT document_type_code FROM Document_Types WHERE document_description LIKE 'Initial%'", "error": null}
+{"id": "train-04366", "outcome": "sql_error", "sql": "SELECT T2.grant_start_date FROM Grants AS T1 INNER JOIN Documents AS T2 ON T1.grant_id = T2.grant_id WHERE T2.document_description = 'Regular' INTERSECT SELECT T2.grant_start_date FROM Grants AS T1 INNER JOIN Documents AS T2 ON T1.grant_id = T2.grant_id WHERE T2.document_description = 'Initial Application'", "error": "no such column: T2.grant_start_date"}
+{"id": "train-04367", "outcome": "sql_error", "sql": "SELECT grant_start_date FROM Grants WHERE grant_description IN ('Regular Application', 'Initial Application')", "error": "no such column: grant_description"}
+{"id": "train-04368", "outcome": "wrong_result", "sql": "SELECT g.grant_id, COUNT(DISTINCT d.document_id) AS max_documents\nFROM Grants g\nJOIN Documents d ON g.grant_id = d.grant_id\nGROUP BY g.grant_id", "error": null}
+{"id": "train-04369", "outcome": "wrong_result", "sql": "SELECT g.grant_id, COUNT(DISTINCT d.document_id) AS document_count, d.document_id AS most_recent_document\nFROM Grants g\nJOIN Documents d ON g.grant_id = d.grant_id\nGROUP BY g.grant_id\nORDER BY document_count DESC\nLIMIT 1", "error": null}
+{"id": "train-04370", "outcome": "correct", "sql": "SELECT T2.organisation_type_description FROM Organisations AS T1 INNER JOIN Organisation_Types AS T2 ON T1.organisation_type = T2.organisation_type WHERE T1.organisation_details = 'quo'", "error": null}
+{"id": "train-04371", "outcome": "correct", "sql": "SELECT T2.organisation_type_description FROM Organisations AS T1 INNER JOIN Organisation_Types AS T2 ON T1.organisation_type = T2.organisation_type WHERE T1.organisation_details = 'quo'", "error": null}
+{"id": "train-04372", "outcome": "wrong_result", "sql": "SELECT organisation_details FROM Organisations WHERE organisation_type = 'Sponsor' ORDER BY organisation_details ASC", "error": null}
+{"id": "train-04373", "outcome": "wrong_result", "sql": "SELECT organisation_details FROM Organisations WHERE organisation_type = 'Sponsors' ORDER BY organisation_details ASC", "error": null}
+{"id": "train-04374", "outcome": "correct", "sql": "SELECT COUNT(T1.outcome_code) FROM Project_Outcomes AS T1 INNER JOIN Projects AS T2 ON T1.project_id = T2.project_id WHERE T1.outcome_code = 'Patent'", "error": null}
+{"id": "train-04375", "outcome": "wrong_result", "sql": "SELECT COUNT(T1.outcome_code) FROM Project_Outcomes AS T1 INNER JOIN Projects AS T2 ON T1.project_id = T2.project_id", "error": null}
+{"id": "train-04376", "outcome": "wrong_result", "sql": "SELECT COUNT(*) FROM Project_Staff WHERE role_code = 'Leader' OR date_from < '1989-04-24 23:51:54'", "error": null}
+{"id": "train-04377", "outcome": "wrong_result", "sql": "SELECT COUNT(DISTINCT T1.staff_id) FROM Project_Staff AS T1 INNER JOIN Projects AS T2 ON T1.project_id = T2.project_id WHERE T1.role_code IN ('Leader', 'Started Working') AND T1.date_from < '1989-04-24 23:51:54'", "error": null}
+{"id": "train-04378", "outcome": "correct", "sql": "SELECT MAX(date_to) FROM Project_Staff", "error": null}
+{"id": "train-04379", "outcome": "correct", "sql": "SELECT MAX(date_to) FROM Project_Staff", "error": null}
+{"id": "train-04380", "outcome": "sql_error", "sql": "SELECT T2.result_description FROM Projects AS T1 INNER JOIN Project_Outcomes AS T2 ON T1.project_id = T2.project_id WHERE T1.project_details = 'sint'", "error": "no such column: T2.result_description"}
+{"id": "train-04381", "outcome": "wrong_result", "sql": "SELECT T1.project_details FROM Projects AS T1 INNER JOIN Tasks AS T2 ON T1.project_id = T2.project_id WHERE T1.project_details = 'sint'", "error": null}
+{"id": "train-04382", "outcome": "correct", "sql": "SELECT T1.organisation_id, COUNT(T2.outcome_code) FROM Projects AS T1 INNER JOIN Project_Outcomes AS T2 ON T1.project_id = T2.project_id GROUP BY T1.organisation_id ORDER BY COUNT(T2.outcome_code) DESC LIMIT 1", "error": null}
+{"id": "train-04383", "outcome": "sql_error", "sql": "SELECT T1.organisation_id, COUNT(T2.outcome_code) FROM Organisations AS T1 INNER JOIN Project_Outcomes AS T2 ON T1.organisation_id = T2.organisation_id GROUP BY T1.organisation_id ORDER BY COUNT(T2.outcome_code) DESC LIMIT 1", "error": "no such column: T2.organisation_id"}
+{"id": "train-04384", "outcome": "wrong_result", "sql": "SELECT T1.project_details FROM Projects AS T1 INNER JOIN Organisations AS T2 ON T1.organisation_id = T2.organisation_id", "error": null}
+{"id": "train-04385", "outcome": "wrong_result", "sql": "SELECT T1.project_details FROM Projects AS T1 INNER JOIN Organisations AS T2 ON T1.organisation_id = T2.organisation_id GROUP BY T2.organisation_id ORDER BY COUNT(T1.project_id) DESC LIMIT 1", "error": null}
+{"id": "train-04386", "outcome": "correct", "sql": "SELECT staff_details FROM Research_Staff ORDER BY staff_details ASC", "error": null}
+{"id": "train-04387", "outcome": "wrong_result", "sql": "SELECT * FROM Research_Staff ORDER BY staff_details ASC", "error": null}
+{"id": "train-04388", "outcome": "correct", "sql": "SELECT count(*) FROM Tasks", "error": null}
+{"id": "train-04389", "outcome": "correct", "sql": "SELECT count(*) FROM Tasks", "error": null}
+{"id": "train-04390", "outcome": "correct", "sql": "SELECT COUNT(T1.task_id) AS task_count, T2.project_details FROM Tasks AS T1 INNER JOIN Projects AS T2 ON T1.project_id = T2.project_id GROUP BY T2.project_id", "error": null}
+{"id": "train-04391", "outcome": "wrong_result", "sql": "SELECT COUNT(task_id) FROM Tasks", "error": null}
+{"id": "train-04392", "outcome": "correct", "sql": "SELECT role_code FROM Staff_Roles", "error": null}
+{"id": "train-04393", "outcome": "sql_error", "sql": "SELECT T1.role_code FROM Project_Staff AS T1 INNER JOIN Tasks AS T2 ON T1.project_id = T2.project_id WHERE T2.date_from BETWEEN '2003-04-19 15:06:20' AND '2016-03-15 00:33:18'", "error": "no such column: T2.date_from"}
+{"id": "train-04394", "outcome": "sql_error", "sql": "SELECT outcome_description FROM Project_Outcomes", "error": "no such column: outcome_description"}
+{"id": "train-04395", "outcome": "correct", "sql": "SELECT T2.outcome_description FROM Project_Outcomes AS T1 INNER JOIN Research_Outcomes AS T2 ON T1.outcome_code = T2.outcome_code", "error": null}
+{"id": "train-04396", "outcome": "wrong_result", "sql": "SELECT role_code, COUNT(*) AS count FROM Project_Staff GROUP BY role_code ORDER BY count DESC LIMIT 1", "error": null}
+{"id": "train-04397", "outcome": "wrong_result", "sql": "SELECT role_code, COUNT(*) AS role_count FROM Project_Staff GROUP BY role_code ORDER BY role_count DESC LIMIT 1", "error": null}
+{"id": "train-04797", "outcome": "correct", "sql": "SELECT count(*) FROM aircraft", "error": null}
+{"id": "train-04798", "outcome": "correct", "sql": "SELECT count(*) FROM aircraft", "error": null}
+{"id": "train-04799", "outcome": "correct", "sql": "SELECT description FROM aircraft", "error": null}
+{"id": "train-04800", "outcome": "correct", "sql": "SELECT Description FROM aircraft", "error": null}
+{"id": "train-04801", "outcome": "correct", "sql": "SELECT AVG(International_Passengers) FROM airport", "error": null}
+{"id": "train-04802", "outcome": "correct", "sql": "SELECT AVG(International_Passengers) FROM airport", "error": null}
+{"id": "train-04803", "outcome": "correct", "sql": "SELECT International_Passengers, Domestic_Passengers FROM airport WHERE Airport_Name = 'London Heathrow'", "error": null}
+{"id": "train-04804", "outcome": "correct", "sql": "SELECT International_Passengers, Domestic_Passengers FROM airport WHERE Airport_Name = 'London Heathrow'", "error": null}
+{"id": "train-04805", "outcome": "correct", "sql": "SELECT SUM(Domestic_Passengers) FROM airport WHERE Airport_Name LIKE \"%London%\"", "error": null}
+{"id": "train-04806", "outcome": "wrong_result", "sql": "SELECT SUM(Domestic_Passengers) FROM airport WHERE Airport_Name = 'London'", "error": null}
+{"id": "train-04807", "outcome": "sql_error", "sql": "SELECT max(T2.Transit_Passengers) ,  min(T2.Transit_Passengers) FROM airport AS T1 JOIN airport_aircraft AS T2 ON T1.Airport_ID  =  T2.Airport_ID", "error": "no such column: T2.Transit_Passengers"}
+{"id": "train-04808", "outcome": "sql_error", "sql": "SELECT max(T2.Transit_Passengers) ,  min(T2.Transit_Passengers) FROM airport AS T1 JOIN airport_aircraft AS T2 ON T1.Airport_ID  =  T2.Airport_ID", "error": "no such column: T2.Transit_Passengers"}
+{"id": "train-04809", "outcome": "correct", "sql": "SELECT Name FROM pilot WHERE Age >= 25", "error": null}
+{"id": "train-04810", "outcome": "correct", "sql": "SELECT Name FROM pilot WHERE Age >= 25", "error": null}
+{"id": "train-04811", "outcome": "correct", "sql": "SELECT Name FROM pilot ORDER BY Name ASC", "error": null}
+{"id": "train-04812", "outcome": "correct", "sql": "SELECT Name FROM pilot ORDER BY Name ASC", "error": null}
+{"id": "train-04813", "outcome": "correct", "sql": "SELECT Name FROM pilot WHERE Age <= 30 ORDER BY Name DESC", "error": null}
+{"id": "train-04814", "outcome": "correct", "sql": "SELECT Name FROM pilot WHERE Age <= 30 ORDER BY Name DESC", "error": null}
+{"id": "train-04815", "outcome": "correct", "sql": "SELECT Aircraft FROM aircraft WHERE Aircraft_ID IN (SELECT Aircraft_ID FROM airport_aircraft WHERE Airport_ID = (SELECT Airport_ID FROM airport WHERE Airport_Name = 'London Gatwick'))", "error": null}
+{"id": "train-04816", "outcome": "correct", "sql": "SELECT Aircraft FROM aircraft WHERE Aircraft_ID IN (SELECT Aircraft_ID FROM airport_aircraft WHERE Airport_ID = (SELECT Airport_ID FROM airport WHERE Airport_Name = 'London Gatwick'))", "error": null}
+{"id": "train-04817", "outcome": "correct", "sql": "SELECT T1.Aircraft, T1.Description FROM aircraft AS T1 INNER JOIN airport_aircraft AS T2 ON T1.Aircraft_ID = T2.Aircraft_ID INNER JOIN airport AS T3 ON T2.Airport_ID = T3.Airport_ID WHERE T3.Total_Passengers > 10000000", "error": null}
+{"id": "train-04818", "outcome": "correct", "sql": "SELECT T1.Aircraft, T1.Description FROM aircraft AS T1 INNER JOIN airport_aircraft AS T2 ON T1.Aircraft_ID = T2.Aircraft_ID INNER JOIN airport AS T3 ON T2.Airport_ID = T3.Airport_ID WHERE T3.Total_Passengers > 10000000", "error": null}
+{"id": "train-04819", "outcome": "sql_error", "sql": "SELECT AVG(T2.Total_Passengers) FROM airport AS T1 INNER JOIN airport_aircraft AS T2 ON T1.Airport_ID = T2.Airport_ID WHERE T2.Aircraft_ID = (SELECT Aircraft_ID FROM aircraft WHERE Aircraft = 'Robinson R-22')", "error": "no such column: T2.Total_Passengers"}
+{"id": "train-04820", "outcome": "sql_error", "sql": "SELECT AVG(T2.Total_Passengers) FROM airport AS T1 INNER JOIN airport_aircraft AS T2 ON T1.Airport_ID = T2.Airport_ID WHERE T2.Aircraft_ID = (SELECT Aircraft_ID FROM aircraft WHERE Aircraft = 'Robinson R-22')", "error": "no such column: T2.Total_Passengers"}
+{"id": "train-04821", "outcome": "sql_error", "sql": "SELECT T2.Location, T1.Winning_Aircraft FROM match AS T1 INNER JOIN airport AS T2 ON T1.Winning_Aircraft = T2.Aircraft_ID", "error": "no such column: T2.Location"}
+{"id": "train-04822", "outcome": "sql_error", "sql": "SELECT T2.Location, T2.Aircraft FROM match AS T1 INNER JOIN aircraft AS T2 ON T1.Winning_Aircraft = T2.Aircraft_ID", "error": "no such column: T2.Location"}
+{"id": "train-04823", "outcome": "sql_error", "sql": "SELECT Aircraft FROM match GROUP BY Winning_Aircraft ORDER BY COUNT(*) DESC LIMIT 1", "error": "no such column: Aircraft"}
+{"id": "train-04824", "outcome": "sql_error", "sql": "SELECT Aircraft FROM match GROUP BY Winning_Aircraft ORDER BY COUNT(*) DESC LIMIT 1", "error": "no such column: Aircraft"}
+{"id": "train-04825", "outcome": "correct", "sql": "SELECT T2.Aircraft, COUNT(T1.Winning_Aircraft) FROM match AS T1 INNER JOIN aircraft AS T2 ON T1.Winning_Aircraft = T2.Aircraft_ID GROUP BY T2.Aircraft", "error": null}
+{"id": "train-04826", "outcome": "correct", "sql": "SELECT T2.Aircraft, COUNT(T1.Winning_Aircraft) FROM match AS T1 INNER JOIN aircraft AS T2 ON T1.Winning_Aircraft = T2.Aircraft_ID GROUP BY T2.Aircraft", "error": null}
+{"id": "train-04827", "outcome": "correct", "sql": "SELECT Name FROM pilot ORDER BY Age DESC", "error": null}
+{"id": "train-04828", "outcome": "correct", "sql": "SELECT Name FROM pilot ORDER BY Age DESC", "error": null}
+{"id": "train-04829", "outcome": "correct", "sql": "SELECT T1.Aircraft FROM aircraft AS T1 JOIN match AS T2 ON T1.Aircraft_ID = T2.Winning_Aircraft GROUP BY T1.Aircraft_ID HAVING COUNT(*) >= 2", "error": null}
+{"id": "train-04830", "outcome": "correct", "sql": "SELECT Aircraft FROM aircraft WHERE Aircraft_ID IN (SELECT Winning_Aircraft FROM match GROUP BY Winning_Aircraft HAVING COUNT(*) >= 2)", "error": null}
+{"id": "train-04831", "outcome": "correct", "sql": "SELECT Aircraft FROM aircraft WHERE Aircraft_ID NOT IN (SELECT Winning_Aircraft FROM match)", "error": null}
+{"id": "train-04832", "outcome": "correct", "sql": "SELECT Aircraft FROM aircraft WHERE Aircraft_ID NOT IN (SELECT Winning_Aircraft FROM match)", "error": null}
+{"id": "train-04833", "outcome": "sql_error", "sql": "SELECT DISTINCT T1.Aircraft FROM airport AS T1 INNER JOIN airport_aircraft AS T2 ON T1.Airport_ID = T2.Airport_ID INNER JOIN aircraft AS T3 ON T2.Aircraft_ID = T3.Aircraft_ID WHERE T1.Airport_Name = 'London Heathrow' INTERSECT SELECT DISTINCT T1.Aircraft FROM airport AS T1 INNER JOIN airport_aircraft AS T2 ON T1.Airport_ID = T2.Airport_ID INNER JOIN aircraft AS T3 ON T2.Aircraft_ID = T3.Aircraft_ID WHERE T1.Airport_Name = 'London Gatwick'", "error": "no such column: T1.Aircraft"}
+{"id": "train-04834", "outcome": "sql_error", "sql": "SELECT Aircraft FROM airport_aircraft WHERE Airport_ID IN (SELECT Airport_ID FROM airport WHERE Airport_Name = 'London Heathrow') INTERSECT SELECT Aircraft FROM airport_aircraft WHERE Airport_ID IN (SELECT Airport_ID FROM airport WHERE Airport_Name = 'Gatwick')", "error": "no such column: Aircraft"}
+{"id": "train-04835", "outcome": "wrong_result", "sql": "SELECT Airport_Name FROM airport WHERE International_Passengers = (SELECT MAX(International_Passengers) FROM airport)", "error": null}
+{"id": "train-04836", "outcome": "wrong_result", "sql": "SELECT Airport_Name FROM airport WHERE International_Passengers = (SELECT MAX(International_Passengers) FROM airport)", "error": null}
+{"id": "train-04837", "outcome": "correct", "sql": "SELECT T1.Name, T1.Age FROM pilot AS T1 JOIN match AS T2 ON T1.Pilot_Id = T2.Winning_Pilot WHERE T1.Age < 30 GROUP BY T1.Pilot_Id ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-04838", "outcome": "correct", "sql": "SELECT T1.Name, T1.Age FROM pilot AS T1 JOIN match AS T2 ON T1.Pilot_Id = T2.Winning_Pilot WHERE T1.Age < 30 GROUP BY T1.Pilot_Id ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-04839", "outcome": "wrong_result", "sql": "SELECT Name, Age FROM pilot WHERE Pilot_Id = (SELECT Winning_Pilot FROM match ORDER BY Age ASC LIMIT 1)", "error": null}
+{"id": "train-04840", "outcome": "correct", "sql": "SELECT T1.Age, T1.Name FROM pilot AS T1 INNER JOIN match AS T2 ON T1.Pilot_Id = T2.Winning_Pilot ORDER BY T1.Age ASC LIMIT 1", "error": null}
+{"id": "train-04841", "outcome": "correct", "sql": "SELECT Name FROM pilot WHERE Pilot_Id NOT IN (SELECT Winning_Pilot FROM match WHERE Country = 'Australia')", "error": null}
+{"id": "train-04842", "outcome": "correct", "sql": "SELECT Name FROM pilot WHERE Pilot_Id NOT IN (SELECT Winning_Pilot FROM match WHERE Country = 'Australia')", "error": null}
+{"id": "train-05814", "outcome": "correct", "sql": "SELECT count(*) FROM submission", "error": null}
+{"id": "train-05815", "outcome": "correct", "sql": "SELECT count(*) FROM submission", "error": null}
+{"id": "train-05816", "outcome": "correct", "sql": "SELECT Author FROM submission ORDER BY Scores ASC", "error": null}
+{"id": "train-05817", "outcome": "correct", "sql": "SELECT Author FROM submission ORDER BY Scores ASC", "error": null}
+{"id": "train-05818", "outcome": "correct", "sql": "SELECT Author, College FROM submission", "error": null}
+{"id": "train-05819", "outcome": "correct", "sql": "SELECT Author, College FROM submission", "error": null}
+{"id": "train-05820", "outcome": "correct", "sql": "SELECT DISTINCT Author FROM submission WHERE College = 'Florida' OR College = 'Temple'", "error": null}
+{"id": "train-05821", "outcome": "sql_error", "sql": "SELECT DISTINCT T1.Author FROM submission AS T1 INNER JOIN college AS T2 ON T1.College = T2.College WHERE T2.College IN ('Florida', 'Temple')", "error": "no such table: college"}
+{"id": "train-05822", "outcome": "correct", "sql": "SELECT avg(scores) FROM submission", "error": null}
+{"id": "train-05823", "outcome": "correct", "sql": "SELECT avg(scores) FROM submission", "error": null}
+{"id": "train-05824", "outcome": "correct", "sql": "SELECT Author FROM submission ORDER BY Scores DESC LIMIT 1", "error": null}
+{"id": "train-05825", "outcome": "correct", "sql": "SELECT Author FROM submission ORDER BY Scores DESC LIMIT 1", "error": null}
+{"id": "train-05826", "outcome": "correct", "sql": "SELECT college ,  count(*) FROM submission GROUP BY college", "error": null}
+{"id": "train-05827", "outcome": "correct", "sql": "SELECT college, COUNT(*) FROM submission GROUP BY college", "error": null}
+{"id": "train-05828", "outcome": "correct", "sql": "SELECT college FROM submission GROUP BY college ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "train-05829", "outcome": "correct", "sql": "SELECT college FROM submission GROUP BY college ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "train-05830", "outcome": "correct", "sql": "SELECT DISTINCT college FROM submission WHERE scores > 90 INTERSECT SELECT DISTINCT college FROM submission WHERE scores < 80", "error": null}
+{"id": "train-05831", "outcome": "correct", "sql": "SELECT DISTINCT college FROM submission WHERE scores > 90 INTERSECT SELECT DISTINCT college FROM submission WHERE scores < 80", "error": null}
+{"id": "train-05832", "outcome": "correct", "sql": "SELECT T1.Author, T2.Result FROM submission AS T1 INNER JOIN Acceptance AS T2 ON T1.Submission_ID = T2.Submission_ID", "error": null}
+{"id": "train-05833", "outcome": "correct", "sql": "SELECT T1.Author, T2.Result FROM submission AS T1 INNER JOIN Acceptance AS T2 ON T1.Submission_ID = T2.Submission_ID", "error": null}
+{"id": "train-05834", "outcome": "sql_error", "sql": "SELECT Result FROM Acceptance ORDER BY Scores DESC LIMIT 1", "error": "no such column: Scores"}
+{"id": "train-05835", "outcome": "sql_error", "sql": "SELECT T2.Author FROM submission AS T1 INNER JOIN Acceptance AS T2 ON T1.Submission_ID = T2.Submission_ID ORDER BY T1.Scores DESC LIMIT 1", "error": "no such column: T2.Author"}
+{"id": "train-05836", "outcome": "wrong_result", "sql": "SELECT Author, COUNT(*) FROM submission GROUP BY Author", "error": null}
+{"id": "train-05837", "outcome": "correct", "sql": "SELECT T1.Author, COUNT(T1.Submission_ID) FROM submission AS T1 INNER JOIN Acceptance AS T2 ON T1.Submission_ID = T2.Submission_ID GROUP BY T1.Author", "error": null}
+{"id": "train-05838", "outcome": "correct", "sql": "SELECT DISTINCT T1.Author FROM submission AS T1 JOIN Acceptance AS T2 ON T1.Submission_ID = T2.Submission_ID GROUP BY T1.Author HAVING COUNT(DISTINCT T2.Workshop_ID) > 1", "error": null}
+{"id": "train-05839", "outcome": "wrong_result", "sql": "SELECT Author FROM submission GROUP BY Author HAVING count(*)  >  1", "error": null}
+{"id": "train-05840", "outcome": "correct", "sql": "SELECT Date, Venue FROM workshop ORDER BY Venue ASC", "error": null}
+{"id": "train-05841", "outcome": "correct", "sql": "SELECT Date, Venue FROM workshop ORDER BY Venue ASC", "error": null}
+{"id": "train-05842", "outcome": "correct", "sql": "SELECT Author FROM submission WHERE Submission_ID NOT IN (SELECT Submission_ID FROM Acceptance)", "error": null}
+{"id": "train-05843", "outcome": "correct", "sql": "SELECT Author FROM submission WHERE Submission_ID NOT IN (SELECT Submission_ID FROM Acceptance)", "error": null}
+{"id": "train-06220", "outcome": "correct", "sql": "SELECT count(DISTINCT rank) FROM captain", "error": null}
+{"id": "train-06221", "outcome": "correct", "sql": "SELECT count(DISTINCT rank) FROM captain", "error": null}
+{"id": "train-06222", "outcome": "correct", "sql": "SELECT Rank, COUNT(*) FROM captain GROUP BY Rank", "error": null}
+{"id": "train-06223", "outcome": "correct", "sql": "SELECT Rank, COUNT(*) FROM captain GROUP BY Rank", "error": null}
+{"id": "train-06224", "outcome": "correct", "sql": "SELECT rank, COUNT(*) FROM captain WHERE age < 50 GROUP BY rank", "error": null}
+{"id": "train-06225", "outcome": "correct", "sql": "SELECT rank, COUNT(*) FROM captain WHERE age < 50 GROUP BY rank", "error": null}
+{"id": "train-06226", "outcome": "wrong_result", "sql": "SELECT Name FROM captain ORDER BY age ASC", "error": null}
+{"id": "train-06227", "outcome": "correct", "sql": "SELECT Name FROM captain ORDER BY age DESC", "error": null}
+{"id": "train-06228", "outcome": "correct", "sql": "SELECT Name, Class, Rank FROM captain", "error": null}
+{"id": "train-06229", "outcome": "correct", "sql": "SELECT Name, Class, Rank FROM captain", "error": null}
+{"id": "train-06230", "outcome": "correct", "sql": "SELECT Rank FROM captain GROUP BY Rank ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-06231", "outcome": "wrong_result", "sql": "SELECT Rank FROM captain GROUP BY Rank ORDER BY count(*) ASC LIMIT 1", "error": null}
+{"id": "train-06232", "outcome": "correct", "sql": "SELECT Class FROM captain GROUP BY Class HAVING count(*)  >  2", "error": null}
+{"id": "train-06233", "outcome": "correct", "sql": "SELECT Class FROM captain GROUP BY Class HAVING count(*)  >  2", "error": null}
+{"id": "train-06234", "outcome": "correct", "sql": "SELECT Name FROM captain WHERE Rank = 'Midshipman' OR Rank = 'Lieutenant'", "error": null}
+{"id": "train-06235", "outcome": "correct", "sql": "SELECT Name FROM captain WHERE Rank = 'Midshipman' OR Rank = 'Lieutenant'", "error": null}
+{"id": "train-06236", "outcome": "correct", "sql": "SELECT Class, AVG(Age) AS Average_Age, MIN(Age) AS Minimum_Age\nFROM captain\nGROUP BY Class", "error": null}
+{"id": "train-06237", "outcome": "correct", "sql": "SELECT Class, AVG(age) AS Average_Age, MIN(age) AS Minimum_Age\nFROM captain\nGROUP BY Class", "error": null}
+{"id": "train-06238", "outcome": "wrong_result", "sql": "SELECT Rank FROM captain WHERE Ship_ID IN (SELECT Ship_ID FROM Ship WHERE Class IN ('Cutter', 'Armed Schooner'))", "error": null}
+{"id": "train-06239", "outcome": "wrong_result", "sql": "SELECT DISTINCT T1.Rank FROM captain AS T1 INNER JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T2.Class = 'Cutter' INTERSECT SELECT DISTINCT T1.Rank FROM captain AS T1 INNER JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T2.Class = 'Armed Schooner'", "error": null}
+{"id": "train-06240", "outcome": "wrong_result", "sql": "SELECT Rank FROM captain WHERE Captain_ID NOT IN (SELECT Captain_ID FROM captain WHERE Ship_ID IN (SELECT Ship_ID FROM Ship WHERE Class = 'Third-rate ship of the line'))", "error": null}
+{"id": "train-06241", "outcome": "wrong_result", "sql": "SELECT DISTINCT T1.Rank FROM captain AS T1 JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T2.Class = 'Third-rate ship of the line'", "error": null}
+{"id": "train-06242", "outcome": "correct", "sql": "SELECT Name FROM captain ORDER BY age ASC LIMIT 1", "error": null}
+{"id": "train-06243", "outcome": "correct", "sql": "SELECT Name FROM captain ORDER BY age ASC LIMIT 1", "error": null}
+{"id": "train-06244", "outcome": "correct", "sql": "SELECT count(*) FROM ship", "error": null}
+{"id": "train-06245", "outcome": "correct", "sql": "SELECT count(*) FROM ship", "error": null}
+{"id": "train-06246", "outcome": "sql_error", "sql": "SELECT T2.Name, T2.Type, T2.Flag FROM Ship AS T1 INNER JOIN Captain AS T2 ON T1.Ship_ID = T2.Ship_ID ORDER BY T1.Built_Year DESC LIMIT 1", "error": "no such column: T2.Type"}
+{"id": "train-06247", "outcome": "sql_error", "sql": "SELECT T2.Name, T2.Type, T2.Flag FROM Ship AS T1 INNER JOIN Captain AS T2 ON T1.Ship_ID = T2.Ship_ID ORDER BY T1.Built_Year DESC LIMIT 1", "error": "no such column: T2.Type"}
+{"id": "train-06248", "outcome": "correct", "sql": "SELECT flag ,  count(*) FROM ship GROUP BY flag", "error": null}
+{"id": "train-06249", "outcome": "correct", "sql": "SELECT flag, COUNT(*) FROM ship GROUP BY flag", "error": null}
+{"id": "train-06250", "outcome": "correct", "sql": "SELECT Flag FROM Ship GROUP BY Flag ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-06251", "outcome": "correct", "sql": "SELECT Flag FROM Ship GROUP BY Flag ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-06252", "outcome": "correct", "sql": "SELECT Name FROM Ship ORDER BY Built_Year, Class", "error": null}
+{"id": "train-06253", "outcome": "wrong_result", "sql": "SELECT Name, Built_Year, Class FROM Ship ORDER BY Built_Year, Class", "error": null}
+{"id": "train-06254", "outcome": "sql_error", "sql": "SELECT T2.Type FROM Ship AS T1 INNER JOIN Captain AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T1.Flag = 'Panama' INTERSECT SELECT T2.Type FROM Ship AS T1 INNER JOIN Captain AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T1.Flag = 'Malta'", "error": "no such column: T2.Type"}
+{"id": "train-06255", "outcome": "wrong_result", "sql": "SELECT DISTINCT T1.Type FROM Ship AS T1 INNER JOIN Captain AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T1.Flag = 'Panama' INTERSECT SELECT DISTINCT T1.Type FROM Ship AS T1 INNER JOIN Captain AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T1.Flag = 'Malta'", "error": null}
+{"id": "train-06256", "outcome": "correct", "sql": "SELECT Built_Year FROM Ship GROUP BY Built_Year ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-06257", "outcome": "correct", "sql": "SELECT Built_Year FROM Ship GROUP BY Built_Year ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-06258", "outcome": "correct", "sql": "SELECT T2.Name FROM captain AS T1 JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID GROUP BY T2.Name HAVING COUNT(*) > 1", "error": null}
+{"id": "train-06259", "outcome": "correct", "sql": "SELECT T2.Name FROM captain AS T1 JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID GROUP BY T2.Name HAVING COUNT(*) > 1", "error": null}
+{"id": "train-06260", "outcome": "correct", "sql": "SELECT Name, Class FROM Ship WHERE Ship_ID NOT IN (SELECT Ship_ID FROM captain)", "error": null}
+{"id": "train-06261", "outcome": "correct", "sql": "SELECT Name, Class FROM Ship WHERE Ship_ID NOT IN (SELECT Ship_ID FROM captain)", "error": null}
+{"id": "train-06262", "outcome": "correct", "sql": "SELECT T2.Name FROM captain AS T1 INNER JOIN Ship AS T2 ON T1.Ship_ID = T2.Ship_ID ORDER BY T1.age ASC LIMIT 1", "error": null}
+{"id": "train-06263", "outcome": "correct", "sql": "SELECT T2.Name FROM captain AS T1 INNER JOIN Ship AS T2 ON T1.Ship_ID = T2.Ship_ID ORDER BY T1.age ASC LIMIT 1", "error": null}
+{"id": "train-06264", "outcome": "sql_error", "sql": "SELECT T2.Name, T2.Flag FROM Ship AS T1 JOIN Captain AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T2.Rank != 'Midshipman'", "error": "no such column: T2.Flag"}
+{"id": "train-06265", "outcome": "sql_error", "sql": "SELECT T2.Name, T2.Flag FROM Ship AS T1 JOIN Captain AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T2.Rank != 'Midshipman'", "error": "no such column: T2.Flag"}
+{"id": "train-06266", "outcome": "correct", "sql": "SELECT T2.Name FROM Captain AS T1 INNER JOIN Ship AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T1.Rank = 'Midshipman' INTERSECT SELECT T2.Name FROM Captain AS T1 INNER JOIN Ship AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T1.Rank = 'Lieutenant'", "error": null}
+{"id": "train-06267", "outcome": "correct", "sql": "SELECT T2.Name FROM captain AS T1 INNER JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T1.Rank = 'Midshipman' INTERSECT SELECT T2.Name FROM captain AS T1 INNER JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T1.Rank = 'Lieutenant'", "error": null}
+{"id": "train-06599", "outcome": "wrong_result", "sql": "SELECT count(*) FROM train_station", "error": null}
+{"id": "train-06600", "outcome": "correct", "sql": "SELECT Name, Location, Number_of_Platforms FROM station", "error": null}
+{"id": "train-06601", "outcome": "wrong_result", "sql": "SELECT LOCATION FROM station", "error": null}
+{"id": "train-06602", "outcome": "correct", "sql": "SELECT T1.Name, T1.Total_Passengers FROM station AS T1 WHERE T1.Location != 'London'", "error": null}
+{"id": "train-06603", "outcome": "correct", "sql": "SELECT T1.Name, T1.Main_Services FROM station AS T1 JOIN train_station AS T2 ON T1.Station_ID = T2.Station_ID JOIN train AS T3 ON T2.Train_ID = T3.Train_ID GROUP BY T1.Station_ID ORDER BY SUM(T1.Total_Passengers) DESC LIMIT 3", "error": null}
+{"id": "train-06604", "outcome": "correct", "sql": "SELECT AVG(Total_Passengers) ,  MAX(Total_Passengers) FROM station WHERE Location = 'London' OR Location = 'Glasgow'", "error": null}
+{"id": "train-06605", "outcome": "wrong_result", "sql": "SELECT T1.Location, T1.Number_of_Platforms, SUM(T1.Total_Passengers) FROM station AS T1 JOIN train_station AS T2 ON T1.Station_ID = T2.Station_ID GROUP BY T1.Location", "error": null}
+{"id": "train-06606", "outcome": "correct", "sql": "SELECT LOCATION FROM station WHERE Number_of_Platforms >= 15 INTERSECT SELECT LOCATION FROM station WHERE Total_Passengers > 25", "error": null}
+{"id": "train-06607", "outcome": "wrong_result", "sql": "SELECT LOCATION FROM station WHERE Station_ID NOT IN (SELECT Station_ID FROM train_station WHERE Number_of_Platforms >= 15)", "error": null}
+{"id": "train-06608", "outcome": "correct", "sql": "SELECT LOCATION FROM station GROUP BY LOCATION ORDER BY count(*) DESC LIMIT 1", "error": null}
+{"id": "train-06609", "outcome": "correct", "sql": "SELECT T1.Name, T1.Time, T1.Service FROM train AS T1", "error": null}
+{"id": "train-06610", "outcome": "correct", "sql": "SELECT count(*) FROM train", "error": null}
+{"id": "train-06611", "outcome": "sql_error", "sql": "SELECT T1.Name, T2.Service FROM train AS T1 JOIN train_station AS T2 ON T1.Train_ID = T2.Train_ID ORDER BY T1.Time", "error": "no such column: T2.Service"}
+{"id": "train-06612", "outcome": "correct", "sql": "SELECT T1.Name, COUNT(T2.Train_ID) FROM station AS T1 JOIN train_station AS T2 ON T1.Station_ID = T2.Station_ID GROUP BY T1.Station_ID", "error": null}
+{"id": "train-06613", "outcome": "sql_error", "sql": "SELECT T1.Name AS Train_Name, T2.Name AS Station_Name\nFROM train AS T1\nJOIN train_station AS T2 ON T1.Train_ID = T2.Train_ID", "error": "no such column: T2.Name"}
+{"id": "train-06614", "outcome": "correct", "sql": "SELECT T1.Name, T1.Time FROM train AS T1 INNER JOIN train_station AS T2 ON T1.Train_ID = T2.Train_ID INNER JOIN station AS T3 ON T2.Station_ID = T3.Station_ID WHERE T3.Location = 'London' ORDER BY T1.Time DESC", "error": null}
+{"id": "train-06615", "outcome": "correct", "sql": "SELECT T1.Name FROM station AS T1 JOIN train_station AS T2 ON T1.Station_ID = T2.Station_ID GROUP BY T1.Station_ID ORDER BY COUNT(*) DESC LIMIT 1", "error": null}
+{"id": "train-06616", "outcome": "correct", "sql": "SELECT T1.Name FROM station AS T1 JOIN train_station AS T2 ON T1.Station_ID = T2.Station_ID JOIN train AS T3 ON T2.Train_ID = T3.Train_ID GROUP BY T1.Station_ID HAVING COUNT(T3.Train_ID) >= 2", "error": null}
+{"id": "train-06617", "outcome": "correct", "sql": "SELECT LOCATION FROM station GROUP BY LOCATION HAVING COUNT(*) = 1", "error": null}
+{"id": "train-06618", "outcome": "correct", "sql": "SELECT Name FROM station WHERE Station_ID NOT IN (SELECT Station_ID FROM train_station)", "error": null}
+{"id": "train-06619", "outcome": "correct", "sql": "SELECT DISTINCT T1.Name FROM station AS T1 INNER JOIN train_station AS T2 ON T1.Station_ID = T2.Station_ID INNER JOIN train AS T3 ON T2.Train_ID = T3.Train_ID WHERE T3.Name = 'Ananthapuri Express' INTERSECT SELECT DISTINCT T1.Name FROM station AS T1 INNER JOIN train_station AS T2 ON T1.Station_ID = T2.Station_ID INNER JOIN train AS T3 ON T2.Train_ID = T3.Train_ID WHERE T3.Name = 'Guruvayur Express'", "error": null}
+{"id": "train-06620", "outcome": "correct", "sql": "SELECT T1.Name FROM train AS T1 JOIN train_station AS T2 ON T1.Train_ID = T2.Train_ID JOIN station AS T3 ON T2.Station_ID = T3.Station_ID WHERE T3.Location != 'London'", "error": null}
+{"id": "train-06621", "outcome": "wrong_result", "sql": "SELECT T1.Name, T1.Location FROM station AS T1 INNER JOIN train_station AS T2 ON T1.Station_ID = T2.Station_ID ORDER BY T1.Annual_entry_exit, T1.Annual_interchanges", "error": null}

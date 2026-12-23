@@ -1,0 +1,56 @@
+{
+  "validation": {
+    "questions": 538,
+    "databases": 14,
+    "simple_accuracy": {
+      "value": 0.697,
+      "interval_95": [
+        0.5851,
+        0.7967
+      ]
+    },
+    "strong_accuracy": {
+      "value": 0.6636,
+      "interval_95": [
+        0.5702,
+        0.749
+      ]
+    },
+    "strong_minus_simple": {
+      "value": -0.0335,
+      "interval_95": [
+        -0.0752,
+        0.0095
+      ]
+    },
+    "only_strong_correct": 37,
+    "only_simple_correct": 55
+  },
+  "test": {
+    "questions": 1034,
+    "databases": 20,
+    "simple_accuracy": {
+      "value": 0.6518,
+      "interval_95": [
+        0.5725,
+        0.7372
+      ]
+    },
+    "strong_accuracy": {
+      "value": 0.6644,
+      "interval_95": [
+        0.5894,
+        0.746
+      ]
+    },
+    "strong_minus_simple": {
+      "value": 0.0126,
+      "interval_95": [
+        -0.0218,
+        0.0482
+      ]
+    },
+    "only_strong_correct": 87,
+    "only_simple_correct": 74
+  }
+}
