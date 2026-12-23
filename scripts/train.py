@@ -22,6 +22,7 @@ import peft  # noqa: E402
 import torch  # noqa: E402
 import transformers  # noqa: E402
 import trl  # noqa: E402
+import wandb  # noqa: E402
 from datasets import Dataset  # noqa: E402
 from peft import LoraConfig, prepare_model_for_kbit_training  # noqa: E402
 from transformers import AutoModelForCausalLM, BitsAndBytesConfig  # noqa: E402
@@ -93,17 +94,30 @@ def start_or_resume(folder: Path, settings: dict) -> Path | None:
     return last_checkpoint(folder)
 
 
-def report_to(folder: Path, rank: int) -> str:
-    """Use Weights & Biases if there is a key. A resumed run continues the same chart."""
+def start_charts(folder: Path, rank: int) -> str:
+    """Use Weights & Biases if there is a key. A resumed run continues the same chart.
+
+    Charts are optional: if the service refuses the run, keep the log in a local folder instead of
+    stopping. It can be uploaded later with `wandb sync`. The losses are also in training.json.
+    """
     if not os.environ.get("WANDB_API_KEY"):
         print("No WANDB_API_KEY, so nothing is sent to Weights & Biases.")
         return "none"
     id_file = folder / "wandb_id.txt"
     if not id_file.exists():
         id_file.write_text(f"rank{rank}-{secrets.token_hex(4)}")
-    os.environ["WANDB_RUN_ID"] = id_file.read_text()
-    os.environ["WANDB_RESUME"] = "allow"
-    os.environ.setdefault("WANDB_PROJECT", "text-to-sql-qlora")
+    options = {
+        "project": os.environ.get("WANDB_PROJECT", "text-to-sql-qlora"),
+        "id": id_file.read_text(),
+        "name": f"rank{rank}",
+        "dir": str(folder),
+    }
+    try:
+        wandb.init(resume="allow", **options)
+    except wandb.errors.Error as error:
+        print(f"Weights & Biases refused the run: {error}")
+        print(f"Training continues. The log is saved in {folder / 'wandb'}")
+        wandb.init(mode="offline", **options)
     return "wandb"
 
 
@@ -151,7 +165,7 @@ def main() -> None:
     config = SFTConfig(
         output_dir=str(folder),
         run_name=f"rank{args.rank}",
-        report_to=report_to(folder, args.rank),
+        report_to=start_charts(folder, args.rank),
         num_train_epochs=TRAINING["epochs"],
         per_device_train_batch_size=TRAINING["batch_size"],
         per_device_eval_batch_size=TRAINING["batch_size"],
