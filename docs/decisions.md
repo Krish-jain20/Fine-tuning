@@ -169,3 +169,25 @@ not pick the best checkpoint. **Cost:** other settings might score higher.
 A checkpoint is saved every 100 steps with the optimizer's state, and the same command continues from
 it. In a test with a tiny model, a run that was killed and resumed ended at the same validation loss
 as one that wasn't, to four decimals. The weights were very close but not identical.
+
+### Result: rank 16 fixes more than it breaks
+Validation scores from [`results/finetuned/comparison.json`](../results/finetuned/comparison.json),
+with 95% intervals. The test set has not been used.
+
+| Model | Correct on validation (538) | Gain from fine-tuning |
+|---|---|---|
+| Untrained, simple prompt | 69.7% | +9.9 points (4.6 to 13.8) |
+| Untrained, strong prompt | 66.4% | +13.2 points (8.8 to 17.7) |
+| **Fine-tuned, rank 16** | **79.6%** | |
+
+- **It beats both prompts**, and neither interval includes zero. Against the simple prompt it fixed 75
+  answers and broke 22.
+- **Most of the gain is fewer SQL errors:** 87 down to 28. Queries that run but return the wrong
+  result did not improve: 76 before, 82 after.
+- **There are signs of overfitting.** The validation loss was lowest at step 200 (0.165), rose to
+  0.234 at step 500 and ended at 0.184, while the training loss kept falling. That loss measures how
+  closely the wording matches, not whether the result is right, so we don't know yet if stopping
+  earlier would score better. We keep the settings fixed so that step 4 compares ranks fairly.
+
+Training took 114 minutes on one T4 and 5.9 GB of its memory
+([`training.json`](../results/finetuned/rank16/training.json)).
