@@ -1,0 +1,6877 @@
+{
+  "activity_1": {
+    "split": "train",
+    "sha256": "9e32fff45bbcf0d0f4304bf646d52c651063f3c128d974d72cb751d5cf105c83",
+    "schema": {
+      "Activity": [
+        "actid",
+        "activity_name"
+      ],
+      "Faculty": [
+        "FacID",
+        "Lname",
+        "Fname",
+        "Rank",
+        "Sex",
+        "Phone",
+        "Room",
+        "Building"
+      ],
+      "Faculty_Participates_in": [
+        "FacID",
+        "actid"
+      ],
+      "Participates_in": [
+        "stuid",
+        "actid"
+      ],
+      "Student": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ]
+    }
+  },
+  "aircraft": {
+    "split": "validation",
+    "sha256": "2b92973e99d8348a324e318fd4d62645ebe428e7346b51277e78385d1ad3b1ef",
+    "schema": {
+      "aircraft": [
+        "Aircraft_ID",
+        "Aircraft",
+        "Description",
+        "Max_Gross_Weight",
+        "Total_disk_area",
+        "Max_disk_Loading"
+      ],
+      "airport": [
+        "Airport_ID",
+        "Airport_Name",
+        "Total_Passengers",
+        "%_Change_2007",
+        "International_Passengers",
+        "Domestic_Passengers",
+        "Transit_Passengers",
+        "Aircraft_Movements",
+        "Freight_Metric_Tonnes"
+      ],
+      "airport_aircraft": [
+        "ID",
+        "Airport_ID",
+        "Aircraft_ID"
+      ],
+      "match": [
+        "Round",
+        "Location",
+        "Country",
+        "Date",
+        "Fastest_Qualifying",
+        "Winning_Pilot",
+        "Winning_Aircraft"
+      ],
+      "pilot": [
+        "Pilot_Id",
+        "Name",
+        "Age"
+      ]
+    }
+  },
+  "allergy_1": {
+    "split": "train",
+    "sha256": "d3ce73d649463526f6f6b04f457f40a778c8c192b8451cc2837437dc7a18a207",
+    "schema": {
+      "Allergy_Type": [
+        "Allergy",
+        "AllergyType"
+      ],
+      "Has_Allergy": [
+        "StuID",
+        "Allergy"
+      ],
+      "Student": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ]
+    }
+  },
+  "apartment_rentals": {
+    "split": "train",
+    "sha256": "42121c39f5132a9df8eea63ff01d4cdb446144e020079c073a58a949f9d40e34",
+    "schema": {
+      "Apartment_Bookings": [
+        "apt_booking_id",
+        "apt_id",
+        "guest_id",
+        "booking_status_code",
+        "booking_start_date",
+        "booking_end_date"
+      ],
+      "Apartment_Buildings": [
+        "building_id",
+        "building_short_name",
+        "building_full_name",
+        "building_description",
+        "building_address",
+        "building_manager",
+        "building_phone"
+      ],
+      "Apartment_Facilities": [
+        "apt_id",
+        "facility_code"
+      ],
+      "Apartments": [
+        "apt_id",
+        "building_id",
+        "apt_type_code",
+        "apt_number",
+        "bathroom_count",
+        "bedroom_count",
+        "room_count"
+      ],
+      "Guests": [
+        "guest_id",
+        "gender_code",
+        "guest_first_name",
+        "guest_last_name",
+        "date_of_birth"
+      ],
+      "View_Unit_Status": [
+        "apt_id",
+        "apt_booking_id",
+        "status_date",
+        "available_yn"
+      ]
+    }
+  },
+  "architecture": {
+    "split": "train",
+    "sha256": "ea405f3511d01a3f7d688fbec2b214b7fb82ed9f5795f424a0e1a655f704d406",
+    "schema": {
+      "architect": [
+        "id",
+        "name",
+        "nationality",
+        "gender"
+      ],
+      "bridge": [
+        "architect_id",
+        "id",
+        "name",
+        "location",
+        "length_meters",
+        "length_feet"
+      ],
+      "mill": [
+        "architect_id",
+        "id",
+        "location",
+        "name",
+        "type",
+        "built_year",
+        "notes"
+      ]
+    }
+  },
+  "assets_maintenance": {
+    "split": "train",
+    "sha256": "847af85ebcc94f6be06e06f5bd8a22500bd4e208a29a3e732eed13c72eda43c1",
+    "schema": {
+      "Asset_Parts": [
+        "asset_id",
+        "part_id"
+      ],
+      "Assets": [
+        "asset_id",
+        "maintenance_contract_id",
+        "supplier_company_id",
+        "asset_details",
+        "asset_make",
+        "asset_model",
+        "asset_acquired_date",
+        "asset_disposed_date",
+        "other_asset_details"
+      ],
+      "Engineer_Skills": [
+        "engineer_id",
+        "skill_id"
+      ],
+      "Engineer_Visits": [
+        "engineer_visit_id",
+        "contact_staff_id",
+        "engineer_id",
+        "fault_log_entry_id",
+        "fault_status",
+        "visit_start_datetime",
+        "visit_end_datetime",
+        "other_visit_details"
+      ],
+      "Fault_Log": [
+        "fault_log_entry_id",
+        "asset_id",
+        "recorded_by_staff_id",
+        "fault_log_entry_datetime",
+        "fault_description",
+        "other_fault_details"
+      ],
+      "Fault_Log_Parts": [
+        "fault_log_entry_id",
+        "part_fault_id",
+        "fault_status"
+      ],
+      "Maintenance_Contracts": [
+        "maintenance_contract_id",
+        "maintenance_contract_company_id",
+        "contract_start_date",
+        "contract_end_date",
+        "other_contract_details"
+      ],
+      "Maintenance_Engineers": [
+        "engineer_id",
+        "company_id",
+        "first_name",
+        "last_name",
+        "other_details"
+      ],
+      "Part_Faults": [
+        "part_fault_id",
+        "part_id",
+        "fault_short_name",
+        "fault_description",
+        "other_fault_details"
+      ],
+      "Parts": [
+        "part_id",
+        "part_name",
+        "chargeable_yn",
+        "chargeable_amount",
+        "other_part_details"
+      ],
+      "Skills": [
+        "skill_id",
+        "skill_code",
+        "skill_description"
+      ],
+      "Skills_Required_To_Fix": [
+        "part_fault_id",
+        "skill_id"
+      ],
+      "Staff": [
+        "staff_id",
+        "staff_name",
+        "gender",
+        "other_staff_details"
+      ],
+      "Third_Party_Companies": [
+        "company_id",
+        "company_type",
+        "company_name",
+        "company_address",
+        "other_company_details"
+      ]
+    }
+  },
+  "baseball_1": {
+    "split": "train",
+    "sha256": "cbeb49298ffc84465f7a27f3477fe73e05a2ced8d4c3c972d20d75c25820f29b",
+    "schema": {
+      "all_star": [
+        "player_id",
+        "year",
+        "game_num",
+        "game_id",
+        "team_id",
+        "league_id",
+        "gp",
+        "starting_pos"
+      ],
+      "appearances": [
+        "year",
+        "team_id",
+        "league_id",
+        "player_id",
+        "g_all",
+        "gs",
+        "g_batting",
+        "g_defense",
+        "g_p",
+        "g_c",
+        "g_1b",
+        "g_2b",
+        "g_3b",
+        "g_ss",
+        "g_lf",
+        "g_cf",
+        "g_rf",
+        "g_of",
+        "g_dh",
+        "g_ph",
+        "g_pr"
+      ],
+      "batting": [
+        "player_id",
+        "year",
+        "stint",
+        "team_id",
+        "league_id",
+        "g",
+        "ab",
+        "r",
+        "h",
+        "double",
+        "triple",
+        "hr",
+        "rbi",
+        "sb",
+        "cs",
+        "bb",
+        "so",
+        "ibb",
+        "hbp",
+        "sh",
+        "sf",
+        "g_idp"
+      ],
+      "batting_postseason": [
+        "year",
+        "round",
+        "player_id",
+        "team_id",
+        "league_id",
+        "g",
+        "ab",
+        "r",
+        "h",
+        "double",
+        "triple",
+        "hr",
+        "rbi",
+        "sb",
+        "cs",
+        "bb",
+        "so",
+        "ibb",
+        "hbp",
+        "sh",
+        "sf",
+        "g_idp"
+      ],
+      "college": [
+        "college_id",
+        "name_full",
+        "city",
+        "state",
+        "country"
+      ],
+      "fielding": [
+        "player_id",
+        "year",
+        "stint",
+        "team_id",
+        "league_id",
+        "pos",
+        "g",
+        "gs",
+        "inn_outs",
+        "po",
+        "a",
+        "e",
+        "dp",
+        "pb",
+        "wp",
+        "sb",
+        "cs",
+        "zr"
+      ],
+      "fielding_outfield": [
+        "player_id",
+        "year",
+        "stint",
+        "glf",
+        "gcf",
+        "grf"
+      ],
+      "fielding_postseason": [
+        "player_id",
+        "year",
+        "team_id",
+        "league_id",
+        "round",
+        "pos",
+        "g",
+        "gs",
+        "inn_outs",
+        "po",
+        "a",
+        "e",
+        "dp",
+        "tp",
+        "pb",
+        "sb",
+        "cs"
+      ],
+      "hall_of_fame": [
+        "player_id",
+        "yearid",
+        "votedby",
+        "ballots",
+        "needed",
+        "votes",
+        "inducted",
+        "category",
+        "needed_note"
+      ],
+      "home_game": [
+        "year",
+        "league_id",
+        "team_id",
+        "park_id",
+        "span_first",
+        "span_last",
+        "games",
+        "openings",
+        "attendance"
+      ],
+      "manager": [
+        "player_id",
+        "year",
+        "team_id",
+        "league_id",
+        "inseason",
+        "g",
+        "w",
+        "l",
+        "rank",
+        "plyr_mgr"
+      ],
+      "manager_award": [
+        "player_id",
+        "award_id",
+        "year",
+        "league_id",
+        "tie",
+        "notes"
+      ],
+      "manager_award_vote": [
+        "award_id",
+        "year",
+        "league_id",
+        "player_id",
+        "points_won",
+        "points_max",
+        "votes_first"
+      ],
+      "manager_half": [
+        "player_id",
+        "year",
+        "team_id",
+        "league_id",
+        "inseason",
+        "half",
+        "g",
+        "w",
+        "l",
+        "rank"
+      ],
+      "park": [
+        "park_id",
+        "park_name",
+        "park_alias",
+        "city",
+        "state",
+        "country"
+      ],
+      "pitching": [
+        "player_id",
+        "year",
+        "stint",
+        "team_id",
+        "league_id",
+        "w",
+        "l",
+        "g",
+        "gs",
+        "cg",
+        "sho",
+        "sv",
+        "ipouts",
+        "h",
+        "er",
+        "hr",
+        "bb",
+        "so",
+        "baopp",
+        "era",
+        "ibb",
+        "wp",
+        "hbp",
+        "bk",
+        "bfp",
+        "gf",
+        "r",
+        "sh",
+        "sf",
+        "g_idp"
+      ],
+      "pitching_postseason": [
+        "player_id",
+        "year",
+        "round",
+        "team_id",
+        "league_id",
+        "w",
+        "l",
+        "g",
+        "gs",
+        "cg",
+        "sho",
+        "sv",
+        "ipouts",
+        "h",
+        "er",
+        "hr",
+        "bb",
+        "so",
+        "baopp",
+        "era",
+        "ibb",
+        "wp",
+        "hbp",
+        "bk",
+        "bfp",
+        "gf",
+        "r",
+        "sh",
+        "sf",
+        "g_idp"
+      ],
+      "player": [
+        "player_id",
+        "birth_year",
+        "birth_month",
+        "birth_day",
+        "birth_country",
+        "birth_state",
+        "birth_city",
+        "death_year",
+        "death_month",
+        "death_day",
+        "death_country",
+        "death_state",
+        "death_city",
+        "name_first",
+        "name_last",
+        "name_given",
+        "weight",
+        "height",
+        "bats",
+        "throws",
+        "debut",
+        "final_game",
+        "retro_id",
+        "bbref_id"
+      ],
+      "player_award": [
+        "player_id",
+        "award_id",
+        "year",
+        "league_id",
+        "tie",
+        "notes"
+      ],
+      "player_award_vote": [
+        "award_id",
+        "year",
+        "league_id",
+        "player_id",
+        "points_won",
+        "points_max",
+        "votes_first"
+      ],
+      "player_college": [
+        "player_id",
+        "college_id",
+        "year"
+      ],
+      "postseason": [
+        "year",
+        "round",
+        "team_id_winner",
+        "league_id_winner",
+        "team_id_loser",
+        "league_id_loser",
+        "wins",
+        "losses",
+        "ties"
+      ],
+      "salary": [
+        "year",
+        "team_id",
+        "league_id",
+        "player_id",
+        "salary"
+      ],
+      "team": [
+        "year",
+        "league_id",
+        "team_id",
+        "franchise_id",
+        "div_id",
+        "rank",
+        "g",
+        "ghome",
+        "w",
+        "l",
+        "div_win",
+        "wc_win",
+        "lg_win",
+        "ws_win",
+        "r",
+        "ab",
+        "h",
+        "double",
+        "triple",
+        "hr",
+        "bb",
+        "so",
+        "sb",
+        "cs",
+        "hbp",
+        "sf",
+        "ra",
+        "er",
+        "era",
+        "cg",
+        "sho",
+        "sv",
+        "ipouts",
+        "ha",
+        "hra",
+        "bba",
+        "soa",
+        "e",
+        "dp",
+        "fp",
+        "name",
+        "park",
+        "attendance",
+        "bpf",
+        "ppf",
+        "team_id_br",
+        "team_id_lahman45",
+        "team_id_retro"
+      ],
+      "team_franchise": [
+        "franchise_id",
+        "franchise_name",
+        "active",
+        "na_assoc"
+      ],
+      "team_half": [
+        "year",
+        "league_id",
+        "team_id",
+        "half",
+        "div_id",
+        "div_win",
+        "rank",
+        "g",
+        "w",
+        "l"
+      ]
+    }
+  },
+  "battle_death": {
+    "split": "test",
+    "sha256": "12569f4493a9655639c4ea86ba4bd8a4ea6411e1b8ae0e1fdf3d6a995344265d",
+    "schema": {
+      "battle": [
+        "id",
+        "name",
+        "date",
+        "bulgarian_commander",
+        "latin_commander",
+        "result"
+      ],
+      "death": [
+        "caused_by_ship_id",
+        "id",
+        "note",
+        "killed",
+        "injured"
+      ],
+      "ship": [
+        "lost_in_battle",
+        "id",
+        "name",
+        "tonnage",
+        "ship_type",
+        "location",
+        "disposition_of_ship"
+      ]
+    }
+  },
+  "behavior_monitoring": {
+    "split": "train",
+    "sha256": "689af3fbf11164f50d02f4a75ff6c9a7fb419938de861a1c26477ae577c1443a",
+    "schema": {
+      "Addresses": [
+        "address_id",
+        "line_1",
+        "line_2",
+        "line_3",
+        "city",
+        "zip_postcode",
+        "state_province_county",
+        "country",
+        "other_address_details"
+      ],
+      "Assessment_Notes": [
+        "notes_id",
+        "student_id",
+        "teacher_id",
+        "date_of_notes",
+        "text_of_notes",
+        "other_details"
+      ],
+      "Behavior_Incident": [
+        "incident_id",
+        "incident_type_code",
+        "student_id",
+        "date_incident_start",
+        "date_incident_end",
+        "incident_summary",
+        "recommendations",
+        "other_details"
+      ],
+      "Detention": [
+        "detention_id",
+        "detention_type_code",
+        "teacher_id",
+        "datetime_detention_start",
+        "datetime_detention_end",
+        "detention_summary",
+        "other_details"
+      ],
+      "Ref_Address_Types": [
+        "address_type_code",
+        "address_type_description"
+      ],
+      "Ref_Detention_Type": [
+        "detention_type_code",
+        "detention_type_description"
+      ],
+      "Ref_Incident_Type": [
+        "incident_type_code",
+        "incident_type_description"
+      ],
+      "Student_Addresses": [
+        "student_id",
+        "address_id",
+        "date_address_from",
+        "date_address_to",
+        "monthly_rental",
+        "other_details"
+      ],
+      "Students": [
+        "student_id",
+        "address_id",
+        "first_name",
+        "middle_name",
+        "last_name",
+        "cell_mobile_number",
+        "email_address",
+        "date_first_rental",
+        "date_left_university",
+        "other_student_details"
+      ],
+      "Students_in_Detention": [
+        "student_id",
+        "detention_id",
+        "incident_id"
+      ],
+      "Teachers": [
+        "teacher_id",
+        "address_id",
+        "first_name",
+        "middle_name",
+        "last_name",
+        "gender",
+        "cell_mobile_number",
+        "email_address",
+        "other_details"
+      ]
+    }
+  },
+  "bike_1": {
+    "split": "train",
+    "sha256": "f5ae0e24e3a9d860a38ec6256828e3b9e37691c80931ef554adc202f8eb2950c",
+    "schema": {
+      "station": [
+        "id",
+        "name",
+        "lat",
+        "long",
+        "dock_count",
+        "city",
+        "installation_date"
+      ],
+      "status": [
+        "station_id",
+        "bikes_available",
+        "docks_available",
+        "time"
+      ],
+      "trip": [
+        "id",
+        "duration",
+        "start_date",
+        "start_station_name",
+        "start_station_id",
+        "end_date",
+        "end_station_name",
+        "end_station_id",
+        "bike_id",
+        "subscription_type",
+        "zip_code"
+      ],
+      "weather": [
+        "date",
+        "max_temperature_f",
+        "mean_temperature_f",
+        "min_temperature_f",
+        "max_dew_point_f",
+        "mean_dew_point_f",
+        "min_dew_point_f",
+        "max_humidity",
+        "mean_humidity",
+        "min_humidity",
+        "max_sea_level_pressure_inches",
+        "mean_sea_level_pressure_inches",
+        "min_sea_level_pressure_inches",
+        "max_visibility_miles",
+        "mean_visibility_miles",
+        "min_visibility_miles",
+        "max_wind_Speed_mph",
+        "mean_wind_speed_mph",
+        "max_gust_speed_mph",
+        "precipitation_inches",
+        "cloud_cover",
+        "events",
+        "wind_dir_degrees",
+        "zip_code"
+      ]
+    }
+  },
+  "body_builder": {
+    "split": "validation",
+    "sha256": "76221ea59be7c46e0712e308dd9f0527c63b71669186b2e97c23df78ab974108",
+    "schema": {
+      "body_builder": [
+        "Body_Builder_ID",
+        "People_ID",
+        "Snatch",
+        "Clean_Jerk",
+        "Total"
+      ],
+      "people": [
+        "People_ID",
+        "Name",
+        "Height",
+        "Weight",
+        "Birth_Date",
+        "Birth_Place"
+      ]
+    }
+  },
+  "book_2": {
+    "split": "train",
+    "sha256": "8b0bffbf8805809461b29573dc55782d810cc688af526e28088b299326d72407",
+    "schema": {
+      "book": [
+        "Book_ID",
+        "Title",
+        "Issues",
+        "Writer"
+      ],
+      "publication": [
+        "Publication_ID",
+        "Book_ID",
+        "Publisher",
+        "Publication_Date",
+        "Price"
+      ]
+    }
+  },
+  "browser_web": {
+    "split": "train",
+    "sha256": "ced1ee75f531e02adf66f387ced5997f416653adbcf519c037813aa69599f17a",
+    "schema": {
+      "Web_client_accelerator": [
+        "id",
+        "name",
+        "Operating_system",
+        "Client",
+        "Connection"
+      ],
+      "accelerator_compatible_browser": [
+        "accelerator_id",
+        "browser_id",
+        "compatible_since_year"
+      ],
+      "browser": [
+        "id",
+        "name",
+        "market_share"
+      ]
+    }
+  },
+  "candidate_poll": {
+    "split": "train",
+    "sha256": "7df58984f9d9796538716294ba0dda9f48a4a54907f03a3859285aa4b5cf8dc5",
+    "schema": {
+      "candidate": [
+        "Candidate_ID",
+        "People_ID",
+        "Poll_Source",
+        "Date",
+        "Support_rate",
+        "Consider_rate",
+        "Oppose_rate",
+        "Unsure_rate"
+      ],
+      "people": [
+        "People_ID",
+        "Sex",
+        "Name",
+        "Date_of_Birth",
+        "Height",
+        "Weight"
+      ]
+    }
+  },
+  "car_1": {
+    "split": "test",
+    "sha256": "9d851e396e02997a1de073ae982fe1e4b1769fdffce2fac6e325857a3a938709",
+    "schema": {
+      "car_makers": [
+        "Id",
+        "Maker",
+        "FullName",
+        "Country"
+      ],
+      "car_names": [
+        "MakeId",
+        "Model",
+        "Make"
+      ],
+      "cars_data": [
+        "Id",
+        "MPG",
+        "Cylinders",
+        "Edispl",
+        "Horsepower",
+        "Weight",
+        "Accelerate",
+        "Year"
+      ],
+      "continents": [
+        "ContId",
+        "Continent"
+      ],
+      "countries": [
+        "CountryId",
+        "CountryName",
+        "Continent"
+      ],
+      "model_list": [
+        "ModelId",
+        "Maker",
+        "Model"
+      ]
+    }
+  },
+  "chinook_1": {
+    "split": "train",
+    "sha256": "70b3eb8c3ffb5351eb7943e3bf05b693a5397c22d200ff022ef99e2ca18ab7b9",
+    "schema": {
+      "Album": [
+        "AlbumId",
+        "Title",
+        "ArtistId"
+      ],
+      "Artist": [
+        "ArtistId",
+        "Name"
+      ],
+      "Customer": [
+        "CustomerId",
+        "FirstName",
+        "LastName",
+        "Company",
+        "Address",
+        "City",
+        "State",
+        "Country",
+        "PostalCode",
+        "Phone",
+        "Fax",
+        "Email",
+        "SupportRepId"
+      ],
+      "Employee": [
+        "EmployeeId",
+        "LastName",
+        "FirstName",
+        "Title",
+        "ReportsTo",
+        "BirthDate",
+        "HireDate",
+        "Address",
+        "City",
+        "State",
+        "Country",
+        "PostalCode",
+        "Phone",
+        "Fax",
+        "Email"
+      ],
+      "Genre": [
+        "GenreId",
+        "Name"
+      ],
+      "Invoice": [
+        "InvoiceId",
+        "CustomerId",
+        "InvoiceDate",
+        "BillingAddress",
+        "BillingCity",
+        "BillingState",
+        "BillingCountry",
+        "BillingPostalCode",
+        "Total"
+      ],
+      "InvoiceLine": [
+        "InvoiceLineId",
+        "InvoiceId",
+        "TrackId",
+        "UnitPrice",
+        "Quantity"
+      ],
+      "MediaType": [
+        "MediaTypeId",
+        "Name"
+      ],
+      "Playlist": [
+        "PlaylistId",
+        "Name"
+      ],
+      "PlaylistTrack": [
+        "PlaylistId",
+        "TrackId"
+      ],
+      "Track": [
+        "TrackId",
+        "Name",
+        "AlbumId",
+        "MediaTypeId",
+        "GenreId",
+        "Composer",
+        "Milliseconds",
+        "Bytes",
+        "UnitPrice"
+      ]
+    }
+  },
+  "cinema": {
+    "split": "train",
+    "sha256": "9fbcc850e33d813a792417291ddfb1cebc4a31716621284ed28ef53df360a14e",
+    "schema": {
+      "cinema": [
+        "Cinema_ID",
+        "Name",
+        "Openning_year",
+        "Capacity",
+        "Location"
+      ],
+      "film": [
+        "Film_ID",
+        "Rank_in_series",
+        "Number_in_season",
+        "Title",
+        "Directed_by",
+        "Original_air_date",
+        "Production_code"
+      ],
+      "schedule": [
+        "Cinema_ID",
+        "Film_ID",
+        "Date",
+        "Show_times_per_day",
+        "Price"
+      ]
+    }
+  },
+  "city_record": {
+    "split": "train",
+    "sha256": "112ff582c4552d8b35a0a70205fb7d8562f18c6a231b86fe8ac19beebebc4d4b",
+    "schema": {
+      "city": [
+        "City_ID",
+        "City",
+        "Hanzi",
+        "Hanyu_Pinyin",
+        "Regional_Population",
+        "GDP"
+      ],
+      "hosting_city": [
+        "Year",
+        "Match_ID",
+        "Host_City"
+      ],
+      "match": [
+        "Match_ID",
+        "Date",
+        "Venue",
+        "Score",
+        "Result",
+        "Competition"
+      ],
+      "temperature": [
+        "City_ID",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    }
+  },
+  "climbing": {
+    "split": "validation",
+    "sha256": "f2d3893fc5e79943ffad120b59522358b90ef077a989fb40c7c5fbbe16bfccd9",
+    "schema": {
+      "climber": [
+        "Climber_ID",
+        "Name",
+        "Country",
+        "Time",
+        "Points",
+        "Mountain_ID"
+      ],
+      "mountain": [
+        "Mountain_ID",
+        "Name",
+        "Height",
+        "Prominence",
+        "Range",
+        "Country"
+      ]
+    }
+  },
+  "club_1": {
+    "split": "train",
+    "sha256": "8c2fc993225d6ed604f7cb95146e025e5d71777f9a997db6ab0d9ff77eb26748",
+    "schema": {
+      "Club": [
+        "ClubID",
+        "ClubName",
+        "ClubDesc",
+        "ClubLocation"
+      ],
+      "Member_of_club": [
+        "StuID",
+        "ClubID",
+        "Position"
+      ],
+      "Student": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ]
+    }
+  },
+  "coffee_shop": {
+    "split": "train",
+    "sha256": "a182a8a7f9b5df6da8b2976b42aca0a7db6c2b13300b13b398e568a5bf4a6b2e",
+    "schema": {
+      "happy_hour": [
+        "HH_ID",
+        "Shop_ID",
+        "Month",
+        "Num_of_shaff_in_charge"
+      ],
+      "happy_hour_member": [
+        "HH_ID",
+        "Member_ID",
+        "Total_amount"
+      ],
+      "member": [
+        "Member_ID",
+        "Name",
+        "Membership_card",
+        "Age",
+        "Time_of_purchase",
+        "Level_of_membership",
+        "Address"
+      ],
+      "shop": [
+        "Shop_ID",
+        "Address",
+        "Num_of_staff",
+        "Score",
+        "Open_Year"
+      ]
+    }
+  },
+  "college_1": {
+    "split": "train",
+    "sha256": "5bf3ee598b9f10b4d9bef9a2d390f1391bccbcb64986c88241fad24452695d18",
+    "schema": {
+      "CLASS": [
+        "CLASS_CODE",
+        "CRS_CODE",
+        "CLASS_SECTION",
+        "CLASS_TIME",
+        "CLASS_ROOM",
+        "PROF_NUM"
+      ],
+      "COURSE": [
+        "CRS_CODE",
+        "DEPT_CODE",
+        "CRS_DESCRIPTION",
+        "CRS_CREDIT"
+      ],
+      "DEPARTMENT": [
+        "DEPT_CODE",
+        "DEPT_NAME",
+        "SCHOOL_CODE",
+        "EMP_NUM",
+        "DEPT_ADDRESS",
+        "DEPT_EXTENSION"
+      ],
+      "EMPLOYEE": [
+        "EMP_NUM",
+        "EMP_LNAME",
+        "EMP_FNAME",
+        "EMP_INITIAL",
+        "EMP_JOBCODE",
+        "EMP_HIREDATE",
+        "EMP_DOB"
+      ],
+      "ENROLL": [
+        "CLASS_CODE",
+        "STU_NUM",
+        "ENROLL_GRADE"
+      ],
+      "PROFESSOR": [
+        "EMP_NUM",
+        "DEPT_CODE",
+        "PROF_OFFICE",
+        "PROF_EXTENSION",
+        "PROF_HIGH_DEGREE"
+      ],
+      "STUDENT": [
+        "STU_NUM",
+        "STU_LNAME",
+        "STU_FNAME",
+        "STU_INIT",
+        "STU_DOB",
+        "STU_HRS",
+        "STU_CLASS",
+        "STU_GPA",
+        "STU_TRANSFER",
+        "DEPT_CODE",
+        "STU_PHONE",
+        "PROF_NUM"
+      ]
+    }
+  },
+  "college_2": {
+    "split": "train",
+    "sha256": "cb729920ad0b7f06d38a12f6f678307964acc7d3417af83d98c519c65c90d386",
+    "schema": {
+      "advisor": [
+        "s_ID",
+        "i_ID"
+      ],
+      "classroom": [
+        "building",
+        "room_number",
+        "capacity"
+      ],
+      "course": [
+        "course_id",
+        "title",
+        "dept_name",
+        "credits"
+      ],
+      "department": [
+        "dept_name",
+        "building",
+        "budget"
+      ],
+      "instructor": [
+        "ID",
+        "name",
+        "dept_name",
+        "salary"
+      ],
+      "prereq": [
+        "course_id",
+        "prereq_id"
+      ],
+      "section": [
+        "course_id",
+        "sec_id",
+        "semester",
+        "year",
+        "building",
+        "room_number",
+        "time_slot_id"
+      ],
+      "student": [
+        "ID",
+        "name",
+        "dept_name",
+        "tot_cred"
+      ],
+      "takes": [
+        "ID",
+        "course_id",
+        "sec_id",
+        "semester",
+        "year",
+        "grade"
+      ],
+      "teaches": [
+        "ID",
+        "course_id",
+        "sec_id",
+        "semester",
+        "year"
+      ],
+      "time_slot": [
+        "time_slot_id",
+        "day",
+        "start_hr",
+        "start_min",
+        "end_hr",
+        "end_min"
+      ]
+    }
+  },
+  "college_3": {
+    "split": "train",
+    "sha256": "9f47b8f927f27a63ba4aa35fcf6cc8360fd68bfd267e6cf05c04430f19cd773e",
+    "schema": {
+      "Course": [
+        "CID",
+        "CName",
+        "Credits",
+        "Instructor",
+        "Days",
+        "Hours",
+        "DNO"
+      ],
+      "Department": [
+        "DNO",
+        "Division",
+        "DName",
+        "Room",
+        "Building",
+        "DPhone"
+      ],
+      "Enrolled_in": [
+        "StuID",
+        "CID",
+        "Grade"
+      ],
+      "Faculty": [
+        "FacID",
+        "Lname",
+        "Fname",
+        "Rank",
+        "Sex",
+        "Phone",
+        "Room",
+        "Building"
+      ],
+      "Gradeconversion": [
+        "lettergrade",
+        "gradepoint"
+      ],
+      "Member_of": [
+        "FacID",
+        "DNO",
+        "Appt_Type"
+      ],
+      "Minor_in": [
+        "StuID",
+        "DNO"
+      ],
+      "Student": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ]
+    }
+  },
+  "company_1": {
+    "split": "train",
+    "sha256": "a58f492277a8b1bfa575746ac8b06dcbaed059c2a24ba6eb6090debc8b6c892f",
+    "schema": {
+      "department": [
+        "Dname",
+        "Dnumber",
+        "Mgr_ssn",
+        "Mgr_start_date"
+      ],
+      "dependent": [
+        "Essn",
+        "Dependent_name",
+        "Sex",
+        "Bdate",
+        "Relationship"
+      ],
+      "dept_locations": [
+        "Dnumber",
+        "Dlocation"
+      ],
+      "employee": [
+        "Fname",
+        "Minit",
+        "Lname",
+        "Ssn",
+        "Bdate",
+        "Address",
+        "Sex",
+        "Salary",
+        "Super_ssn",
+        "Dno"
+      ],
+      "project": [
+        "Pname",
+        "Pnumber",
+        "Plocation",
+        "Dnum"
+      ],
+      "works_on": [
+        "Essn",
+        "Pno",
+        "Hours"
+      ]
+    }
+  },
+  "company_employee": {
+    "split": "train",
+    "sha256": "86574c9edbecd80ded437d9439d6f81def0973816b1c8af8d007335e62565378",
+    "schema": {
+      "company": [
+        "Company_ID",
+        "Name",
+        "Headquarters",
+        "Industry",
+        "Sales_in_Billion",
+        "Profits_in_Billion",
+        "Assets_in_Billion",
+        "Market_Value_in_Billion"
+      ],
+      "employment": [
+        "Company_ID",
+        "People_ID",
+        "Year_working"
+      ],
+      "people": [
+        "People_ID",
+        "Age",
+        "Name",
+        "Nationality",
+        "Graduation_College"
+      ]
+    }
+  },
+  "company_office": {
+    "split": "train",
+    "sha256": "4514dd10d9257ccaa08acff4d272595b6d92819575c736393f89e72f956c9915",
+    "schema": {
+      "Companies": [
+        "id",
+        "name",
+        "Headquarters",
+        "Industry",
+        "Sales_billion",
+        "Profits_billion",
+        "Assets_billion",
+        "Market_Value_billion"
+      ],
+      "Office_locations": [
+        "building_id",
+        "company_id",
+        "move_in_year"
+      ],
+      "buildings": [
+        "id",
+        "name",
+        "City",
+        "Height",
+        "Stories",
+        "Status"
+      ]
+    }
+  },
+  "concert_singer": {
+    "split": "test",
+    "sha256": "4fa1ba5ab4577e895271088b1dc44aa94be88e25a54293317a67584112ef059d",
+    "schema": {
+      "concert": [
+        "concert_ID",
+        "concert_Name",
+        "Theme",
+        "Stadium_ID",
+        "Year"
+      ],
+      "singer": [
+        "Singer_ID",
+        "Name",
+        "Country",
+        "Song_Name",
+        "Song_release_year",
+        "Age",
+        "Is_male"
+      ],
+      "singer_in_concert": [
+        "concert_ID",
+        "Singer_ID"
+      ],
+      "stadium": [
+        "Stadium_ID",
+        "Location",
+        "Name",
+        "Capacity",
+        "Highest",
+        "Lowest",
+        "Average"
+      ]
+    }
+  },
+  "county_public_safety": {
+    "split": "train",
+    "sha256": "d608ce42a7b28ecb7500c4ded8096ade65a57dae6c5eefd56709ba96c3015d4a",
+    "schema": {
+      "city": [
+        "City_ID",
+        "County_ID",
+        "Name",
+        "White",
+        "Black",
+        "Amerindian",
+        "Asian",
+        "Multiracial",
+        "Hispanic"
+      ],
+      "county_public_safety": [
+        "County_ID",
+        "Name",
+        "Population",
+        "Police_officers",
+        "Residents_per_officer",
+        "Case_burden",
+        "Crime_rate",
+        "Police_force",
+        "Location"
+      ]
+    }
+  },
+  "course_teach": {
+    "split": "test",
+    "sha256": "da45fcdde64ac2b9330146506b7653ad4417489d8e496e509045e1b02245d793",
+    "schema": {
+      "course": [
+        "Course_ID",
+        "Staring_Date",
+        "Course"
+      ],
+      "course_arrange": [
+        "Course_ID",
+        "Teacher_ID",
+        "Grade"
+      ],
+      "teacher": [
+        "Teacher_ID",
+        "Name",
+        "Age",
+        "Hometown"
+      ]
+    }
+  },
+  "cre_Doc_Control_Systems": {
+    "split": "train",
+    "sha256": "8451c4a097dcbf8fabf7993e70e91df3d825c3c941ba96eb41faa8d236897d30",
+    "schema": {
+      "Addresses": [
+        "address_id",
+        "address_details"
+      ],
+      "Circulation_History": [
+        "document_id",
+        "draft_number",
+        "copy_number",
+        "employee_id"
+      ],
+      "Document_Drafts": [
+        "document_id",
+        "draft_number",
+        "draft_details"
+      ],
+      "Documents": [
+        "document_id",
+        "document_status_code",
+        "document_type_code",
+        "shipping_agent_code",
+        "receipt_date",
+        "receipt_number",
+        "other_details"
+      ],
+      "Documents_Mailed": [
+        "document_id",
+        "mailed_to_address_id",
+        "mailing_date"
+      ],
+      "Draft_Copies": [
+        "document_id",
+        "draft_number",
+        "copy_number"
+      ],
+      "Employees": [
+        "employee_id",
+        "role_code",
+        "employee_name",
+        "other_details"
+      ],
+      "Ref_Document_Status": [
+        "document_status_code",
+        "document_status_description"
+      ],
+      "Ref_Document_Types": [
+        "document_type_code",
+        "document_type_description"
+      ],
+      "Ref_Shipping_Agents": [
+        "shipping_agent_code",
+        "shipping_agent_name",
+        "shipping_agent_description"
+      ],
+      "Roles": [
+        "role_code",
+        "role_description"
+      ]
+    }
+  },
+  "cre_Doc_Template_Mgt": {
+    "split": "test",
+    "sha256": "9c3fdd03d8795ecde60aae782ce50c4fb1d6c03de1401fcdd6dc177342a53df5",
+    "schema": {
+      "Documents": [
+        "Document_ID",
+        "Template_ID",
+        "Document_Name",
+        "Document_Description",
+        "Other_Details"
+      ],
+      "Paragraphs": [
+        "Paragraph_ID",
+        "Document_ID",
+        "Paragraph_Text",
+        "Other_Details"
+      ],
+      "Ref_Template_Types": [
+        "Template_Type_Code",
+        "Template_Type_Description"
+      ],
+      "Templates": [
+        "Template_ID",
+        "Version_Number",
+        "Template_Type_Code",
+        "Date_Effective_From",
+        "Date_Effective_To",
+        "Template_Details"
+      ]
+    }
+  },
+  "cre_Doc_Tracking_DB": {
+    "split": "train",
+    "sha256": "9c9df67d3c16e585d159328b627c334383bea333d250c515052f65613a48fc86",
+    "schema": {
+      "All_Documents": [
+        "Document_ID",
+        "Date_Stored",
+        "Document_Type_Code",
+        "Document_Name",
+        "Document_Description",
+        "Other_Details"
+      ],
+      "Document_Locations": [
+        "Document_ID",
+        "Location_Code",
+        "Date_in_Location_From",
+        "Date_in_Locaton_To"
+      ],
+      "Documents_to_be_Destroyed": [
+        "Document_ID",
+        "Destruction_Authorised_by_Employee_ID",
+        "Destroyed_by_Employee_ID",
+        "Planned_Destruction_Date",
+        "Actual_Destruction_Date",
+        "Other_Details"
+      ],
+      "Employees": [
+        "Employee_ID",
+        "Role_Code",
+        "Employee_Name",
+        "Gender_MFU",
+        "Date_of_Birth",
+        "Other_Details"
+      ],
+      "Ref_Calendar": [
+        "Calendar_Date",
+        "Day_Number"
+      ],
+      "Ref_Document_Types": [
+        "Document_Type_Code",
+        "Document_Type_Name",
+        "Document_Type_Description"
+      ],
+      "Ref_Locations": [
+        "Location_Code",
+        "Location_Name",
+        "Location_Description"
+      ],
+      "Roles": [
+        "Role_Code",
+        "Role_Name",
+        "Role_Description"
+      ]
+    }
+  },
+  "cre_Docs_and_Epenses": {
+    "split": "train",
+    "sha256": "87b83375d433672b428afaffa8f586fd73456b5e49f2609c1feae42d90cd4c79",
+    "schema": {
+      "Accounts": [
+        "Account_ID",
+        "Statement_ID",
+        "Account_Details"
+      ],
+      "Documents": [
+        "Document_ID",
+        "Document_Type_Code",
+        "Project_ID",
+        "Document_Date",
+        "Document_Name",
+        "Document_Description",
+        "Other_Details"
+      ],
+      "Documents_with_Expenses": [
+        "Document_ID",
+        "Budget_Type_Code",
+        "Document_Details"
+      ],
+      "Projects": [
+        "Project_ID",
+        "Project_Details"
+      ],
+      "Ref_Budget_Codes": [
+        "Budget_Type_Code",
+        "Budget_Type_Description"
+      ],
+      "Ref_Document_Types": [
+        "Document_Type_Code",
+        "Document_Type_Name",
+        "Document_Type_Description"
+      ],
+      "Statements": [
+        "Statement_ID",
+        "Statement_Details"
+      ]
+    }
+  },
+  "cre_Drama_Workshop_Groups": {
+    "split": "train",
+    "sha256": "a9a9e215fae2314be429307b47ee7fc3ffdc749fba933faba980b97a5f6b9a0a",
+    "schema": {
+      "Addresses": [
+        "Address_ID",
+        "Line_1",
+        "Line_2",
+        "City_Town",
+        "State_County",
+        "Other_Details"
+      ],
+      "Bookings": [
+        "Booking_ID",
+        "Customer_ID",
+        "Workshop_Group_ID",
+        "Status_Code",
+        "Store_ID",
+        "Order_Date",
+        "Planned_Delivery_Date",
+        "Actual_Delivery_Date",
+        "Other_Order_Details"
+      ],
+      "Bookings_Services": [
+        "Order_ID",
+        "Product_ID"
+      ],
+      "Clients": [
+        "Client_ID",
+        "Address_ID",
+        "Customer_Email_Address",
+        "Customer_Name",
+        "Customer_Phone",
+        "Other_Details"
+      ],
+      "Customer_Orders": [
+        "Order_ID",
+        "Customer_ID",
+        "Store_ID",
+        "Order_Date",
+        "Planned_Delivery_Date",
+        "Actual_Delivery_Date",
+        "Other_Order_Details"
+      ],
+      "Customers": [
+        "Customer_ID",
+        "Address_ID",
+        "Customer_Name",
+        "Customer_Phone",
+        "Customer_Email_Address",
+        "Other_Details"
+      ],
+      "Drama_Workshop_Groups": [
+        "Workshop_Group_ID",
+        "Address_ID",
+        "Currency_Code",
+        "Marketing_Region_Code",
+        "Store_Name",
+        "Store_Phone",
+        "Store_Email_Address",
+        "Other_Details"
+      ],
+      "Invoice_Items": [
+        "Invoice_Item_ID",
+        "Invoice_ID",
+        "Order_ID",
+        "Order_Item_ID",
+        "Product_ID",
+        "Order_Quantity",
+        "Other_Item_Details"
+      ],
+      "Invoices": [
+        "Invoice_ID",
+        "Order_ID",
+        "payment_method_code",
+        "Product_ID",
+        "Order_Quantity",
+        "Other_Item_Details",
+        "Order_Item_ID"
+      ],
+      "Marketing_Regions": [
+        "Marketing_Region_Code",
+        "Marketing_Region_Name",
+        "Marketing_Region_Descriptrion",
+        "Other_Details"
+      ],
+      "Order_Items": [
+        "Order_Item_ID",
+        "Order_ID",
+        "Product_ID",
+        "Order_Quantity",
+        "Other_Item_Details"
+      ],
+      "Performers": [
+        "Performer_ID",
+        "Address_ID",
+        "Customer_Name",
+        "Customer_Phone",
+        "Customer_Email_Address",
+        "Other_Details"
+      ],
+      "Performers_in_Bookings": [
+        "Order_ID",
+        "Performer_ID"
+      ],
+      "Products": [
+        "Product_ID",
+        "Product_Name",
+        "Product_Price",
+        "Product_Description",
+        "Other_Product_Service_Details"
+      ],
+      "Ref_Payment_Methods": [
+        "payment_method_code",
+        "payment_method_description"
+      ],
+      "Ref_Service_Types": [
+        "Service_Type_Code",
+        "Parent_Service_Type_Code",
+        "Service_Type_Description"
+      ],
+      "Services": [
+        "Service_ID",
+        "Service_Type_Code",
+        "Workshop_Group_ID",
+        "Product_Description",
+        "Product_Name",
+        "Product_Price",
+        "Other_Product_Service_Details"
+      ],
+      "Stores": [
+        "Store_ID",
+        "Address_ID",
+        "Marketing_Region_Code",
+        "Store_Name",
+        "Store_Phone",
+        "Store_Email_Address",
+        "Other_Details"
+      ]
+    }
+  },
+  "cre_Theme_park": {
+    "split": "train",
+    "sha256": "ea37aa49d5cd7905f04eb76c2638f706fab1ef3cd8ce41234507b457a660d261",
+    "schema": {
+      "Features": [
+        "Feature_ID",
+        "Feature_Details"
+      ],
+      "Hotels": [
+        "hotel_id",
+        "star_rating_code",
+        "pets_allowed_yn",
+        "price_range",
+        "other_hotel_details"
+      ],
+      "Locations": [
+        "Location_ID",
+        "Location_Name",
+        "Address",
+        "Other_Details"
+      ],
+      "Museums": [
+        "Museum_ID",
+        "Museum_Details"
+      ],
+      "Photos": [
+        "Photo_ID",
+        "Tourist_Attraction_ID",
+        "Name",
+        "Description",
+        "Filename",
+        "Other_Details"
+      ],
+      "Ref_Attraction_Types": [
+        "Attraction_Type_Code",
+        "Attraction_Type_Description"
+      ],
+      "Ref_Hotel_Star_Ratings": [
+        "star_rating_code",
+        "star_rating_description"
+      ],
+      "Royal_Family": [
+        "Royal_Family_ID",
+        "Royal_Family_Details"
+      ],
+      "Shops": [
+        "Shop_ID",
+        "Shop_Details"
+      ],
+      "Staff": [
+        "Staff_ID",
+        "Tourist_Attraction_ID",
+        "Name",
+        "Other_Details"
+      ],
+      "Street_Markets": [
+        "Market_ID",
+        "Market_Details"
+      ],
+      "Theme_Parks": [
+        "Theme_Park_ID",
+        "Theme_Park_Details"
+      ],
+      "Tourist_Attraction_Features": [
+        "Tourist_Attraction_ID",
+        "Feature_ID"
+      ],
+      "Tourist_Attractions": [
+        "Tourist_Attraction_ID",
+        "Attraction_Type_Code",
+        "Location_ID",
+        "How_to_Get_There",
+        "Name",
+        "Description",
+        "Opening_Hours",
+        "Other_Details"
+      ],
+      "Visitors": [
+        "Tourist_ID",
+        "Tourist_Details"
+      ],
+      "Visits": [
+        "Visit_ID",
+        "Tourist_Attraction_ID",
+        "Tourist_ID",
+        "Visit_Date",
+        "Visit_Details"
+      ]
+    }
+  },
+  "csu_1": {
+    "split": "train",
+    "sha256": "c66e85b742a4941118aab88183c4be7f3e238f9d2558a5e68f8818c504e2710d",
+    "schema": {
+      "Campuses": [
+        "Id",
+        "Campus",
+        "Location",
+        "County",
+        "Year"
+      ],
+      "csu_fees": [
+        "Campus",
+        "Year",
+        "CampusFee"
+      ],
+      "degrees": [
+        "Year",
+        "Campus",
+        "Degrees"
+      ],
+      "discipline_enrollments": [
+        "Campus",
+        "Discipline",
+        "Year",
+        "Undergraduate",
+        "Graduate"
+      ],
+      "enrollments": [
+        "Campus",
+        "Year",
+        "TotalEnrollment_AY",
+        "FTE_AY"
+      ],
+      "faculty": [
+        "Campus",
+        "Year",
+        "Faculty"
+      ]
+    }
+  },
+  "culture_company": {
+    "split": "train",
+    "sha256": "d73d31db2c91dadeb67b8ed0c9366fbbe7658774dfa110161c168ee13e781820",
+    "schema": {
+      "book_club": [
+        "book_club_id",
+        "Year",
+        "Author_or_Editor",
+        "Book_Title",
+        "Publisher",
+        "Category",
+        "Result"
+      ],
+      "culture_company": [
+        "Company_name",
+        "Type",
+        "Incorporated_in",
+        "Group_Equity_Shareholding",
+        "book_club_id",
+        "movie_id"
+      ],
+      "movie": [
+        "movie_id",
+        "Title",
+        "Year",
+        "Director",
+        "Budget_million",
+        "Gross_worldwide"
+      ]
+    }
+  },
+  "customer_complaints": {
+    "split": "train",
+    "sha256": "495dbacbcd3ea5afb6c659a99cc10ef524213b66f692a8803942924d93bdb4a9",
+    "schema": {
+      "Complaints": [
+        "complaint_id",
+        "product_id",
+        "customer_id",
+        "complaint_outcome_code",
+        "complaint_status_code",
+        "complaint_type_code",
+        "date_complaint_raised",
+        "date_complaint_closed",
+        "staff_id"
+      ],
+      "Customers": [
+        "customer_id",
+        "customer_type_code",
+        "address_line_1",
+        "address_line_2",
+        "town_city",
+        "state",
+        "email_address",
+        "phone_number"
+      ],
+      "Products": [
+        "product_id",
+        "parent_product_id",
+        "product_category_code",
+        "date_product_first_available",
+        "date_product_discontinued",
+        "product_name",
+        "product_description",
+        "product_price"
+      ],
+      "Staff": [
+        "staff_id",
+        "gender",
+        "first_name",
+        "last_name",
+        "email_address",
+        "phone_number"
+      ]
+    }
+  },
+  "customer_deliveries": {
+    "split": "train",
+    "sha256": "e4d269a357190432d3f0b154070dccf1cc5f7f7715571c1597e2fdd9ee47d485",
+    "schema": {
+      "Actual_Order_Products": [
+        "actual_order_id",
+        "product_id"
+      ],
+      "Actual_Orders": [
+        "actual_order_id",
+        "order_status_code",
+        "regular_order_id",
+        "actual_order_date"
+      ],
+      "Addresses": [
+        "address_id",
+        "address_details",
+        "city",
+        "zip_postcode",
+        "state_province_county",
+        "country"
+      ],
+      "Customer_Addresses": [
+        "customer_id",
+        "address_id",
+        "date_from",
+        "address_type",
+        "date_to"
+      ],
+      "Customers": [
+        "customer_id",
+        "payment_method",
+        "customer_name",
+        "customer_phone",
+        "customer_email",
+        "date_became_customer"
+      ],
+      "Delivery_Route_Locations": [
+        "location_code",
+        "route_id",
+        "location_address_id",
+        "location_name"
+      ],
+      "Delivery_Routes": [
+        "route_id",
+        "route_name",
+        "other_route_details"
+      ],
+      "Employees": [
+        "employee_id",
+        "employee_address_id",
+        "employee_name",
+        "employee_phone"
+      ],
+      "Order_Deliveries": [
+        "location_code",
+        "actual_order_id",
+        "delivery_status_code",
+        "driver_employee_id",
+        "truck_id",
+        "delivery_date"
+      ],
+      "Products": [
+        "product_id",
+        "product_name",
+        "product_price",
+        "product_description"
+      ],
+      "Regular_Order_Products": [
+        "regular_order_id",
+        "product_id"
+      ],
+      "Regular_Orders": [
+        "regular_order_id",
+        "distributer_id"
+      ],
+      "Trucks": [
+        "truck_id",
+        "truck_licence_number",
+        "truck_details"
+      ]
+    }
+  },
+  "customers_and_addresses": {
+    "split": "train",
+    "sha256": "7d8ceb2520e7b2db55eca8c2a1e9a52a5f1d9e27d7f0dd11bcd367274e6fee96",
+    "schema": {
+      "Addresses": [
+        "address_id",
+        "address_content",
+        "city",
+        "zip_postcode",
+        "state_province_county",
+        "country",
+        "other_address_details"
+      ],
+      "Customer_Addresses": [
+        "customer_id",
+        "address_id",
+        "date_address_from",
+        "address_type",
+        "date_address_to"
+      ],
+      "Customer_Contact_Channels": [
+        "customer_id",
+        "channel_code",
+        "active_from_date",
+        "active_to_date",
+        "contact_number"
+      ],
+      "Customer_Orders": [
+        "order_id",
+        "customer_id",
+        "order_status",
+        "order_date",
+        "order_details"
+      ],
+      "Customers": [
+        "customer_id",
+        "payment_method",
+        "customer_name",
+        "date_became_customer",
+        "other_customer_details"
+      ],
+      "Order_Items": [
+        "order_id",
+        "product_id",
+        "order_quantity"
+      ],
+      "Products": [
+        "product_id",
+        "product_details"
+      ]
+    }
+  },
+  "customers_and_invoices": {
+    "split": "train",
+    "sha256": "19621a734777eefff77544c93f5da387f086e53b9dc0aa6266bc2da55dbd7103",
+    "schema": {
+      "Accounts": [
+        "account_id",
+        "customer_id",
+        "date_account_opened",
+        "account_name",
+        "other_account_details"
+      ],
+      "Customers": [
+        "customer_id",
+        "customer_first_name",
+        "customer_middle_initial",
+        "customer_last_name",
+        "gender",
+        "email_address",
+        "login_name",
+        "login_password",
+        "phone_number",
+        "town_city",
+        "state_county_province",
+        "country"
+      ],
+      "Financial_Transactions": [
+        "transaction_id",
+        "account_id",
+        "invoice_number",
+        "transaction_type",
+        "transaction_date",
+        "transaction_amount",
+        "transaction_comment",
+        "other_transaction_details"
+      ],
+      "Invoice_Line_Items": [
+        "order_item_id",
+        "invoice_number",
+        "product_id",
+        "product_title",
+        "product_quantity",
+        "product_price",
+        "derived_product_cost",
+        "derived_vat_payable",
+        "derived_total_cost"
+      ],
+      "Invoices": [
+        "invoice_number",
+        "order_id",
+        "invoice_date"
+      ],
+      "Order_Items": [
+        "order_item_id",
+        "order_id",
+        "product_id",
+        "product_quantity",
+        "other_order_item_details"
+      ],
+      "Orders": [
+        "order_id",
+        "customer_id",
+        "date_order_placed",
+        "order_details"
+      ],
+      "Product_Categories": [
+        "production_type_code",
+        "product_type_description",
+        "vat_rating"
+      ],
+      "Products": [
+        "product_id",
+        "parent_product_id",
+        "production_type_code",
+        "unit_price",
+        "product_name",
+        "product_color",
+        "product_size"
+      ]
+    }
+  },
+  "customers_and_products_contacts": {
+    "split": "train",
+    "sha256": "0d7e27cbc07e177126eda4914c9fee9eba6afdcfef03ffdc3eeee094c68aa399",
+    "schema": {
+      "Addresses": [
+        "address_id",
+        "line_1_number_building",
+        "city",
+        "zip_postcode",
+        "state_province_county",
+        "country"
+      ],
+      "Contacts": [
+        "contact_id",
+        "customer_id",
+        "gender",
+        "first_name",
+        "last_name",
+        "contact_phone"
+      ],
+      "Customer_Address_History": [
+        "customer_id",
+        "address_id",
+        "date_from",
+        "date_to"
+      ],
+      "Customer_Orders": [
+        "order_id",
+        "customer_id",
+        "order_date",
+        "order_status_code"
+      ],
+      "Customers": [
+        "customer_id",
+        "payment_method_code",
+        "customer_number",
+        "customer_name",
+        "customer_address",
+        "customer_phone",
+        "customer_email"
+      ],
+      "Order_Items": [
+        "order_item_id",
+        "order_id",
+        "product_id",
+        "order_quantity"
+      ],
+      "Products": [
+        "product_id",
+        "product_type_code",
+        "product_name",
+        "product_price"
+      ]
+    }
+  },
+  "customers_campaigns_ecommerce": {
+    "split": "train",
+    "sha256": "7f7ae5bbe53359854f5c18656d5878713e88b1a364dfba05670149bcc00f3544",
+    "schema": {
+      "Customer_Addresses": [
+        "customer_id",
+        "premise_id",
+        "date_address_from",
+        "address_type_code",
+        "date_address_to"
+      ],
+      "Customer_Orders": [
+        "order_id",
+        "customer_id",
+        "order_status_code",
+        "shipping_method_code",
+        "order_placed_datetime",
+        "order_delivered_datetime",
+        "order_shipping_charges"
+      ],
+      "Customers": [
+        "customer_id",
+        "payment_method",
+        "customer_name",
+        "customer_phone",
+        "customer_email",
+        "customer_address",
+        "customer_login",
+        "customer_password"
+      ],
+      "Mailshot_Campaigns": [
+        "mailshot_id",
+        "product_category",
+        "mailshot_name",
+        "mailshot_start_date",
+        "mailshot_end_date"
+      ],
+      "Mailshot_Customers": [
+        "mailshot_id",
+        "customer_id",
+        "outcome_code",
+        "mailshot_customer_date"
+      ],
+      "Order_Items": [
+        "item_id",
+        "order_item_status_code",
+        "order_id",
+        "product_id",
+        "item_status_code",
+        "item_delivered_datetime",
+        "item_order_quantity"
+      ],
+      "Premises": [
+        "premise_id",
+        "premises_type",
+        "premise_details"
+      ],
+      "Products": [
+        "product_id",
+        "product_category",
+        "product_name"
+      ]
+    }
+  },
+  "customers_card_transactions": {
+    "split": "train",
+    "sha256": "c2cde3ed8c5a33dd1f708a657ef9fab552c1a74ce19010bcc0dbff37ce708d62",
+    "schema": {
+      "Accounts": [
+        "account_id",
+        "customer_id",
+        "account_name",
+        "other_account_details"
+      ],
+      "Customers": [
+        "customer_id",
+        "customer_first_name",
+        "customer_last_name",
+        "customer_address",
+        "customer_phone",
+        "customer_email",
+        "other_customer_details"
+      ],
+      "Customers_Cards": [
+        "card_id",
+        "customer_id",
+        "card_type_code",
+        "card_number",
+        "date_valid_from",
+        "date_valid_to",
+        "other_card_details"
+      ],
+      "Financial_Transactions": [
+        "transaction_id",
+        "previous_transaction_id",
+        "account_id",
+        "card_id",
+        "transaction_type",
+        "transaction_date",
+        "transaction_amount",
+        "transaction_comment",
+        "other_transaction_details"
+      ]
+    }
+  },
+  "debate": {
+    "split": "train",
+    "sha256": "6e9d72cbaf8e3e695a2e8865e6a35ee8c73042ddd651c30b1816d72fadfccaa7",
+    "schema": {
+      "debate": [
+        "Debate_ID",
+        "Date",
+        "Venue",
+        "Num_of_Audience"
+      ],
+      "debate_people": [
+        "Debate_ID",
+        "Affirmative",
+        "Negative",
+        "If_Affirmative_Win"
+      ],
+      "people": [
+        "People_ID",
+        "District",
+        "Name",
+        "Party",
+        "Age"
+      ]
+    }
+  },
+  "decoration_competition": {
+    "split": "train",
+    "sha256": "31cd2ac964594fd188e91bc9fe4d9b3bed3d05983d45d58c9c4c7ad911733ed2",
+    "schema": {
+      "college": [
+        "College_ID",
+        "Name",
+        "Leader_Name",
+        "College_Location"
+      ],
+      "member": [
+        "Member_ID",
+        "Name",
+        "Country",
+        "College_ID"
+      ],
+      "round": [
+        "Round_ID",
+        "Member_ID",
+        "Decoration_Theme",
+        "Rank_in_Round"
+      ]
+    }
+  },
+  "department_management": {
+    "split": "train",
+    "sha256": "14474b9543dcdf6f8bdd1ce129819af8237b54143ccaef1fd0d8b2d5ea55911f",
+    "schema": {
+      "department": [
+        "Department_ID",
+        "Name",
+        "Creation",
+        "Ranking",
+        "Budget_in_Billions",
+        "Num_Employees"
+      ],
+      "head": [
+        "head_ID",
+        "name",
+        "born_state",
+        "age"
+      ],
+      "management": [
+        "department_ID",
+        "head_ID",
+        "temporary_acting"
+      ]
+    }
+  },
+  "department_store": {
+    "split": "train",
+    "sha256": "48cd35afc5b1b2eb9c10817ef20e5ce77f607d5cf27d8aeff6171446f2b904a2",
+    "schema": {
+      "Addresses": [
+        "address_id",
+        "address_details"
+      ],
+      "Customer_Addresses": [
+        "customer_id",
+        "address_id",
+        "date_from",
+        "date_to"
+      ],
+      "Customer_Orders": [
+        "order_id",
+        "customer_id",
+        "order_status_code",
+        "order_date"
+      ],
+      "Customers": [
+        "customer_id",
+        "payment_method_code",
+        "customer_code",
+        "customer_name",
+        "customer_address",
+        "customer_phone",
+        "customer_email"
+      ],
+      "Department_Store_Chain": [
+        "dept_store_chain_id",
+        "dept_store_chain_name"
+      ],
+      "Department_Stores": [
+        "dept_store_id",
+        "dept_store_chain_id",
+        "store_name",
+        "store_address",
+        "store_phone",
+        "store_email"
+      ],
+      "Departments": [
+        "department_id",
+        "dept_store_id",
+        "department_name"
+      ],
+      "Order_Items": [
+        "order_item_id",
+        "order_id",
+        "product_id"
+      ],
+      "Product_Suppliers": [
+        "product_id",
+        "supplier_id",
+        "date_supplied_from",
+        "date_supplied_to",
+        "total_amount_purchased",
+        "total_value_purchased"
+      ],
+      "Products": [
+        "product_id",
+        "product_type_code",
+        "product_name",
+        "product_price"
+      ],
+      "Staff": [
+        "staff_id",
+        "staff_gender",
+        "staff_name"
+      ],
+      "Staff_Department_Assignments": [
+        "staff_id",
+        "department_id",
+        "date_assigned_from",
+        "job_title_code",
+        "date_assigned_to"
+      ],
+      "Supplier_Addresses": [
+        "supplier_id",
+        "address_id",
+        "date_from",
+        "date_to"
+      ],
+      "Suppliers": [
+        "supplier_id",
+        "supplier_name",
+        "supplier_phone"
+      ]
+    }
+  },
+  "device": {
+    "split": "train",
+    "sha256": "870dbe835b44d96a5b961fb81885a1660088410c8fe712008f8a40691ce81d00",
+    "schema": {
+      "device": [
+        "Device_ID",
+        "Device",
+        "Carrier",
+        "Package_Version",
+        "Applications",
+        "Software_Platform"
+      ],
+      "shop": [
+        "Shop_ID",
+        "Shop_Name",
+        "Location",
+        "Open_Date",
+        "Open_Year"
+      ],
+      "stock": [
+        "Shop_ID",
+        "Device_ID",
+        "Quantity"
+      ]
+    }
+  },
+  "document_management": {
+    "split": "train",
+    "sha256": "6f1909fa7b9c40160a1c0bcf147fdd73310e3518c739622c507e439f43f7cc31",
+    "schema": {
+      "Document_Functional_Areas": [
+        "document_code",
+        "functional_area_code"
+      ],
+      "Document_Sections": [
+        "section_id",
+        "document_code",
+        "section_sequence",
+        "section_code",
+        "section_title"
+      ],
+      "Document_Sections_Images": [
+        "section_id",
+        "image_id"
+      ],
+      "Document_Structures": [
+        "document_structure_code",
+        "parent_document_structure_code",
+        "document_structure_description"
+      ],
+      "Documents": [
+        "document_code",
+        "document_structure_code",
+        "document_type_code",
+        "access_count",
+        "document_name"
+      ],
+      "Functional_Areas": [
+        "functional_area_code",
+        "parent_functional_area_code",
+        "functional_area_description"
+      ],
+      "Images": [
+        "image_id",
+        "image_alt_text",
+        "image_name",
+        "image_url"
+      ],
+      "Roles": [
+        "role_code",
+        "role_description"
+      ],
+      "Users": [
+        "user_id",
+        "role_code",
+        "user_name",
+        "user_login",
+        "password"
+      ]
+    }
+  },
+  "dog_kennels": {
+    "split": "test",
+    "sha256": "ea5fbc6cf6aaf500371c5c121c339d9802ba6f5fbecd948a5274c0b487a9f486",
+    "schema": {
+      "Breeds": [
+        "breed_code",
+        "breed_name"
+      ],
+      "Charges": [
+        "charge_id",
+        "charge_type",
+        "charge_amount"
+      ],
+      "Dogs": [
+        "dog_id",
+        "owner_id",
+        "abandoned_yn",
+        "breed_code",
+        "size_code",
+        "name",
+        "age",
+        "date_of_birth",
+        "gender",
+        "weight",
+        "date_arrived",
+        "date_adopted",
+        "date_departed"
+      ],
+      "Owners": [
+        "owner_id",
+        "first_name",
+        "last_name",
+        "street",
+        "city",
+        "state",
+        "zip_code",
+        "email_address",
+        "home_phone",
+        "cell_number"
+      ],
+      "Professionals": [
+        "professional_id",
+        "role_code",
+        "first_name",
+        "street",
+        "city",
+        "state",
+        "zip_code",
+        "last_name",
+        "email_address",
+        "home_phone",
+        "cell_number"
+      ],
+      "Sizes": [
+        "size_code",
+        "size_description"
+      ],
+      "Treatment_Types": [
+        "treatment_type_code",
+        "treatment_type_description"
+      ],
+      "Treatments": [
+        "treatment_id",
+        "dog_id",
+        "professional_id",
+        "treatment_type_code",
+        "date_of_treatment",
+        "cost_of_treatment"
+      ]
+    }
+  },
+  "dorm_1": {
+    "split": "train",
+    "sha256": "2f836de861ed2b67679990d12b57814feda426f88e62509201277a7200a2c20b",
+    "schema": {
+      "Dorm": [
+        "dormid",
+        "dorm_name",
+        "student_capacity",
+        "gender"
+      ],
+      "Dorm_amenity": [
+        "amenid",
+        "amenity_name"
+      ],
+      "Has_amenity": [
+        "dormid",
+        "amenid"
+      ],
+      "Lives_in": [
+        "stuid",
+        "dormid",
+        "room_number"
+      ],
+      "Student": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ]
+    }
+  },
+  "driving_school": {
+    "split": "train",
+    "sha256": "e2f2c540806874532f4a8c0144d9db0961680f87b130882766f881d4e50c4af5",
+    "schema": {
+      "Addresses": [
+        "address_id",
+        "line_1_number_building",
+        "city",
+        "zip_postcode",
+        "state_province_county",
+        "country"
+      ],
+      "Customer_Payments": [
+        "customer_id",
+        "datetime_payment",
+        "payment_method_code",
+        "amount_payment"
+      ],
+      "Customers": [
+        "customer_id",
+        "customer_address_id",
+        "customer_status_code",
+        "date_became_customer",
+        "date_of_birth",
+        "first_name",
+        "last_name",
+        "amount_outstanding",
+        "email_address",
+        "phone_number",
+        "cell_mobile_phone_number"
+      ],
+      "Lessons": [
+        "lesson_id",
+        "customer_id",
+        "lesson_status_code",
+        "staff_id",
+        "vehicle_id",
+        "lesson_date",
+        "lesson_time",
+        "price"
+      ],
+      "Staff": [
+        "staff_id",
+        "staff_address_id",
+        "nickname",
+        "first_name",
+        "middle_name",
+        "last_name",
+        "date_of_birth",
+        "date_joined_staff",
+        "date_left_staff"
+      ],
+      "Vehicles": [
+        "vehicle_id",
+        "vehicle_details"
+      ]
+    }
+  },
+  "e_government": {
+    "split": "train",
+    "sha256": "3fd703754d0334da78878f0f2544c7b44c75a7e86dee938d4f0ebd033c265636",
+    "schema": {
+      "Addresses": [
+        "address_id",
+        "line_1_number_building",
+        "town_city",
+        "zip_postcode",
+        "state_province_county",
+        "country"
+      ],
+      "Forms": [
+        "form_id",
+        "form_type_code",
+        "service_id",
+        "form_number",
+        "form_name",
+        "form_description"
+      ],
+      "Individuals": [
+        "individual_id",
+        "individual_first_name",
+        "individual_middle_name",
+        "inidividual_phone",
+        "individual_email",
+        "individual_address",
+        "individual_last_name"
+      ],
+      "Organization_Contact_Individuals": [
+        "individual_id",
+        "organization_id",
+        "date_contact_from",
+        "date_contact_to"
+      ],
+      "Organizations": [
+        "organization_id",
+        "date_formed",
+        "organization_name",
+        "uk_vat_number"
+      ],
+      "Parties": [
+        "party_id",
+        "payment_method_code",
+        "party_phone",
+        "party_email"
+      ],
+      "Party_Addresses": [
+        "party_id",
+        "address_id",
+        "date_address_from",
+        "address_type_code",
+        "date_address_to"
+      ],
+      "Party_Forms": [
+        "party_id",
+        "form_id",
+        "date_completion_started",
+        "form_status_code",
+        "date_fully_completed"
+      ],
+      "Party_Services": [
+        "booking_id",
+        "customer_id",
+        "service_id",
+        "service_datetime",
+        "booking_made_date"
+      ],
+      "Services": [
+        "service_id",
+        "service_type_code",
+        "service_name",
+        "service_descriptio"
+      ]
+    }
+  },
+  "e_learning": {
+    "split": "validation",
+    "sha256": "dc06b485f9e041c8af060593fb31746ad1f97b07543ca69a94560dd6c89f3d1b",
+    "schema": {
+      "Course_Authors_and_Tutors": [
+        "author_id",
+        "author_tutor_ATB",
+        "login_name",
+        "password",
+        "personal_name",
+        "middle_name",
+        "family_name",
+        "gender_mf",
+        "address_line_1"
+      ],
+      "Courses": [
+        "course_id",
+        "author_id",
+        "subject_id",
+        "course_name",
+        "course_description"
+      ],
+      "Student_Course_Enrolment": [
+        "registration_id",
+        "student_id",
+        "course_id",
+        "date_of_enrolment",
+        "date_of_completion"
+      ],
+      "Student_Tests_Taken": [
+        "registration_id",
+        "date_test_taken",
+        "test_result"
+      ],
+      "Students": [
+        "student_id",
+        "date_of_registration",
+        "date_of_latest_logon",
+        "login_name",
+        "password",
+        "personal_name",
+        "middle_name",
+        "family_name"
+      ],
+      "Subjects": [
+        "subject_id",
+        "subject_name"
+      ]
+    }
+  },
+  "election": {
+    "split": "train",
+    "sha256": "9446dd051f33eb9e009c287564f900d61e18893f4307623326edd5170dd2034b",
+    "schema": {
+      "county": [
+        "County_Id",
+        "County_name",
+        "Population",
+        "Zip_code"
+      ],
+      "election": [
+        "Election_ID",
+        "Counties_Represented",
+        "District",
+        "Delegate",
+        "Party",
+        "First_Elected",
+        "Committee"
+      ],
+      "party": [
+        "Party_ID",
+        "Year",
+        "Party",
+        "Governor",
+        "Lieutenant_Governor",
+        "Comptroller",
+        "Attorney_General",
+        "US_Senate"
+      ]
+    }
+  },
+  "election_representative": {
+    "split": "train",
+    "sha256": "d2460ee5c413caf1d37accf3357256dc9eefd91a6373860eb93ae4df6293cec0",
+    "schema": {
+      "election": [
+        "Election_ID",
+        "Representative_ID",
+        "Date",
+        "Votes",
+        "Vote_Percent",
+        "Seats",
+        "Place"
+      ],
+      "representative": [
+        "Representative_ID",
+        "Name",
+        "State",
+        "Party",
+        "Lifespan"
+      ]
+    }
+  },
+  "employee_hire_evaluation": {
+    "split": "test",
+    "sha256": "760fec5cc872ef0cdf99242614f05c93dbd00d422ac9da87ea64fcf555be7373",
+    "schema": {
+      "employee": [
+        "Employee_ID",
+        "Name",
+        "Age",
+        "City"
+      ],
+      "evaluation": [
+        "Employee_ID",
+        "Year_awarded",
+        "Bonus"
+      ],
+      "hiring": [
+        "Shop_ID",
+        "Employee_ID",
+        "Start_from",
+        "Is_full_time"
+      ],
+      "shop": [
+        "Shop_ID",
+        "Name",
+        "Location",
+        "District",
+        "Number_products",
+        "Manager_name"
+      ]
+    }
+  },
+  "entertainment_awards": {
+    "split": "train",
+    "sha256": "35c7b2b1532c63139784543c2465b9a149f9c46c925c1316f9e78b45e054c32b",
+    "schema": {
+      "artwork": [
+        "Artwork_ID",
+        "Type",
+        "Name"
+      ],
+      "festival_detail": [
+        "Festival_ID",
+        "Festival_Name",
+        "Chair_Name",
+        "Location",
+        "Year",
+        "Num_of_Audience"
+      ],
+      "nomination": [
+        "Artwork_ID",
+        "Festival_ID",
+        "Result"
+      ]
+    }
+  },
+  "entrepreneur": {
+    "split": "train",
+    "sha256": "a6ac491af6814c1e5f675687b72f01367c96aac042d0a56f12e90d796fa37ab4",
+    "schema": {
+      "entrepreneur": [
+        "Entrepreneur_ID",
+        "People_ID",
+        "Company",
+        "Money_Requested",
+        "Investor"
+      ],
+      "people": [
+        "People_ID",
+        "Name",
+        "Height",
+        "Weight",
+        "Date_of_Birth"
+      ]
+    }
+  },
+  "epinions_1": {
+    "split": "train",
+    "sha256": "12ce3aba8022f11940c605336fb3ce6e659d1d38c6aa0faf6b36b84e9df2dee1",
+    "schema": {
+      "item": [
+        "i_id",
+        "title"
+      ],
+      "review": [
+        "a_id",
+        "u_id",
+        "i_id",
+        "rating",
+        "rank"
+      ],
+      "trust": [
+        "source_u_id",
+        "target_u_id",
+        "trust"
+      ],
+      "useracct": [
+        "u_id",
+        "name"
+      ]
+    }
+  },
+  "farm": {
+    "split": "validation",
+    "sha256": "4e2be63e448a8cee55564ee22e3a7596102338caabfbb20c61db1882389cf576",
+    "schema": {
+      "city": [
+        "City_ID",
+        "Official_Name",
+        "Status",
+        "Area_km_2",
+        "Population",
+        "Census_Ranking"
+      ],
+      "competition_record": [
+        "Competition_ID",
+        "Farm_ID",
+        "Rank"
+      ],
+      "farm": [
+        "Farm_ID",
+        "Year",
+        "Total_Horses",
+        "Working_Horses",
+        "Total_Cattle",
+        "Oxen",
+        "Bulls",
+        "Cows",
+        "Pigs",
+        "Sheep_and_Goats"
+      ],
+      "farm_competition": [
+        "Competition_ID",
+        "Year",
+        "Theme",
+        "Host_city_ID",
+        "Hosts"
+      ]
+    }
+  },
+  "film_rank": {
+    "split": "train",
+    "sha256": "05689a15fc7baa119ae9b1ce3a977affb9d86ba20f06aa6384e429071c09ef1d",
+    "schema": {
+      "film": [
+        "Film_ID",
+        "Title",
+        "Studio",
+        "Director",
+        "Gross_in_dollar"
+      ],
+      "film_market_estimation": [
+        "Estimation_ID",
+        "Low_Estimate",
+        "High_Estimate",
+        "Film_ID",
+        "Type",
+        "Market_ID",
+        "Year"
+      ],
+      "market": [
+        "Market_ID",
+        "Country",
+        "Number_cities"
+      ]
+    }
+  },
+  "flight_1": {
+    "split": "train",
+    "sha256": "1b2414f44c04f84bbe30b4dee2eac4c0f24eb39829d694a40e779e8eb069cd01",
+    "schema": {
+      "aircraft": [
+        "aid",
+        "name",
+        "distance"
+      ],
+      "certificate": [
+        "eid",
+        "aid"
+      ],
+      "employee": [
+        "eid",
+        "name",
+        "salary"
+      ],
+      "flight": [
+        "flno",
+        "origin",
+        "destination",
+        "distance",
+        "departure_date",
+        "arrival_date",
+        "price",
+        "aid"
+      ]
+    }
+  },
+  "flight_2": {
+    "split": "test",
+    "sha256": "db777ba6488ae2b515cb138d71ff23c4533e5fd0355854648a1102faff3fb7af",
+    "schema": {
+      "airlines": [
+        "uid",
+        "Airline",
+        "Abbreviation",
+        "Country"
+      ],
+      "airports": [
+        "City",
+        "AirportCode",
+        "AirportName",
+        "Country",
+        "CountryAbbrev"
+      ],
+      "flights": [
+        "Airline",
+        "FlightNo",
+        "SourceAirport",
+        "DestAirport"
+      ]
+    }
+  },
+  "flight_4": {
+    "split": "train",
+    "sha256": "4885150ab97173411aee5b73009ac2a28ce1748ce1218331608b939d9d54330e",
+    "schema": {
+      "airlines": [
+        "alid",
+        "name",
+        "iata",
+        "icao",
+        "callsign",
+        "country",
+        "active"
+      ],
+      "airports": [
+        "apid",
+        "name",
+        "city",
+        "country",
+        "x",
+        "y",
+        "elevation",
+        "iata",
+        "icao"
+      ],
+      "routes": [
+        "rid",
+        "dst_apid",
+        "dst_ap",
+        "src_apid",
+        "src_ap",
+        "alid",
+        "airline",
+        "codeshare"
+      ]
+    }
+  },
+  "flight_company": {
+    "split": "train",
+    "sha256": "5a200a8093486ebafe6d8020585d3dbb4dd136625ea7e7fd3b8c76d363bb69dd",
+    "schema": {
+      "airport": [
+        "id",
+        "City",
+        "Country",
+        "IATA",
+        "ICAO",
+        "name"
+      ],
+      "flight": [
+        "id",
+        "Vehicle_Flight_number",
+        "Date",
+        "Pilot",
+        "Velocity",
+        "Altitude",
+        "airport_id",
+        "company_id"
+      ],
+      "operate_company": [
+        "id",
+        "name",
+        "Type",
+        "Principal_activities",
+        "Incorporated_in",
+        "Group_Equity_Shareholding"
+      ]
+    }
+  },
+  "formula_1": {
+    "split": "train",
+    "sha256": "fb6dad97c0a4da22f01bdf817a77fe8f6b6559554661ff0120b40cb81b8c3b68",
+    "schema": {
+      "circuits": [
+        "circuitId",
+        "circuitRef",
+        "name",
+        "location",
+        "country",
+        "lat",
+        "lng",
+        "alt",
+        "url"
+      ],
+      "constructorResults": [
+        "constructorResultsId",
+        "raceId",
+        "constructorId",
+        "points",
+        "status"
+      ],
+      "constructorStandings": [
+        "constructorStandingsId",
+        "raceId",
+        "constructorId",
+        "points",
+        "position",
+        "positionText",
+        "wins"
+      ],
+      "constructors": [
+        "constructorId",
+        "constructorRef",
+        "name",
+        "nationality",
+        "url"
+      ],
+      "driverStandings": [
+        "driverStandingsId",
+        "raceId",
+        "driverId",
+        "points",
+        "position",
+        "positionText",
+        "wins"
+      ],
+      "drivers": [
+        "driverId",
+        "driverRef",
+        "number",
+        "code",
+        "forename",
+        "surname",
+        "dob",
+        "nationality",
+        "url"
+      ],
+      "lapTimes": [
+        "raceId",
+        "driverId",
+        "lap",
+        "position",
+        "time",
+        "milliseconds"
+      ],
+      "pitStops": [
+        "raceId",
+        "driverId",
+        "stop",
+        "lap",
+        "time",
+        "duration",
+        "milliseconds"
+      ],
+      "qualifying": [
+        "qualifyId",
+        "raceId",
+        "driverId",
+        "constructorId",
+        "number",
+        "position",
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "races": [
+        "raceId",
+        "year",
+        "round",
+        "circuitId",
+        "name",
+        "date",
+        "time",
+        "url"
+      ],
+      "results": [
+        "resultId",
+        "raceId",
+        "driverId",
+        "constructorId",
+        "number",
+        "grid",
+        "position",
+        "positionText",
+        "positionOrder",
+        "points",
+        "laps",
+        "time",
+        "milliseconds",
+        "fastestLap",
+        "rank",
+        "fastestLapTime",
+        "fastestLapSpeed",
+        "statusId"
+      ],
+      "seasons": [
+        "year",
+        "url"
+      ],
+      "status": [
+        "statusId",
+        "status"
+      ]
+    }
+  },
+  "game_1": {
+    "split": "train",
+    "sha256": "b988661bebc7b34de11e3c1a5cd70b8f9d431bbc5c6ee191e688a7889944be0b",
+    "schema": {
+      "Plays_Games": [
+        "StuID",
+        "GameID",
+        "Hours_Played"
+      ],
+      "SportsInfo": [
+        "StuID",
+        "SportName",
+        "HoursPerWeek",
+        "GamesPlayed",
+        "OnScholarship"
+      ],
+      "Student": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ],
+      "Video_Games": [
+        "GameID",
+        "GName",
+        "GType"
+      ]
+    }
+  },
+  "game_injury": {
+    "split": "train",
+    "sha256": "5c4ab959ae9249dbdd075b639b740e5fa3397f25645904d80479b886d34238be",
+    "schema": {
+      "game": [
+        "stadium_id",
+        "id",
+        "Season",
+        "Date",
+        "Home_team",
+        "Away_team",
+        "Score",
+        "Competition"
+      ],
+      "injury_accident": [
+        "game_id",
+        "id",
+        "Player",
+        "Injury",
+        "Number_of_matches",
+        "Source"
+      ],
+      "stadium": [
+        "id",
+        "name",
+        "Home_Games",
+        "Average_Attendance",
+        "Total_Attendance",
+        "Capacity_Percentage"
+      ]
+    }
+  },
+  "gas_company": {
+    "split": "train",
+    "sha256": "8800c43067ed4de67c7ca9bea0f8188a65b1cb9f41400b1f3c0d1cfdff85c32b",
+    "schema": {
+      "company": [
+        "Company_ID",
+        "Rank",
+        "Company",
+        "Headquarters",
+        "Main_Industry",
+        "Sales_billion",
+        "Profits_billion",
+        "Assets_billion",
+        "Market_Value"
+      ],
+      "gas_station": [
+        "Station_ID",
+        "Open_Year",
+        "Location",
+        "Manager_Name",
+        "Vice_Manager_Name",
+        "Representative_Name"
+      ],
+      "station_company": [
+        "Station_ID",
+        "Company_ID",
+        "Rank_of_the_Year"
+      ]
+    }
+  },
+  "gymnast": {
+    "split": "train",
+    "sha256": "99e04d7903f4adc48e195c74c83c9247d068381781768a061015d8d0c6fbcdfa",
+    "schema": {
+      "gymnast": [
+        "Gymnast_ID",
+        "Floor_Exercise_Points",
+        "Pommel_Horse_Points",
+        "Rings_Points",
+        "Vault_Points",
+        "Parallel_Bars_Points",
+        "Horizontal_Bar_Points",
+        "Total_Points"
+      ],
+      "people": [
+        "People_ID",
+        "Name",
+        "Age",
+        "Height",
+        "Hometown"
+      ]
+    }
+  },
+  "hospital_1": {
+    "split": "train",
+    "sha256": "9814885b9c315749a4b57d4532e489260640eb79daf3f06b8de465aa27416dd1",
+    "schema": {
+      "Affiliated_With": [
+        "Physician",
+        "Department",
+        "PrimaryAffiliation"
+      ],
+      "Appointment": [
+        "AppointmentID",
+        "Patient",
+        "PrepNurse",
+        "Physician",
+        "Start",
+        "End",
+        "ExaminationRoom"
+      ],
+      "Block": [
+        "BlockFloor",
+        "BlockCode"
+      ],
+      "Department": [
+        "DepartmentID",
+        "Name",
+        "Head"
+      ],
+      "Medication": [
+        "Code",
+        "Name",
+        "Brand",
+        "Description"
+      ],
+      "Nurse": [
+        "EmployeeID",
+        "Name",
+        "Position",
+        "Registered",
+        "SSN"
+      ],
+      "On_Call": [
+        "Nurse",
+        "BlockFloor",
+        "BlockCode",
+        "OnCallStart",
+        "OnCallEnd"
+      ],
+      "Patient": [
+        "SSN",
+        "Name",
+        "Address",
+        "Phone",
+        "InsuranceID",
+        "PCP"
+      ],
+      "Physician": [
+        "EmployeeID",
+        "Name",
+        "Position",
+        "SSN"
+      ],
+      "Prescribes": [
+        "Physician",
+        "Patient",
+        "Medication",
+        "Date",
+        "Appointment",
+        "Dose"
+      ],
+      "Procedures": [
+        "Code",
+        "Name",
+        "Cost"
+      ],
+      "Room": [
+        "RoomNumber",
+        "RoomType",
+        "BlockFloor",
+        "BlockCode",
+        "Unavailable"
+      ],
+      "Stay": [
+        "StayID",
+        "Patient",
+        "Room",
+        "StayStart",
+        "StayEnd"
+      ],
+      "Trained_In": [
+        "Physician",
+        "Treatment",
+        "CertificationDate",
+        "CertificationExpires"
+      ],
+      "Undergoes": [
+        "Patient",
+        "Procedures",
+        "Stay",
+        "DateUndergoes",
+        "Physician",
+        "AssistingNurse"
+      ]
+    }
+  },
+  "hr_1": {
+    "split": "train",
+    "sha256": "5e3358561f210b2f75d9ced5eafc13744c773f3f27eb8e0967afddd21fb25350",
+    "schema": {
+      "countries": [
+        "COUNTRY_ID",
+        "COUNTRY_NAME",
+        "REGION_ID"
+      ],
+      "departments": [
+        "DEPARTMENT_ID",
+        "DEPARTMENT_NAME",
+        "MANAGER_ID",
+        "LOCATION_ID"
+      ],
+      "employees": [
+        "EMPLOYEE_ID",
+        "FIRST_NAME",
+        "LAST_NAME",
+        "EMAIL",
+        "PHONE_NUMBER",
+        "HIRE_DATE",
+        "JOB_ID",
+        "SALARY",
+        "COMMISSION_PCT",
+        "MANAGER_ID",
+        "DEPARTMENT_ID"
+      ],
+      "job_history": [
+        "EMPLOYEE_ID",
+        "START_DATE",
+        "END_DATE",
+        "JOB_ID",
+        "DEPARTMENT_ID"
+      ],
+      "jobs": [
+        "JOB_ID",
+        "JOB_TITLE",
+        "MIN_SALARY",
+        "MAX_SALARY"
+      ],
+      "locations": [
+        "LOCATION_ID",
+        "STREET_ADDRESS",
+        "POSTAL_CODE",
+        "CITY",
+        "STATE_PROVINCE",
+        "COUNTRY_ID"
+      ],
+      "regions": [
+        "REGION_ID",
+        "REGION_NAME"
+      ]
+    }
+  },
+  "icfp_1": {
+    "split": "train",
+    "sha256": "e616296ac28a94dc686047a34ee57b8e058c959a8fb0170a8d8e59db3853368a",
+    "schema": {
+      "Authors": [
+        "authID",
+        "lname",
+        "fname"
+      ],
+      "Authorship": [
+        "authID",
+        "instID",
+        "paperID",
+        "authOrder"
+      ],
+      "Inst": [
+        "instID",
+        "name",
+        "country"
+      ],
+      "Papers": [
+        "paperID",
+        "title"
+      ]
+    }
+  },
+  "inn_1": {
+    "split": "train",
+    "sha256": "96c5f2c08f90a0c378960e320c53d74ddcf8b40e4d75c831a689547b7ecc2569",
+    "schema": {
+      "Reservations": [
+        "Code",
+        "Room",
+        "CheckIn",
+        "CheckOut",
+        "Rate",
+        "LastName",
+        "FirstName",
+        "Adults",
+        "Kids"
+      ],
+      "Rooms": [
+        "RoomId",
+        "roomName",
+        "beds",
+        "bedType",
+        "maxOccupancy",
+        "basePrice",
+        "decor"
+      ]
+    }
+  },
+  "insurance_and_eClaims": {
+    "split": "train",
+    "sha256": "62d20c5b8e7c6af8ba844ae523cefe91779d3a1f0a096a784524390d96863595",
+    "schema": {
+      "Claim_Headers": [
+        "Claim_Header_ID",
+        "Claim_Status_Code",
+        "Claim_Type_Code",
+        "Policy_ID",
+        "Date_of_Claim",
+        "Date_of_Settlement",
+        "Amount_Claimed",
+        "Amount_Piad"
+      ],
+      "Claims_Documents": [
+        "Claim_ID",
+        "Document_Type_Code",
+        "Created_by_Staff_ID",
+        "Created_Date"
+      ],
+      "Claims_Processing": [
+        "Claim_Processing_ID",
+        "Claim_ID",
+        "Claim_Outcome_Code",
+        "Claim_Stage_ID",
+        "Staff_ID"
+      ],
+      "Claims_Processing_Stages": [
+        "Claim_Stage_ID",
+        "Next_Claim_Stage_ID",
+        "Claim_Status_Name",
+        "Claim_Status_Description"
+      ],
+      "Customers": [
+        "Customer_ID",
+        "Customer_Details"
+      ],
+      "Policies": [
+        "Policy_ID",
+        "Customer_ID",
+        "Policy_Type_Code",
+        "Start_Date",
+        "End_Date"
+      ],
+      "Staff": [
+        "Staff_ID",
+        "Staff_Details"
+      ]
+    }
+  },
+  "insurance_fnol": {
+    "split": "train",
+    "sha256": "e52f4ba1301a45ea367ac56138ada91c5cabecf7b18454bfea80c59743547f6f",
+    "schema": {
+      "Available_Policies": [
+        "Policy_ID",
+        "policy_type_code",
+        "Customer_Phone"
+      ],
+      "Claims": [
+        "Claim_ID",
+        "FNOL_ID",
+        "Effective_Date"
+      ],
+      "Customers": [
+        "Customer_ID",
+        "Customer_name"
+      ],
+      "Customers_Policies": [
+        "Customer_ID",
+        "Policy_ID",
+        "Date_Opened",
+        "Date_Closed"
+      ],
+      "First_Notification_of_Loss": [
+        "FNOL_ID",
+        "Customer_ID",
+        "Policy_ID",
+        "Service_ID"
+      ],
+      "Services": [
+        "Service_ID",
+        "Service_name"
+      ],
+      "Settlements": [
+        "Settlement_ID",
+        "Claim_ID",
+        "Effective_Date",
+        "Settlement_Amount"
+      ]
+    }
+  },
+  "insurance_policies": {
+    "split": "train",
+    "sha256": "78d46ef4ac473552b94ae9b380aec85c33bf98a8512e24612cdc05c60405d2e4",
+    "schema": {
+      "Claims": [
+        "Claim_ID",
+        "Policy_ID",
+        "Date_Claim_Made",
+        "Date_Claim_Settled",
+        "Amount_Claimed",
+        "Amount_Settled"
+      ],
+      "Customer_Policies": [
+        "Policy_ID",
+        "Customer_ID",
+        "Policy_Type_Code",
+        "Start_Date",
+        "End_Date"
+      ],
+      "Customers": [
+        "Customer_ID",
+        "Customer_Details"
+      ],
+      "Payments": [
+        "Payment_ID",
+        "Settlement_ID",
+        "Payment_Method_Code",
+        "Date_Payment_Made",
+        "Amount_Payment"
+      ],
+      "Settlements": [
+        "Settlement_ID",
+        "Claim_ID",
+        "Date_Claim_Made",
+        "Date_Claim_Settled",
+        "Amount_Claimed",
+        "Amount_Settled",
+        "Customer_Policy_ID"
+      ]
+    }
+  },
+  "journal_committee": {
+    "split": "train",
+    "sha256": "669e6bc2ca07838e7a3d225b190387fc003e267d3a9fc4ae03056f5699dfae39",
+    "schema": {
+      "editor": [
+        "Editor_ID",
+        "Name",
+        "Age"
+      ],
+      "journal": [
+        "Journal_ID",
+        "Date",
+        "Theme",
+        "Sales"
+      ],
+      "journal_committee": [
+        "Editor_ID",
+        "Journal_ID",
+        "Work_Type"
+      ]
+    }
+  },
+  "loan_1": {
+    "split": "train",
+    "sha256": "b5142ff67a31901ebea4003f89ab8e9d8182217721072cf3aa0f86916feee663",
+    "schema": {
+      "bank": [
+        "branch_ID",
+        "bname",
+        "no_of_customers",
+        "city",
+        "state"
+      ],
+      "customer": [
+        "cust_ID",
+        "cust_name",
+        "acc_type",
+        "acc_bal",
+        "no_of_loans",
+        "credit_score",
+        "branch_ID",
+        "state"
+      ],
+      "loan": [
+        "loan_ID",
+        "loan_type",
+        "cust_ID",
+        "branch_ID",
+        "amount"
+      ]
+    }
+  },
+  "local_govt_and_lot": {
+    "split": "train",
+    "sha256": "6b3f0b4d537e6a784df4c0b17445ae891075a099fcdc172024524ed6e4dc8005",
+    "schema": {
+      "Customer_Event_Notes": [
+        "Customer_Event_Note_ID",
+        "Customer_Event_ID",
+        "service_type_code",
+        "resident_id",
+        "property_id",
+        "date_moved_in"
+      ],
+      "Customer_Events": [
+        "Customer_Event_ID",
+        "customer_id",
+        "date_moved_in",
+        "property_id",
+        "resident_id",
+        "thing_id"
+      ],
+      "Customers": [
+        "customer_id",
+        "customer_details"
+      ],
+      "Organizations": [
+        "organization_id",
+        "parent_organization_id",
+        "organization_details"
+      ],
+      "Properties": [
+        "property_id",
+        "property_type_code",
+        "property_address",
+        "other_details"
+      ],
+      "Residents": [
+        "resident_id",
+        "property_id",
+        "date_moved_in",
+        "date_moved_out",
+        "other_details"
+      ],
+      "Residents_Services": [
+        "resident_id",
+        "service_id",
+        "date_moved_in",
+        "property_id",
+        "date_requested",
+        "date_provided",
+        "other_details"
+      ],
+      "Services": [
+        "service_id",
+        "organization_id",
+        "service_type_code",
+        "service_details"
+      ],
+      "Things": [
+        "thing_id",
+        "organization_id",
+        "Type_of_Thing_Code",
+        "service_type_code",
+        "service_details"
+      ],
+      "Timed_Locations_of_Things": [
+        "thing_id",
+        "Date_and_Time",
+        "Location_Code"
+      ],
+      "Timed_Status_of_Things": [
+        "thing_id",
+        "Date_and_Date",
+        "Status_of_Thing_Code"
+      ]
+    }
+  },
+  "local_govt_in_alabama": {
+    "split": "train",
+    "sha256": "f019a15a37c83e9bf3d6fb3831f242714a5629b5e83886201dbf65fb1a6d35fa",
+    "schema": {
+      "Events": [
+        "Event_ID",
+        "Service_ID",
+        "Event_Details"
+      ],
+      "Participants": [
+        "Participant_ID",
+        "Participant_Type_Code",
+        "Participant_Details"
+      ],
+      "Participants_in_Events": [
+        "Event_ID",
+        "Participant_ID"
+      ],
+      "Services": [
+        "Service_ID",
+        "Service_Type_Code"
+      ]
+    }
+  },
+  "local_govt_mdm": {
+    "split": "train",
+    "sha256": "d0ebfc3700908467260642cd68906225899d55f4932a2fa65f84001f871f396c",
+    "schema": {
+      "Benefits_Overpayments": [
+        "council_tax_id",
+        "cmi_cross_ref_id"
+      ],
+      "Business_Rates": [
+        "business_rates_id",
+        "cmi_cross_ref_id"
+      ],
+      "CMI_Cross_References": [
+        "cmi_cross_ref_id",
+        "master_customer_id",
+        "source_system_code"
+      ],
+      "Council_Tax": [
+        "council_tax_id",
+        "cmi_cross_ref_id"
+      ],
+      "Customer_Master_Index": [
+        "master_customer_id",
+        "cmi_details"
+      ],
+      "Electoral_Register": [
+        "electoral_register_id",
+        "cmi_cross_ref_id"
+      ],
+      "Parking_Fines": [
+        "council_tax_id",
+        "cmi_cross_ref_id"
+      ],
+      "Rent_Arrears": [
+        "council_tax_id",
+        "cmi_cross_ref_id"
+      ]
+    }
+  },
+  "machine_repair": {
+    "split": "train",
+    "sha256": "7f0c84fe10eada47019897bc6301ac5d6944b6b1a7e3f9929e0e7de68195c6ac",
+    "schema": {
+      "machine": [
+        "Machine_ID",
+        "Making_Year",
+        "Class",
+        "Team",
+        "Machine_series",
+        "value_points",
+        "quality_rank"
+      ],
+      "repair": [
+        "repair_ID",
+        "name",
+        "Launch_Date",
+        "Notes"
+      ],
+      "repair_assignment": [
+        "technician_id",
+        "repair_ID",
+        "Machine_ID"
+      ],
+      "technician": [
+        "technician_id",
+        "Name",
+        "Team",
+        "Starting_Year",
+        "Age"
+      ]
+    }
+  },
+  "manufactory_1": {
+    "split": "train",
+    "sha256": "37043ca40871d69b718825ebd3c25748f3c74a71e9b457dc2bb4d01bd7b2ebe1",
+    "schema": {
+      "Manufacturers": [
+        "Code",
+        "Name",
+        "Headquarter",
+        "Founder",
+        "Revenue"
+      ],
+      "Products": [
+        "Code",
+        "Name",
+        "Price",
+        "Manufacturer"
+      ]
+    }
+  },
+  "manufacturer": {
+    "split": "train",
+    "sha256": "f3b5d248bef1774eadc4f5a68c187ac5485ac1017c8937c1df282abd4515ae06",
+    "schema": {
+      "furniture": [
+        "Furniture_ID",
+        "Name",
+        "Num_of_Component",
+        "Market_Rate"
+      ],
+      "furniture_manufacte": [
+        "Manufacturer_ID",
+        "Furniture_ID",
+        "Price_in_Dollar"
+      ],
+      "manufacturer": [
+        "Manufacturer_ID",
+        "Open_Year",
+        "Name",
+        "Num_of_Factories",
+        "Num_of_Shops"
+      ]
+    }
+  },
+  "match_season": {
+    "split": "train",
+    "sha256": "51f029a0762ce7cf2957ba38666da08f1a185f8db7f66f9d4c056d0fb6b527e5",
+    "schema": {
+      "country": [
+        "Country_id",
+        "Country_name",
+        "Capital",
+        "Official_native_language"
+      ],
+      "match_season": [
+        "Season",
+        "Player",
+        "Position",
+        "Country",
+        "Team",
+        "Draft_Pick_Number",
+        "Draft_Class",
+        "College"
+      ],
+      "player": [
+        "Player_ID",
+        "Player",
+        "Years_Played",
+        "Total_WL",
+        "Singles_WL",
+        "Doubles_WL",
+        "Team"
+      ],
+      "team": [
+        "Team_id",
+        "Name"
+      ]
+    }
+  },
+  "medicine_enzyme_interaction": {
+    "split": "train",
+    "sha256": "810035b240955e7d0a6171c81553bd5b6b569e75d2ee896cafc363a53af2ce02",
+    "schema": {
+      "enzyme": [
+        "id",
+        "name",
+        "Location",
+        "Product",
+        "Chromosome",
+        "OMIM",
+        "Porphyria"
+      ],
+      "medicine": [
+        "id",
+        "name",
+        "Trade_Name",
+        "FDA_approved"
+      ],
+      "medicine_enzyme_interaction": [
+        "enzyme_id",
+        "medicine_id",
+        "interaction_type"
+      ]
+    }
+  },
+  "mountain_photos": {
+    "split": "train",
+    "sha256": "3f61a547dcc356913fb34095f9533d20c3710ad4eb3740f507115c4fd44ce32f",
+    "schema": {
+      "camera_lens": [
+        "id",
+        "brand",
+        "name",
+        "focal_length_mm",
+        "max_aperture"
+      ],
+      "mountain": [
+        "id",
+        "name",
+        "Height",
+        "Prominence",
+        "Range",
+        "Country"
+      ],
+      "photos": [
+        "id",
+        "camera_lens_id",
+        "mountain_id",
+        "color",
+        "name"
+      ]
+    }
+  },
+  "movie_1": {
+    "split": "train",
+    "sha256": "71b33287968e5238593ea7154e4e38a03be3680ff84bf338d9cbb3206cf6ea3e",
+    "schema": {
+      "Movie": [
+        "mID",
+        "title",
+        "year",
+        "director"
+      ],
+      "Rating": [
+        "rID",
+        "mID",
+        "stars",
+        "ratingDate"
+      ],
+      "Reviewer": [
+        "rID",
+        "name"
+      ]
+    }
+  },
+  "museum_visit": {
+    "split": "test",
+    "sha256": "3217aee38d8e3661d374bf025591b7164a1179c568ef5d20f3c338035fc6e1dd",
+    "schema": {
+      "museum": [
+        "Museum_ID",
+        "Name",
+        "Num_of_Staff",
+        "Open_Year"
+      ],
+      "visit": [
+        "Museum_ID",
+        "visitor_ID",
+        "Num_of_Ticket",
+        "Total_spent"
+      ],
+      "visitor": [
+        "ID",
+        "Name",
+        "Level_of_membership",
+        "Age"
+      ]
+    }
+  },
+  "music_1": {
+    "split": "train",
+    "sha256": "e6f56185952431c5cf6c036e463a8e8755ea9ff3e2cbe14f5ac3ebe2e850b603",
+    "schema": {
+      "artist": [
+        "artist_name",
+        "country",
+        "gender",
+        "preferred_genre"
+      ],
+      "files": [
+        "f_id",
+        "artist_name",
+        "file_size",
+        "duration",
+        "formats"
+      ],
+      "genre": [
+        "g_name",
+        "rating",
+        "most_popular_in"
+      ],
+      "song": [
+        "song_name",
+        "artist_name",
+        "country",
+        "f_id",
+        "genre_is",
+        "rating",
+        "languages",
+        "releasedate",
+        "resolution"
+      ]
+    }
+  },
+  "music_2": {
+    "split": "train",
+    "sha256": "1d2ab9310c84c5acb0c2b30f0ba52898d73a86a89c721131032260c827bdf8b9",
+    "schema": {
+      "Albums": [
+        "AId",
+        "Title",
+        "Year",
+        "Label",
+        "Type"
+      ],
+      "Band": [
+        "Id",
+        "Firstname",
+        "Lastname"
+      ],
+      "Instruments": [
+        "SongId",
+        "BandmateId",
+        "Instrument"
+      ],
+      "Performance": [
+        "SongId",
+        "Bandmate",
+        "StagePosition"
+      ],
+      "Songs": [
+        "SongId",
+        "Title"
+      ],
+      "Tracklists": [
+        "AlbumId",
+        "Position",
+        "SongId"
+      ],
+      "Vocals": [
+        "SongId",
+        "Bandmate",
+        "Type"
+      ]
+    }
+  },
+  "music_4": {
+    "split": "train",
+    "sha256": "9218150008f10c4dbb97395116dab00f68e646c90f839e00698a876ff5b7d17d",
+    "schema": {
+      "artist": [
+        "Artist_ID",
+        "Artist",
+        "Age",
+        "Famous_Title",
+        "Famous_Release_date"
+      ],
+      "music_festival": [
+        "ID",
+        "Music_Festival",
+        "Date_of_ceremony",
+        "Category",
+        "Volume",
+        "Result"
+      ],
+      "volume": [
+        "Volume_ID",
+        "Volume_Issue",
+        "Issue_Date",
+        "Weeks_on_Top",
+        "Song",
+        "Artist_ID"
+      ]
+    }
+  },
+  "musical": {
+    "split": "train",
+    "sha256": "3ac3c942bf8af489d217a1877980fdbfde2202ede336e3e5f216b35b2b47ca92",
+    "schema": {
+      "actor": [
+        "Actor_ID",
+        "Name",
+        "Musical_ID",
+        "Character",
+        "Duration",
+        "age"
+      ],
+      "musical": [
+        "Musical_ID",
+        "Name",
+        "Year",
+        "Award",
+        "Category",
+        "Nominee",
+        "Result"
+      ]
+    }
+  },
+  "network_1": {
+    "split": "test",
+    "sha256": "bec92cd9a68d6f23469a0df246429299f44caaf75eab12275784e0bb7d0aa9ca",
+    "schema": {
+      "Friend": [
+        "student_id",
+        "friend_id"
+      ],
+      "Highschooler": [
+        "ID",
+        "name",
+        "grade"
+      ],
+      "Likes": [
+        "student_id",
+        "liked_id"
+      ]
+    }
+  },
+  "network_2": {
+    "split": "train",
+    "sha256": "f49b1043d6491f0af5e084340bc3f9dcaac35ed5893a5ff021644c2cb3428936",
+    "schema": {
+      "Person": [
+        "name",
+        "age",
+        "city",
+        "gender",
+        "job"
+      ],
+      "PersonFriend": [
+        "name",
+        "friend",
+        "year"
+      ]
+    }
+  },
+  "news_report": {
+    "split": "train",
+    "sha256": "15522dd21fe7c0f13bbc67fe468d48a70d10561dcf8659e0b821e7e18ce4f048",
+    "schema": {
+      "event": [
+        "Event_ID",
+        "Date",
+        "Venue",
+        "Name",
+        "Event_Attendance"
+      ],
+      "journalist": [
+        "journalist_ID",
+        "Name",
+        "Nationality",
+        "Age",
+        "Years_working"
+      ],
+      "news_report": [
+        "journalist_ID",
+        "Event_ID",
+        "Work_Type"
+      ]
+    }
+  },
+  "orchestra": {
+    "split": "test",
+    "sha256": "13b64af1cf6fcbd34953a44f951b2bf79bedc000b344549212dac1a9345e2f86",
+    "schema": {
+      "conductor": [
+        "Conductor_ID",
+        "Name",
+        "Age",
+        "Nationality",
+        "Year_of_Work"
+      ],
+      "orchestra": [
+        "Orchestra_ID",
+        "Orchestra",
+        "Conductor_ID",
+        "Record_Company",
+        "Year_of_Founded",
+        "Major_Record_Format"
+      ],
+      "performance": [
+        "Performance_ID",
+        "Orchestra_ID",
+        "Type",
+        "Date",
+        "Official_ratings_(millions)",
+        "Weekly_rank",
+        "Share"
+      ],
+      "show": [
+        "Show_ID",
+        "Performance_ID",
+        "If_first_show",
+        "Result",
+        "Attendance"
+      ]
+    }
+  },
+  "party_host": {
+    "split": "train",
+    "sha256": "15fe4143a5e920b5635024750a8720cb13a0dfce4e3c3e15d805187dc436f435",
+    "schema": {
+      "host": [
+        "Host_ID",
+        "Name",
+        "Nationality",
+        "Age"
+      ],
+      "party": [
+        "Party_ID",
+        "Party_Theme",
+        "Location",
+        "First_year",
+        "Last_year",
+        "Number_of_hosts"
+      ],
+      "party_host": [
+        "Party_ID",
+        "Host_ID",
+        "Is_Main_in_Charge"
+      ]
+    }
+  },
+  "party_people": {
+    "split": "train",
+    "sha256": "655368bccbfbe732c0fc0f4525ed1587a3a571e7ae661ee040db92014e72d6f4",
+    "schema": {
+      "member": [
+        "Member_ID",
+        "Member_Name",
+        "Party_ID",
+        "In_office"
+      ],
+      "party": [
+        "Party_ID",
+        "Minister",
+        "Took_office",
+        "Left_office",
+        "Region_ID",
+        "Party_name"
+      ],
+      "party_events": [
+        "Event_ID",
+        "Event_Name",
+        "Party_ID",
+        "Member_in_charge_ID"
+      ],
+      "region": [
+        "Region_ID",
+        "Region_name",
+        "Date",
+        "Label",
+        "Format",
+        "Catalogue"
+      ]
+    }
+  },
+  "performance_attendance": {
+    "split": "train",
+    "sha256": "6b8e83a87f12847653244e6c68d28d2d464c9e62d0abf424422f67b015855da1",
+    "schema": {
+      "member": [
+        "Member_ID",
+        "Name",
+        "Nationality",
+        "Role"
+      ],
+      "member_attendance": [
+        "Member_ID",
+        "Performance_ID",
+        "Num_of_Pieces"
+      ],
+      "performance": [
+        "Performance_ID",
+        "Date",
+        "Host",
+        "Location",
+        "Attendance"
+      ]
+    }
+  },
+  "perpetrator": {
+    "split": "train",
+    "sha256": "752ddb2c9d1024d92caa25afe441afa337028f8dd947373aec15b82ed53a35b6",
+    "schema": {
+      "people": [
+        "People_ID",
+        "Name",
+        "Height",
+        "Weight",
+        "Home Town"
+      ],
+      "perpetrator": [
+        "Perpetrator_ID",
+        "People_ID",
+        "Date",
+        "Year",
+        "Location",
+        "Country",
+        "Killed",
+        "Injured"
+      ]
+    }
+  },
+  "pets_1": {
+    "split": "test",
+    "sha256": "8ffe0ea9b3b034ca8860a2f18300a98c7583ce2522ea195726a04803f675e5bb",
+    "schema": {
+      "Has_Pet": [
+        "StuID",
+        "PetID"
+      ],
+      "Pets": [
+        "PetID",
+        "PetType",
+        "pet_age",
+        "weight"
+      ],
+      "Student": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ]
+    }
+  },
+  "phone_1": {
+    "split": "train",
+    "sha256": "d4c874e411976e7b8a971cdb3f0685dc5d2f40f4ab225260aa8cd143b4ab76f7",
+    "schema": {
+      "chip_model": [
+        "Model_name",
+        "Launch_year",
+        "RAM_MiB",
+        "ROM_MiB",
+        "Slots",
+        "WiFi",
+        "Bluetooth"
+      ],
+      "phone": [
+        "Company_name",
+        "Hardware_Model_name",
+        "Accreditation_type",
+        "Accreditation_level",
+        "Date",
+        "chip_model",
+        "screen_mode"
+      ],
+      "screen_mode": [
+        "Graphics_mode",
+        "Char_cells",
+        "Pixels",
+        "Hardware_colours",
+        "used_kb",
+        "map",
+        "Type"
+      ]
+    }
+  },
+  "phone_market": {
+    "split": "train",
+    "sha256": "eb035586e49616661b170ed754960f64306b38839dc20a758a5aaedfc8022050",
+    "schema": {
+      "market": [
+        "Market_ID",
+        "District",
+        "Num_of_employees",
+        "Num_of_shops",
+        "Ranking"
+      ],
+      "phone": [
+        "Name",
+        "Phone_ID",
+        "Memory_in_G",
+        "Carrier",
+        "Price"
+      ],
+      "phone_market": [
+        "Market_ID",
+        "Phone_ID",
+        "Num_of_stock"
+      ]
+    }
+  },
+  "pilot_record": {
+    "split": "train",
+    "sha256": "dd48d8266693a1ea33b2af4fba49787a0d36bb35686d8497da5ea72bc82edd4e",
+    "schema": {
+      "aircraft": [
+        "Aircraft_ID",
+        "Order_Year",
+        "Manufacturer",
+        "Model",
+        "Fleet_Series",
+        "Powertrain",
+        "Fuel_Propulsion"
+      ],
+      "pilot": [
+        "Pilot_ID",
+        "Pilot_name",
+        "Rank",
+        "Age",
+        "Nationality",
+        "Position",
+        "Join_Year",
+        "Team"
+      ],
+      "pilot_record": [
+        "Record_ID",
+        "Pilot_ID",
+        "Aircraft_ID",
+        "Date"
+      ]
+    }
+  },
+  "poker_player": {
+    "split": "test",
+    "sha256": "63fffd7b68524f07a742a74b74b95a4ba178e6419f3574b9ee78b8dda1df46ba",
+    "schema": {
+      "people": [
+        "People_ID",
+        "Nationality",
+        "Name",
+        "Birth_Date",
+        "Height"
+      ],
+      "poker_player": [
+        "Poker_Player_ID",
+        "People_ID",
+        "Final_Table_Made",
+        "Best_Finish",
+        "Money_Rank",
+        "Earnings"
+      ]
+    }
+  },
+  "product_catalog": {
+    "split": "train",
+    "sha256": "818f8d5d6eca960ad28bc088d87085a1cf4fed4aa0c59fdb016784b5d23bd70a",
+    "schema": {
+      "Attribute_Definitions": [
+        "attribute_id",
+        "attribute_name",
+        "attribute_data_type"
+      ],
+      "Catalog_Contents": [
+        "catalog_entry_id",
+        "catalog_level_number",
+        "parent_entry_id",
+        "previous_entry_id",
+        "next_entry_id",
+        "catalog_entry_name",
+        "product_stock_number",
+        "price_in_dollars",
+        "price_in_euros",
+        "price_in_pounds",
+        "capacity",
+        "length",
+        "height",
+        "width"
+      ],
+      "Catalog_Contents_Additional_Attributes": [
+        "catalog_entry_id",
+        "catalog_level_number",
+        "attribute_id",
+        "attribute_value"
+      ],
+      "Catalog_Structure": [
+        "catalog_level_number",
+        "catalog_id",
+        "catalog_level_name"
+      ],
+      "Catalogs": [
+        "catalog_id",
+        "catalog_name",
+        "catalog_publisher",
+        "date_of_publication",
+        "date_of_latest_revision"
+      ]
+    }
+  },
+  "products_for_hire": {
+    "split": "train",
+    "sha256": "f8ee0888cf7788ae89576350484a5045fe8416c727ba5f623096540c82c89c3f",
+    "schema": {
+      "Bookings": [
+        "booking_id",
+        "customer_id",
+        "booking_status_code",
+        "returned_damaged_yn",
+        "booking_start_date",
+        "booking_end_date",
+        "count_hired",
+        "amount_payable",
+        "amount_of_discount",
+        "amount_outstanding",
+        "amount_of_refund"
+      ],
+      "Customers": [
+        "customer_id",
+        "coupon_id",
+        "good_or_bad_customer",
+        "first_name",
+        "last_name",
+        "gender_mf",
+        "date_became_customer",
+        "date_last_hire"
+      ],
+      "Discount_Coupons": [
+        "coupon_id",
+        "date_issued",
+        "coupon_amount"
+      ],
+      "Payments": [
+        "payment_id",
+        "booking_id",
+        "customer_id",
+        "payment_type_code",
+        "amount_paid_in_full_yn",
+        "payment_date",
+        "amount_due",
+        "amount_paid"
+      ],
+      "Products_Booked": [
+        "booking_id",
+        "product_id",
+        "returned_yn",
+        "returned_late_yn",
+        "booked_count",
+        "booked_amount"
+      ],
+      "Products_for_Hire": [
+        "product_id",
+        "product_type_code",
+        "daily_hire_cost",
+        "product_name",
+        "product_description"
+      ],
+      "View_Product_Availability": [
+        "product_id",
+        "booking_id",
+        "status_date",
+        "available_yn"
+      ]
+    }
+  },
+  "products_gen_characteristics": {
+    "split": "train",
+    "sha256": "5b964952f7d61b20885b5a90e0cde1e5d2bceb19ee57bdb21fc8f2fdd2ade331",
+    "schema": {
+      "Characteristics": [
+        "characteristic_id",
+        "characteristic_type_code",
+        "characteristic_data_type",
+        "characteristic_name",
+        "other_characteristic_details"
+      ],
+      "Product_Characteristics": [
+        "product_id",
+        "characteristic_id",
+        "product_characteristic_value"
+      ],
+      "Products": [
+        "product_id",
+        "color_code",
+        "product_category_code",
+        "product_name",
+        "typical_buying_price",
+        "typical_selling_price",
+        "product_description",
+        "other_product_details"
+      ],
+      "Ref_Characteristic_Types": [
+        "characteristic_type_code",
+        "characteristic_type_description"
+      ],
+      "Ref_Colors": [
+        "color_code",
+        "color_description"
+      ],
+      "Ref_Product_Categories": [
+        "product_category_code",
+        "product_category_description",
+        "unit_of_measure"
+      ]
+    }
+  },
+  "program_share": {
+    "split": "validation",
+    "sha256": "76b2a7ef2e13b04c3085998e08c7c9224a1c195b76073b29e96b2bdb007c98c6",
+    "schema": {
+      "broadcast": [
+        "Channel_ID",
+        "Program_ID",
+        "Time_of_day"
+      ],
+      "broadcast_share": [
+        "Channel_ID",
+        "Program_ID",
+        "Date",
+        "Share_in_percent"
+      ],
+      "channel": [
+        "Channel_ID",
+        "Name",
+        "Owner",
+        "Share_in_percent",
+        "Rating_in_percent"
+      ],
+      "program": [
+        "Program_ID",
+        "Name",
+        "Origin",
+        "Launch",
+        "Owner"
+      ]
+    }
+  },
+  "protein_institute": {
+    "split": "validation",
+    "sha256": "b13b84cabf62d1e2a3dfd9f54687acd7df73b8f51e5f7111e9b335c7f0189096",
+    "schema": {
+      "Institution": [
+        "Institution_id",
+        "Institution",
+        "Location",
+        "Founded",
+        "Type",
+        "Enrollment",
+        "Team",
+        "Primary_Conference",
+        "building_id"
+      ],
+      "building": [
+        "building_id",
+        "Name",
+        "Street_address",
+        "Years_as_tallest",
+        "Height_feet",
+        "Floors"
+      ],
+      "protein": [
+        "common_name",
+        "protein_name",
+        "divergence_from_human_lineage",
+        "accession_number",
+        "sequence_length",
+        "sequence_identity_to_human_protein",
+        "Institution_id"
+      ]
+    }
+  },
+  "race_track": {
+    "split": "train",
+    "sha256": "812a03deb99828f6a2ed62674f0678984cc759a6253b177e4da78e470f48e2db",
+    "schema": {
+      "race": [
+        "Race_ID",
+        "Name",
+        "Class",
+        "Date",
+        "Track_ID"
+      ],
+      "track": [
+        "Track_ID",
+        "Name",
+        "Location",
+        "Seating",
+        "Year_Opened"
+      ]
+    }
+  },
+  "railway": {
+    "split": "train",
+    "sha256": "8df66ea51b3845868e5fd7b218eeb691cd6792de16ec8536c145d42e16b355fd",
+    "schema": {
+      "manager": [
+        "Manager_ID",
+        "Name",
+        "Country",
+        "Working_year_starts",
+        "Age",
+        "Level"
+      ],
+      "railway": [
+        "Railway_ID",
+        "Railway",
+        "Builder",
+        "Built",
+        "Wheels",
+        "Location",
+        "ObjectNumber"
+      ],
+      "railway_manage": [
+        "Railway_ID",
+        "Manager_ID",
+        "From_Year"
+      ],
+      "train": [
+        "Train_ID",
+        "Train_Num",
+        "Name",
+        "From",
+        "Arrival",
+        "Railway_ID"
+      ]
+    }
+  },
+  "real_estate_properties": {
+    "split": "test",
+    "sha256": "5d0bd83afa93a843e68f892d8430fe625d7ed2508aae00a341926b0b5b478a29",
+    "schema": {
+      "Other_Available_Features": [
+        "feature_id",
+        "feature_type_code",
+        "feature_name",
+        "feature_description"
+      ],
+      "Other_Property_Features": [
+        "property_id",
+        "feature_id",
+        "property_feature_description"
+      ],
+      "Properties": [
+        "property_id",
+        "property_type_code",
+        "date_on_market",
+        "date_sold",
+        "property_name",
+        "property_address",
+        "room_count",
+        "vendor_requested_price",
+        "buyer_offered_price",
+        "agreed_selling_price",
+        "apt_feature_1",
+        "apt_feature_2",
+        "apt_feature_3",
+        "fld_feature_1",
+        "fld_feature_2",
+        "fld_feature_3",
+        "hse_feature_1",
+        "hse_feature_2",
+        "hse_feature_3",
+        "oth_feature_1",
+        "oth_feature_2",
+        "oth_feature_3",
+        "shp_feature_1",
+        "shp_feature_2",
+        "shp_feature_3",
+        "other_property_details"
+      ],
+      "Ref_Feature_Types": [
+        "feature_type_code",
+        "feature_type_name"
+      ],
+      "Ref_Property_Types": [
+        "property_type_code",
+        "property_type_description"
+      ]
+    }
+  },
+  "restaurant_1": {
+    "split": "train",
+    "sha256": "f5295466d92e97bd241caa942228793c09b2c1e42382337fbb5d90a6d797de0b",
+    "schema": {
+      "Restaurant": [
+        "ResID",
+        "ResName",
+        "Address",
+        "Rating"
+      ],
+      "Restaurant_Type": [
+        "ResTypeID",
+        "ResTypeName",
+        "ResTypeDescription"
+      ],
+      "Student": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ],
+      "Type_Of_Restaurant": [
+        "ResID",
+        "ResTypeID"
+      ],
+      "Visits_Restaurant": [
+        "StuID",
+        "ResID",
+        "Time",
+        "Spent"
+      ]
+    }
+  },
+  "riding_club": {
+    "split": "train",
+    "sha256": "7c7870709414fdfc72a2e8725da16d293555267f87e1a006c9e83b375ec892bd",
+    "schema": {
+      "club": [
+        "Club_ID",
+        "Club_name",
+        "Region",
+        "Start_year"
+      ],
+      "coach": [
+        "Coach_ID",
+        "Coach_name",
+        "Gender",
+        "Club_ID",
+        "Rank"
+      ],
+      "match_result": [
+        "Rank",
+        "Club_ID",
+        "Gold",
+        "Big_Silver",
+        "Small_Silver",
+        "Bronze",
+        "Points"
+      ],
+      "player": [
+        "Player_ID",
+        "Sponsor_name",
+        "Player_name",
+        "Gender",
+        "Residence",
+        "Occupation",
+        "Votes",
+        "Rank"
+      ],
+      "player_coach": [
+        "Player_ID",
+        "Coach_ID",
+        "Starting_year"
+      ]
+    }
+  },
+  "roller_coaster": {
+    "split": "train",
+    "sha256": "d0b3dcaf97a601063cf65b05fd251b223d22e75e7f05d4bad9539f0fb368b6c6",
+    "schema": {
+      "country": [
+        "Country_ID",
+        "Name",
+        "Population",
+        "Area",
+        "Languages"
+      ],
+      "roller_coaster": [
+        "Roller_Coaster_ID",
+        "Name",
+        "Park",
+        "Country_ID",
+        "Length",
+        "Height",
+        "Speed",
+        "Opened",
+        "Status"
+      ]
+    }
+  },
+  "sakila_1": {
+    "split": "train",
+    "sha256": "5fe25744a6e2acf29295eba0fb73a98065008c0a365b92a86de6237310a72444",
+    "schema": {
+      "actor": [
+        "actor_id",
+        "first_name",
+        "last_name",
+        "last_update"
+      ],
+      "address": [
+        "address_id",
+        "address",
+        "address2",
+        "district",
+        "city_id",
+        "postal_code",
+        "phone",
+        "last_update"
+      ],
+      "category": [
+        "category_id",
+        "name",
+        "last_update"
+      ],
+      "city": [
+        "city_id",
+        "city",
+        "country_id",
+        "last_update"
+      ],
+      "country": [
+        "country_id",
+        "country",
+        "last_update"
+      ],
+      "customer": [
+        "customer_id",
+        "store_id",
+        "first_name",
+        "last_name",
+        "email",
+        "address_id",
+        "active",
+        "create_date",
+        "last_update"
+      ],
+      "film": [
+        "film_id",
+        "title",
+        "description",
+        "release_year",
+        "language_id",
+        "original_language_id",
+        "rental_duration",
+        "rental_rate",
+        "length",
+        "replacement_cost",
+        "rating",
+        "special_features",
+        "last_update"
+      ],
+      "film_actor": [
+        "actor_id",
+        "film_id",
+        "last_update"
+      ],
+      "film_category": [
+        "film_id",
+        "category_id",
+        "last_update"
+      ],
+      "film_text": [
+        "film_id",
+        "title",
+        "description"
+      ],
+      "inventory": [
+        "inventory_id",
+        "film_id",
+        "store_id",
+        "last_update"
+      ],
+      "language": [
+        "language_id",
+        "name",
+        "last_update"
+      ],
+      "payment": [
+        "payment_id",
+        "customer_id",
+        "staff_id",
+        "rental_id",
+        "amount",
+        "payment_date",
+        "last_update"
+      ],
+      "rental": [
+        "rental_id",
+        "rental_date",
+        "inventory_id",
+        "customer_id",
+        "return_date",
+        "staff_id",
+        "last_update"
+      ],
+      "staff": [
+        "staff_id",
+        "first_name",
+        "last_name",
+        "address_id",
+        "picture",
+        "email",
+        "store_id",
+        "active",
+        "username",
+        "password",
+        "last_update"
+      ],
+      "store": [
+        "store_id",
+        "manager_staff_id",
+        "address_id",
+        "last_update"
+      ]
+    }
+  },
+  "school_bus": {
+    "split": "train",
+    "sha256": "90c6e1580bb10f8daf10f88240265eca20589d7c863112ab0b4dfa2ac3def875",
+    "schema": {
+      "driver": [
+        "Driver_ID",
+        "Name",
+        "Party",
+        "Home_city",
+        "Age"
+      ],
+      "school": [
+        "School_ID",
+        "Grade",
+        "School",
+        "Location",
+        "Type"
+      ],
+      "school_bus": [
+        "School_ID",
+        "Driver_ID",
+        "Years_Working",
+        "If_full_time"
+      ]
+    }
+  },
+  "school_finance": {
+    "split": "validation",
+    "sha256": "356307e93454a7a68823b3d064caaabaa1c9825b73427e326de72d6242c2990f",
+    "schema": {
+      "School": [
+        "School_id",
+        "School_name",
+        "Location",
+        "Mascot",
+        "Enrollment",
+        "IHSAA_Class",
+        "IHSAA_Football_Class",
+        "County"
+      ],
+      "budget": [
+        "School_id",
+        "Year",
+        "Budgeted",
+        "total_budget_percent_budgeted",
+        "Invested",
+        "total_budget_percent_invested",
+        "Budget_invested_percent"
+      ],
+      "endowment": [
+        "endowment_id",
+        "School_id",
+        "donator_name",
+        "amount"
+      ]
+    }
+  },
+  "school_player": {
+    "split": "train",
+    "sha256": "5c5a4b07a93f92ba1467202c31270a25330e578bb498eb7bfc43d393d69d2aaf",
+    "schema": {
+      "player": [
+        "Player_ID",
+        "Player",
+        "Team",
+        "Age",
+        "Position",
+        "School_ID"
+      ],
+      "school": [
+        "School_ID",
+        "School",
+        "Location",
+        "Enrollment",
+        "Founded",
+        "Denomination",
+        "Boys_or_Girls",
+        "Day_or_Boarding",
+        "Year_Entered_Competition",
+        "School_Colors"
+      ],
+      "school_details": [
+        "School_ID",
+        "Nickname",
+        "Colors",
+        "League",
+        "Class",
+        "Division"
+      ],
+      "school_performance": [
+        "School_Id",
+        "School_Year",
+        "Class_A",
+        "Class_AA"
+      ]
+    }
+  },
+  "scientist_1": {
+    "split": "train",
+    "sha256": "073d55c8f3c44afde950e389860e7a64c81ade0ff407ee44e092f9658eb8d461",
+    "schema": {
+      "AssignedTo": [
+        "Scientist",
+        "Project"
+      ],
+      "Projects": [
+        "Code",
+        "Name",
+        "Hours"
+      ],
+      "Scientists": [
+        "SSN",
+        "Name"
+      ]
+    }
+  },
+  "ship_1": {
+    "split": "validation",
+    "sha256": "41d181f77e213f55a8ad8d17ab904870b24706dd6f145ce3972cda5601ef4afe",
+    "schema": {
+      "Ship": [
+        "Ship_ID",
+        "Name",
+        "Type",
+        "Built_Year",
+        "Class",
+        "Flag"
+      ],
+      "captain": [
+        "Captain_ID",
+        "Name",
+        "Ship_ID",
+        "age",
+        "Class",
+        "Rank"
+      ]
+    }
+  },
+  "ship_mission": {
+    "split": "train",
+    "sha256": "68d9783c02a0b8b1d2890457d2e2733f1d691cd45757c5423691d76544bd04ea",
+    "schema": {
+      "mission": [
+        "Mission_ID",
+        "Ship_ID",
+        "Code",
+        "Launched_Year",
+        "Location",
+        "Speed_knots",
+        "Fate"
+      ],
+      "ship": [
+        "Ship_ID",
+        "Name",
+        "Type",
+        "Nationality",
+        "Tonnage"
+      ]
+    }
+  },
+  "shop_membership": {
+    "split": "train",
+    "sha256": "50b9361db2f9bedff4bc0546fe00b3d68d36afb94d8e7fbe0f974e4b7170b27f",
+    "schema": {
+      "branch": [
+        "Branch_ID",
+        "Name",
+        "Open_year",
+        "Address_road",
+        "City",
+        "membership_amount"
+      ],
+      "member": [
+        "Member_ID",
+        "Card_Number",
+        "Name",
+        "Hometown",
+        "Level"
+      ],
+      "membership_register_branch": [
+        "Member_ID",
+        "Branch_ID",
+        "Register_Year"
+      ],
+      "purchase": [
+        "Member_ID",
+        "Branch_ID",
+        "Year",
+        "Total_pounds"
+      ]
+    }
+  },
+  "singer": {
+    "split": "test",
+    "sha256": "5c1b72755d148c294b26d7b479307e8799b93485ac918720f953e2ab84d59a0a",
+    "schema": {
+      "singer": [
+        "Singer_ID",
+        "Name",
+        "Birth_Year",
+        "Net_Worth_Millions",
+        "Citizenship"
+      ],
+      "song": [
+        "Song_ID",
+        "Title",
+        "Singer_ID",
+        "Sales",
+        "Highest_Position"
+      ]
+    }
+  },
+  "small_bank_1": {
+    "split": "train",
+    "sha256": "981992bc10f2a98b186be259ff031d195db7393e355e475de1e3da6e0c685f16",
+    "schema": {
+      "ACCOUNTS": [
+        "custid",
+        "name"
+      ],
+      "CHECKING": [
+        "custid",
+        "balance"
+      ],
+      "SAVINGS": [
+        "custid",
+        "balance"
+      ]
+    }
+  },
+  "soccer_1": {
+    "split": "validation",
+    "sha256": "402ea587e7cc71051f4479b5c2b70dcda1ac75176af15b3a1932febee4a528e5",
+    "schema": {
+      "Country": [
+        "id",
+        "name"
+      ],
+      "League": [
+        "id",
+        "country_id",
+        "name"
+      ],
+      "Player": [
+        "id",
+        "player_api_id",
+        "player_name",
+        "player_fifa_api_id",
+        "birthday",
+        "height",
+        "weight"
+      ],
+      "Player_Attributes": [
+        "id",
+        "player_fifa_api_id",
+        "player_api_id",
+        "date",
+        "overall_rating",
+        "potential",
+        "preferred_foot",
+        "attacking_work_rate",
+        "defensive_work_rate",
+        "crossing",
+        "finishing",
+        "heading_accuracy",
+        "short_passing",
+        "volleys",
+        "dribbling",
+        "curve",
+        "free_kick_accuracy",
+        "long_passing",
+        "ball_control",
+        "acceleration",
+        "sprint_speed",
+        "agility",
+        "reactions",
+        "balance",
+        "shot_power",
+        "jumping",
+        "stamina",
+        "strength",
+        "long_shots",
+        "aggression",
+        "interceptions",
+        "positioning",
+        "vision",
+        "penalties",
+        "marking",
+        "standing_tackle",
+        "sliding_tackle",
+        "gk_diving",
+        "gk_handling",
+        "gk_kicking",
+        "gk_positioning",
+        "gk_reflexes"
+      ],
+      "Team": [
+        "id",
+        "team_api_id",
+        "team_fifa_api_id",
+        "team_long_name",
+        "team_short_name"
+      ],
+      "Team_Attributes": [
+        "id",
+        "team_fifa_api_id",
+        "team_api_id",
+        "date",
+        "buildUpPlaySpeed",
+        "buildUpPlaySpeedClass",
+        "buildUpPlayDribbling",
+        "buildUpPlayDribblingClass",
+        "buildUpPlayPassing",
+        "buildUpPlayPassingClass",
+        "buildUpPlayPositioningClass",
+        "chanceCreationPassing",
+        "chanceCreationPassingClass",
+        "chanceCreationCrossing",
+        "chanceCreationCrossingClass",
+        "chanceCreationShooting",
+        "chanceCreationShootingClass",
+        "chanceCreationPositioningClass",
+        "defencePressure",
+        "defencePressureClass",
+        "defenceAggression",
+        "defenceAggressionClass",
+        "defenceTeamWidth",
+        "defenceTeamWidthClass",
+        "defenceDefenderLineClass"
+      ]
+    }
+  },
+  "soccer_2": {
+    "split": "train",
+    "sha256": "3726fe9687d5019d22332ce917c87bb586e9a9f0c410e96ab6a09b699cb86811",
+    "schema": {
+      "College": [
+        "cName",
+        "state",
+        "enr"
+      ],
+      "Player": [
+        "pID",
+        "pName",
+        "yCard",
+        "HS"
+      ],
+      "Tryout": [
+        "pID",
+        "cName",
+        "pPos",
+        "decision"
+      ]
+    }
+  },
+  "solvency_ii": {
+    "split": "train",
+    "sha256": "5947be75bb80a8f5701f78d39b5b19d339c58d83586f4309754a9c26dfbe7577",
+    "schema": {
+      "Addresses": [
+        "Address_ID",
+        "address_details"
+      ],
+      "Agreements": [
+        "Document_ID",
+        "Event_ID"
+      ],
+      "Assets": [
+        "Asset_ID",
+        "Other_Details"
+      ],
+      "Assets_in_Events": [
+        "Asset_ID",
+        "Event_ID"
+      ],
+      "Channels": [
+        "Channel_ID",
+        "Other_Details"
+      ],
+      "Events": [
+        "Event_ID",
+        "Address_ID",
+        "Channel_ID",
+        "Event_Type_Code",
+        "Finance_ID",
+        "Location_ID"
+      ],
+      "Finances": [
+        "Finance_ID",
+        "Other_Details"
+      ],
+      "Locations": [
+        "Location_ID",
+        "Other_Details"
+      ],
+      "Parties": [
+        "Party_ID",
+        "Party_Details"
+      ],
+      "Parties_in_Events": [
+        "Party_ID",
+        "Event_ID",
+        "Role_Code"
+      ],
+      "Products": [
+        "Product_ID",
+        "Product_Type_Code",
+        "Product_Name",
+        "Product_Price"
+      ],
+      "Products_in_Events": [
+        "Product_in_Event_ID",
+        "Event_ID",
+        "Product_ID"
+      ]
+    }
+  },
+  "sports_competition": {
+    "split": "train",
+    "sha256": "ae8f322b30d1634e2cf0e3e9f033082096d469152a567e0e3014c000386f7c2f",
+    "schema": {
+      "club": [
+        "Club_ID",
+        "name",
+        "Region",
+        "Start_year"
+      ],
+      "club_rank": [
+        "Rank",
+        "Club_ID",
+        "Gold",
+        "Silver",
+        "Bronze",
+        "Total"
+      ],
+      "competition": [
+        "Competition_ID",
+        "Year",
+        "Competition_type",
+        "Country"
+      ],
+      "competition_result": [
+        "Competition_ID",
+        "Club_ID_1",
+        "Club_ID_2",
+        "Score"
+      ],
+      "player": [
+        "Player_ID",
+        "name",
+        "Position",
+        "Club_ID",
+        "Apps",
+        "Tries",
+        "Goals",
+        "Points"
+      ]
+    }
+  },
+  "station_weather": {
+    "split": "train",
+    "sha256": "2cf7d26e0036e3059a3a03e347e3aa0d63b38952e899d08fd92c5a90a6e69bb7",
+    "schema": {
+      "route": [
+        "train_id",
+        "station_id"
+      ],
+      "station": [
+        "id",
+        "network_name",
+        "services",
+        "local_authority"
+      ],
+      "train": [
+        "id",
+        "train_number",
+        "name",
+        "origin",
+        "destination",
+        "time",
+        "interval"
+      ],
+      "weekly_weather": [
+        "station_id",
+        "day_of_week",
+        "high_temperature",
+        "low_temperature",
+        "precipitation",
+        "wind_speed_mph"
+      ]
+    }
+  },
+  "store_1": {
+    "split": "train",
+    "sha256": "8d9212f03e0fcfd875750d37067c4c9ac06efaf7334e91776f687976723da26e",
+    "schema": {
+      "albums": [
+        "id",
+        "title",
+        "artist_id"
+      ],
+      "artists": [
+        "id",
+        "name"
+      ],
+      "customers": [
+        "id",
+        "first_name",
+        "last_name",
+        "company",
+        "address",
+        "city",
+        "state",
+        "country",
+        "postal_code",
+        "phone",
+        "fax",
+        "email",
+        "support_rep_id"
+      ],
+      "employees": [
+        "id",
+        "last_name",
+        "first_name",
+        "title",
+        "reports_to",
+        "birth_date",
+        "hire_date",
+        "address",
+        "city",
+        "state",
+        "country",
+        "postal_code",
+        "phone",
+        "fax",
+        "email"
+      ],
+      "genres": [
+        "id",
+        "name"
+      ],
+      "invoice_lines": [
+        "id",
+        "invoice_id",
+        "track_id",
+        "unit_price",
+        "quantity"
+      ],
+      "invoices": [
+        "id",
+        "customer_id",
+        "invoice_date",
+        "billing_address",
+        "billing_city",
+        "billing_state",
+        "billing_country",
+        "billing_postal_code",
+        "total"
+      ],
+      "media_types": [
+        "id",
+        "name"
+      ],
+      "playlist_tracks": [
+        "playlist_id",
+        "track_id"
+      ],
+      "playlists": [
+        "id",
+        "name"
+      ],
+      "tracks": [
+        "id",
+        "name",
+        "album_id",
+        "media_type_id",
+        "genre_id",
+        "composer",
+        "milliseconds",
+        "bytes",
+        "unit_price"
+      ]
+    }
+  },
+  "store_product": {
+    "split": "train",
+    "sha256": "f36004a47e0a221b56b5eab99198f0f234161399f745545b9a39338ca77a64ba",
+    "schema": {
+      "district": [
+        "District_ID",
+        "District_name",
+        "Headquartered_City",
+        "City_Population",
+        "City_Area"
+      ],
+      "product": [
+        "product_id",
+        "product",
+        "dimensions",
+        "dpi",
+        "pages_per_minute_color",
+        "max_page_size",
+        "interface"
+      ],
+      "store": [
+        "Store_ID",
+        "Store_Name",
+        "Type",
+        "Area_size",
+        "Number_of_product_category",
+        "Ranking"
+      ],
+      "store_district": [
+        "Store_ID",
+        "District_ID"
+      ],
+      "store_product": [
+        "Store_ID",
+        "Product_ID"
+      ]
+    }
+  },
+  "storm_record": {
+    "split": "train",
+    "sha256": "049c32b9dbe9973e4a054e53359ef3b3ff48d28c846ca9a59b9fa1a79f1d3c17",
+    "schema": {
+      "affected_region": [
+        "Region_id",
+        "Storm_ID",
+        "Number_city_affected"
+      ],
+      "region": [
+        "Region_id",
+        "Region_code",
+        "Region_name"
+      ],
+      "storm": [
+        "Storm_ID",
+        "Name",
+        "Dates_active",
+        "Max_speed",
+        "Damage_millions_USD",
+        "Number_Deaths"
+      ]
+    }
+  },
+  "student_1": {
+    "split": "train",
+    "sha256": "671cc99b3e2cbc52547377eecdcbb365347aa4a3ff706243d48520bcd24658df",
+    "schema": {
+      "list": [
+        "LastName",
+        "FirstName",
+        "Grade",
+        "Classroom"
+      ],
+      "teachers": [
+        "LastName",
+        "FirstName",
+        "Classroom"
+      ]
+    }
+  },
+  "student_assessment": {
+    "split": "train",
+    "sha256": "23977676ac6170ea91819d6e1a9389942335bb224fbd0a953e4cba0e25dec748",
+    "schema": {
+      "Addresses": [
+        "address_id",
+        "line_1",
+        "line_2",
+        "city",
+        "zip_postcode",
+        "state_province_county",
+        "country"
+      ],
+      "Candidate_Assessments": [
+        "candidate_id",
+        "qualification",
+        "assessment_date",
+        "asessment_outcome_code"
+      ],
+      "Candidates": [
+        "candidate_id",
+        "candidate_details"
+      ],
+      "Courses": [
+        "course_id",
+        "course_name",
+        "course_description",
+        "other_details"
+      ],
+      "People": [
+        "person_id",
+        "first_name",
+        "middle_name",
+        "last_name",
+        "cell_mobile_number",
+        "email_address",
+        "login_name",
+        "password"
+      ],
+      "People_Addresses": [
+        "person_address_id",
+        "person_id",
+        "address_id",
+        "date_from",
+        "date_to"
+      ],
+      "Student_Course_Attendance": [
+        "student_id",
+        "course_id",
+        "date_of_attendance"
+      ],
+      "Student_Course_Registrations": [
+        "student_id",
+        "course_id",
+        "registration_date"
+      ],
+      "Students": [
+        "student_id",
+        "student_details"
+      ]
+    }
+  },
+  "student_transcripts_tracking": {
+    "split": "test",
+    "sha256": "5a1f4928a1fd36f6edb31c4f054203b2e2fab6b18e5951c4f5633628f82a8e56",
+    "schema": {
+      "Addresses": [
+        "address_id",
+        "line_1",
+        "line_2",
+        "line_3",
+        "city",
+        "zip_postcode",
+        "state_province_county",
+        "country",
+        "other_address_details"
+      ],
+      "Courses": [
+        "course_id",
+        "course_name",
+        "course_description",
+        "other_details"
+      ],
+      "Degree_Programs": [
+        "degree_program_id",
+        "department_id",
+        "degree_summary_name",
+        "degree_summary_description",
+        "other_details"
+      ],
+      "Departments": [
+        "department_id",
+        "department_name",
+        "department_description",
+        "other_details"
+      ],
+      "Sections": [
+        "section_id",
+        "course_id",
+        "section_name",
+        "section_description",
+        "other_details"
+      ],
+      "Semesters": [
+        "semester_id",
+        "semester_name",
+        "semester_description",
+        "other_details"
+      ],
+      "Student_Enrolment": [
+        "student_enrolment_id",
+        "degree_program_id",
+        "semester_id",
+        "student_id",
+        "other_details"
+      ],
+      "Student_Enrolment_Courses": [
+        "student_course_id",
+        "course_id",
+        "student_enrolment_id"
+      ],
+      "Students": [
+        "student_id",
+        "current_address_id",
+        "permanent_address_id",
+        "first_name",
+        "middle_name",
+        "last_name",
+        "cell_mobile_number",
+        "email_address",
+        "ssn",
+        "date_first_registered",
+        "date_left",
+        "other_student_details"
+      ],
+      "Transcript_Contents": [
+        "student_course_id",
+        "transcript_id"
+      ],
+      "Transcripts": [
+        "transcript_id",
+        "transcript_date",
+        "other_details"
+      ]
+    }
+  },
+  "swimming": {
+    "split": "train",
+    "sha256": "1670e8ffa96ee64266eba1b012dd3d24d4a81edbac1b11ea51e1898293a82c1a",
+    "schema": {
+      "event": [
+        "ID",
+        "Name",
+        "Stadium_ID",
+        "Year"
+      ],
+      "record": [
+        "ID",
+        "Result",
+        "Swimmer_ID",
+        "Event_ID"
+      ],
+      "stadium": [
+        "ID",
+        "name",
+        "Capacity",
+        "City",
+        "Country",
+        "Opening_year"
+      ],
+      "swimmer": [
+        "ID",
+        "name",
+        "Nationality",
+        "meter_100",
+        "meter_200",
+        "meter_300",
+        "meter_400",
+        "meter_500",
+        "meter_600",
+        "meter_700",
+        "Time"
+      ]
+    }
+  },
+  "theme_gallery": {
+    "split": "train",
+    "sha256": "0acbd0525f6ccfae9eba0bcd03e64c9ab50921cfe8ea3ad5509ad1b287f5f785",
+    "schema": {
+      "artist": [
+        "Artist_ID",
+        "Name",
+        "Country",
+        "Year_Join",
+        "Age"
+      ],
+      "exhibition": [
+        "Exhibition_ID",
+        "Year",
+        "Theme",
+        "Artist_ID",
+        "Ticket_Price"
+      ],
+      "exhibition_record": [
+        "Exhibition_ID",
+        "Date",
+        "Attendance"
+      ]
+    }
+  },
+  "tracking_grants_for_research": {
+    "split": "validation",
+    "sha256": "7ac4cc3ceb52e354504fa32600ba7df11ee7d537e1c82202e9121b71382b6618",
+    "schema": {
+      "Document_Types": [
+        "document_type_code",
+        "document_description"
+      ],
+      "Documents": [
+        "document_id",
+        "document_type_code",
+        "grant_id",
+        "sent_date",
+        "response_received_date",
+        "other_details"
+      ],
+      "Grants": [
+        "grant_id",
+        "organisation_id",
+        "grant_amount",
+        "grant_start_date",
+        "grant_end_date",
+        "other_details"
+      ],
+      "Organisation_Types": [
+        "organisation_type",
+        "organisation_type_description"
+      ],
+      "Organisations": [
+        "organisation_id",
+        "organisation_type",
+        "organisation_details"
+      ],
+      "Project_Outcomes": [
+        "project_id",
+        "outcome_code",
+        "outcome_details"
+      ],
+      "Project_Staff": [
+        "staff_id",
+        "project_id",
+        "role_code",
+        "date_from",
+        "date_to",
+        "other_details"
+      ],
+      "Projects": [
+        "project_id",
+        "organisation_id",
+        "project_details"
+      ],
+      "Research_Outcomes": [
+        "outcome_code",
+        "outcome_description"
+      ],
+      "Research_Staff": [
+        "staff_id",
+        "employer_organisation_id",
+        "staff_details"
+      ],
+      "Staff_Roles": [
+        "role_code",
+        "role_description"
+      ],
+      "Tasks": [
+        "task_id",
+        "project_id",
+        "task_details",
+        "eg Agree Objectives"
+      ]
+    }
+  },
+  "tracking_orders": {
+    "split": "train",
+    "sha256": "218482989e7b3ff71c89c9a46bab802e17a5628433d9f3a9b2948aadc05813f4",
+    "schema": {
+      "Customers": [
+        "customer_id",
+        "customer_name",
+        "customer_details"
+      ],
+      "Invoices": [
+        "invoice_number",
+        "invoice_date",
+        "invoice_details"
+      ],
+      "Order_Items": [
+        "order_item_id",
+        "product_id",
+        "order_id",
+        "order_item_status",
+        "order_item_details"
+      ],
+      "Orders": [
+        "order_id",
+        "customer_id",
+        "order_status",
+        "date_order_placed",
+        "order_details"
+      ],
+      "Products": [
+        "product_id",
+        "product_name",
+        "product_details"
+      ],
+      "Shipment_Items": [
+        "shipment_id",
+        "order_item_id"
+      ],
+      "Shipments": [
+        "shipment_id",
+        "order_id",
+        "invoice_number",
+        "shipment_tracking_number",
+        "shipment_date",
+        "other_shipment_details"
+      ]
+    }
+  },
+  "tracking_share_transactions": {
+    "split": "train",
+    "sha256": "cce24123ba7cdb3b4c440370a1c31568f924a229c116dd54c5d202d320a6337e",
+    "schema": {
+      "Investors": [
+        "investor_id",
+        "Investor_details"
+      ],
+      "Lots": [
+        "lot_id",
+        "investor_id",
+        "lot_details"
+      ],
+      "Purchases": [
+        "purchase_transaction_id",
+        "purchase_details"
+      ],
+      "Ref_Transaction_Types": [
+        "transaction_type_code",
+        "transaction_type_description"
+      ],
+      "Sales": [
+        "sales_transaction_id",
+        "sales_details"
+      ],
+      "Transactions": [
+        "transaction_id",
+        "investor_id",
+        "transaction_type_code",
+        "date_of_transaction",
+        "amount_of_transaction",
+        "share_count",
+        "other_details"
+      ],
+      "Transactions_Lots": [
+        "transaction_id",
+        "lot_id"
+      ]
+    }
+  },
+  "tracking_software_problems": {
+    "split": "train",
+    "sha256": "a394607a1a212b5e6e6a356171fdb7969300b3f08a5b5b563c69fcafedc9b0de",
+    "schema": {
+      "Problem_Category_Codes": [
+        "problem_category_code",
+        "problem_category_description"
+      ],
+      "Problem_Log": [
+        "problem_log_id",
+        "assigned_to_staff_id",
+        "problem_id",
+        "problem_category_code",
+        "problem_status_code",
+        "log_entry_date",
+        "log_entry_description",
+        "log_entry_fix",
+        "other_log_details"
+      ],
+      "Problem_Status_Codes": [
+        "problem_status_code",
+        "problem_status_description"
+      ],
+      "Problems": [
+        "problem_id",
+        "product_id",
+        "closure_authorised_by_staff_id",
+        "reported_by_staff_id",
+        "date_problem_reported",
+        "date_problem_closed",
+        "problem_description",
+        "other_problem_details"
+      ],
+      "Product": [
+        "product_id",
+        "product_name",
+        "product_details"
+      ],
+      "Staff": [
+        "staff_id",
+        "staff_first_name",
+        "staff_last_name",
+        "other_staff_details"
+      ]
+    }
+  },
+  "train_station": {
+    "split": "validation",
+    "sha256": "0e3b2e8ed2965b01bd22f3eec4f8d9447b8c0ea006a16e3c325316e605e49b7b",
+    "schema": {
+      "station": [
+        "Station_ID",
+        "Name",
+        "Annual_entry_exit",
+        "Annual_interchanges",
+        "Total_Passengers",
+        "Location",
+        "Main_Services",
+        "Number_of_Platforms"
+      ],
+      "train": [
+        "Train_ID",
+        "Name",
+        "Time",
+        "Service"
+      ],
+      "train_station": [
+        "Train_ID",
+        "Station_ID"
+      ]
+    }
+  },
+  "tvshow": {
+    "split": "test",
+    "sha256": "1212c2e75cf1dcf3aeb4055331a85298b073d8a613ead77975b13bd3346b9fc4",
+    "schema": {
+      "Cartoon": [
+        "id",
+        "Title",
+        "Directed_by",
+        "Written_by",
+        "Original_air_date",
+        "Production_code",
+        "Channel"
+      ],
+      "TV_Channel": [
+        "id",
+        "series_name",
+        "Country",
+        "Language",
+        "Content",
+        "Pixel_aspect_ratio_PAR",
+        "Hight_definition_TV",
+        "Pay_per_view_PPV",
+        "Package_Option"
+      ],
+      "TV_series": [
+        "id",
+        "Episode",
+        "Air_Date",
+        "Rating",
+        "Share",
+        "18_49_Rating_Share",
+        "Viewers_m",
+        "Weekly_Rank",
+        "Channel"
+      ]
+    }
+  },
+  "twitter_1": {
+    "split": "validation",
+    "sha256": "e6733f66370f826f98aafd378926d4781283d62daf4494c6a1f2875b928e7ee1",
+    "schema": {
+      "follows": [
+        "f1",
+        "f2"
+      ],
+      "tweets": [
+        "id",
+        "uid",
+        "text",
+        "createdate"
+      ],
+      "user_profiles": [
+        "uid",
+        "name",
+        "email",
+        "partitionid",
+        "followers"
+      ]
+    }
+  },
+  "university_basketball": {
+    "split": "train",
+    "sha256": "1e80df40a33f074844fb89fc7ebc7586467643e24c8b87b0839818dca1c1da4c",
+    "schema": {
+      "basketball_match": [
+        "Team_ID",
+        "School_ID",
+        "Team_Name",
+        "ACC_Regular_Season",
+        "ACC_Percent",
+        "ACC_Home",
+        "ACC_Road",
+        "All_Games",
+        "All_Games_Percent",
+        "All_Home",
+        "All_Road",
+        "All_Neutral"
+      ],
+      "university": [
+        "School_ID",
+        "School",
+        "Location",
+        "Founded",
+        "Affiliation",
+        "Enrollment",
+        "Nickname",
+        "Primary_conference"
+      ]
+    }
+  },
+  "voter_1": {
+    "split": "test",
+    "sha256": "815bf1611b8a32f649d292a6138562f1761a0c10cb256e20f6561199cff31531",
+    "schema": {
+      "AREA_CODE_STATE": [
+        "area_code",
+        "state"
+      ],
+      "CONTESTANTS": [
+        "contestant_number",
+        "contestant_name"
+      ],
+      "VOTES": [
+        "vote_id",
+        "phone_number",
+        "state",
+        "contestant_number",
+        "created"
+      ]
+    }
+  },
+  "voter_2": {
+    "split": "train",
+    "sha256": "d951d4466b32ea31c7948ab52c35f0079aa53a2acd08ab54b6fb38117d499dbf",
+    "schema": {
+      "Student": [
+        "StuID",
+        "LName",
+        "Fname",
+        "Age",
+        "Sex",
+        "Major",
+        "Advisor",
+        "city_code"
+      ],
+      "Voting_record": [
+        "StuID",
+        "Registration_Date",
+        "Election_Cycle",
+        "President_Vote",
+        "Vice_President_Vote",
+        "Secretary_Vote",
+        "Treasurer_Vote",
+        "Class_President_Vote",
+        "Class_Senator_Vote"
+      ]
+    }
+  },
+  "wedding": {
+    "split": "train",
+    "sha256": "d73acad10719e5616f4ded960b5341a0e34e7c5780f5182bb996b5887c5a6f6e",
+    "schema": {
+      "church": [
+        "Church_ID",
+        "Name",
+        "Organized_by",
+        "Open_Date",
+        "Continuation_of"
+      ],
+      "people": [
+        "People_ID",
+        "Name",
+        "Country",
+        "Is_Male",
+        "Age"
+      ],
+      "wedding": [
+        "Church_ID",
+        "Male_ID",
+        "Female_ID",
+        "Year"
+      ]
+    }
+  },
+  "wine_1": {
+    "split": "train",
+    "sha256": "1d43afbeb3001d09dc86aeff6baa44bc5cd88df0509377a5b93c0af5b436e967",
+    "schema": {
+      "appellations": [
+        "No",
+        "Appelation",
+        "County",
+        "State",
+        "Area",
+        "isAVA"
+      ],
+      "grapes": [
+        "ID",
+        "Grape",
+        "Color"
+      ],
+      "wine": [
+        "No",
+        "Grape",
+        "Winery",
+        "Appelation",
+        "State",
+        "Name",
+        "Year",
+        "Price",
+        "Score",
+        "Cases",
+        "Drink"
+      ]
+    }
+  },
+  "workshop_paper": {
+    "split": "validation",
+    "sha256": "e7f99a71637ace76f3e61a636bccd9fabe268ad3139c0f4bbad1946ac5054412",
+    "schema": {
+      "Acceptance": [
+        "Submission_ID",
+        "Workshop_ID",
+        "Result"
+      ],
+      "submission": [
+        "Submission_ID",
+        "Scores",
+        "Author",
+        "College"
+      ],
+      "workshop": [
+        "Workshop_ID",
+        "Date",
+        "Venue",
+        "Name"
+      ]
+    }
+  },
+  "world_1": {
+    "split": "test",
+    "sha256": "17b986695f16786d58d66f85e49dba87bdfe72953207ab9b1b49da9d2301ef65",
+    "schema": {
+      "city": [
+        "ID",
+        "Name",
+        "CountryCode",
+        "District",
+        "Population"
+      ],
+      "country": [
+        "Code",
+        "Name",
+        "Continent",
+        "Region",
+        "SurfaceArea",
+        "IndepYear",
+        "Population",
+        "LifeExpectancy",
+        "GNP",
+        "GNPOld",
+        "LocalName",
+        "GovernmentForm",
+        "HeadOfState",
+        "Capital",
+        "Code2"
+      ],
+      "countrylanguage": [
+        "CountryCode",
+        "Language",
+        "IsOfficial",
+        "Percentage"
+      ]
+    }
+  },
+  "wrestler": {
+    "split": "train",
+    "sha256": "ef538c66862d997561619be1ac1b0c488bc54e7171ad33f7fe6195e903619ae4",
+    "schema": {
+      "Elimination": [
+        "Elimination_ID",
+        "Wrestler_ID",
+        "Team",
+        "Eliminated_By",
+        "Elimination_Move",
+        "Time"
+      ],
+      "wrestler": [
+        "Wrestler_ID",
+        "Name",
+        "Reign",
+        "Days_held",
+        "Location",
+        "Event"
+      ]
+    }
+  },
+  "wta_1": {
+    "split": "test",
+    "sha256": "8f20747456d7748674b4f05432f3de96446ced95b8bd5a6fd01284f6c28f727c",
+    "schema": {
+      "matches": [
+        "best_of",
+        "draw_size",
+        "loser_age",
+        "loser_entry",
+        "loser_hand",
+        "loser_ht",
+        "loser_id",
+        "loser_ioc",
+        "loser_name",
+        "loser_rank",
+        "loser_rank_points",
+        "loser_seed",
+        "match_num",
+        "minutes",
+        "round",
+        "score",
+        "surface",
+        "tourney_date",
+        "tourney_id",
+        "tourney_level",
+        "tourney_name",
+        "winner_age",
+        "winner_entry",
+        "winner_hand",
+        "winner_ht",
+        "winner_id",
+        "winner_ioc",
+        "winner_name",
+        "winner_rank",
+        "winner_rank_points",
+        "winner_seed",
+        "year"
+      ],
+      "players": [
+        "player_id",
+        "first_name",
+        "last_name",
+        "hand",
+        "birth_date",
+        "country_code"
+      ],
+      "rankings": [
+        "ranking_date",
+        "ranking",
+        "player_id",
+        "ranking_points",
+        "tours"
+      ]
+    }
+  }
+}
