@@ -84,7 +84,7 @@ export function QuestionBox({
       <label htmlFor={id} className="mb-1.5 block font-semibold">
         Search {questions.length} recorded questions
       </label>
-      <div className="flex border-2 border-ink bg-surface focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-tuned-model">
+      <div className="flex overflow-hidden rounded-card border-2 border-ink bg-surface focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-tuned-model">
         <input
           id={id}
           type="text"
@@ -109,7 +109,7 @@ export function QuestionBox({
         />
         <button
           type="button"
-          className="shrink-0 cursor-pointer bg-ink px-5 font-semibold text-white transition-colors duration-150 hover:bg-tuned-model disabled:cursor-not-allowed disabled:bg-line-strong"
+          className="shrink-0 cursor-pointer bg-ink px-5 font-semibold text-on-ink transition-colors duration-150 hover:bg-tuned-model disabled:cursor-not-allowed disabled:bg-line-strong"
           disabled={open && !matches[active]}
           onClick={() => run(open ? matches[active] : selected)}
         >
@@ -117,7 +117,7 @@ export function QuestionBox({
         </button>
       </div>
       {open && (
-        <div className="absolute inset-x-0 top-full z-20 mt-1 border border-ink bg-surface shadow-[0_8px_24px_rgb(22_33_30/0.16)]">
+        <div className="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-card border border-ink bg-surface shadow-[0_8px_24px_rgb(22_33_30/0.16)]">
           <ul
             ref={list}
             id={`${id}-list`}
@@ -131,7 +131,7 @@ export function QuestionBox({
                 id={`${id}-${index}`}
                 role="option"
                 aria-selected={index === active}
-                className={`cursor-pointer px-3 py-2 text-[15px] leading-snug ${index === active ? "bg-lit" : ""}`}
+                className={`cursor-pointer px-3 py-2 text-[15px] leading-snug ${index === active ? "bg-lit text-on-lit" : ""}`}
                 onMouseMove={() => setActive(index)}
                 // Keep focus in the text box, or its blur would close the list before the click.
                 onMouseDown={(event) => event.preventDefault()}

@@ -1,13 +1,22 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import results from "@/data/results.json";
+import { EASE } from "@/lib/motion";
 
 const { training_loss: training, validation_loss: validation, steps } = results.training;
 const HEIGHT = 260;
 const MARGIN = { top: 12, right: 92, bottom: 36, left: 36 };
 const TOP = 0.35;
 const Y_TICKS = [0, 0.1, 0.2, 0.3];
+const DRAW = {
+  "data-reveal": true,
+  initial: { pathLength: 0 },
+  whileInView: { pathLength: 1 },
+  viewport: { once: true, amount: 0.6 },
+  transition: { duration: 1.4, ease: EASE },
+};
 const X_TICKS = [0, 200, 400, 600, 800];
 
 export function LossChart() {
@@ -21,12 +30,12 @@ export function LossChart() {
     return () => observer.disconnect();
   }, []);
 
-  const x = (step: number) =>
-    MARGIN.left + (step / steps) * (width - MARGIN.left - MARGIN.right);
-  const y = (loss: number) =>
-    MARGIN.top + (1 - loss / TOP) * (HEIGHT - MARGIN.top - MARGIN.bottom);
+  const x = (step: number) => MARGIN.left + (step / steps) * (width - MARGIN.left - MARGIN.right);
+  const y = (loss: number) => MARGIN.top + (1 - loss / TOP) * (HEIGHT - MARGIN.top - MARGIN.bottom);
   const line = (points: { step: number; loss: number }[]) =>
-    points.map((p, i) => `${i ? "L" : "M"}${x(p.step).toFixed(1)} ${y(p.loss).toFixed(1)}`).join("");
+    points
+      .map((p, i) => `${i ? "L" : "M"}${x(p.step).toFixed(1)} ${y(p.loss).toFixed(1)}`)
+      .join("");
 
   const point = index === null ? null : training[index];
   // Validation loss was measured every 100 steps, so show the latest one, with its step.
@@ -80,28 +89,79 @@ export function LossChart() {
             </g>
           ))}
           {X_TICKS.map((tick) => (
-            <text key={tick} x={x(tick)} y={HEIGHT - 18} textAnchor="middle" fill="var(--color-muted)">
+            <text
+              key={tick}
+              x={x(tick)}
+              y={HEIGHT - 18}
+              textAnchor="middle"
+              fill="var(--color-muted)"
+            >
               {tick}
             </text>
           ))}
           <text x={x(steps / 2)} y={HEIGHT - 2} textAnchor="middle" fill="var(--color-muted)">
             Training step
           </text>
-          <path d={line(training)} fill="none" stroke="var(--color-line-strong)" strokeWidth={2} strokeLinejoin="round" />
-          <path d={line(validation)} fill="none" stroke="var(--color-ink)" strokeWidth={2} strokeLinejoin="round" />
+          <motion.path
+            {...DRAW}
+            d={line(training)}
+            fill="none"
+            stroke="var(--color-line-strong)"
+            strokeWidth={2}
+            strokeLinejoin="round"
+          />
+          <motion.path
+            {...DRAW}
+            d={line(validation)}
+            fill="none"
+            stroke="var(--color-ink)"
+            strokeWidth={2}
+            strokeLinejoin="round"
+          />
           {validation.map((p) => (
-            <circle key={p.step} cx={x(p.step)} cy={y(p.loss)} r={4} fill="var(--color-ink)" stroke="var(--color-page)" strokeWidth={2} />
+            <circle
+              key={p.step}
+              cx={x(p.step)}
+              cy={y(p.loss)}
+              r={4}
+              fill="var(--color-ink)"
+              stroke="var(--color-page)"
+              strokeWidth={2}
+            />
           ))}
-          <text x={x(steps) + 10} y={y(validation.at(-1)!.loss) + 4} fill="var(--color-ink)" fontWeight={650}>
+          <text
+            x={x(steps) + 10}
+            y={y(validation.at(-1)!.loss) + 4}
+            fill="var(--color-ink)"
+            fontWeight={650}
+          >
             Validation
           </text>
-          <text x={x(steps) + 10} y={y(training.at(-1)!.loss) + 4} fill="var(--color-muted)" fontWeight={650}>
+          <text
+            x={x(steps) + 10}
+            y={y(training.at(-1)!.loss) + 4}
+            fill="var(--color-muted)"
+            fontWeight={650}
+          >
             Training
           </text>
           {point && (
             <g pointerEvents="none">
-              <line x1={x(point.step)} x2={x(point.step)} y1={MARGIN.top} y2={y(0)} stroke="var(--color-ink)" />
-              <circle cx={x(point.step)} cy={y(point.loss)} r={4} fill="var(--color-line-strong)" stroke="var(--color-page)" strokeWidth={2} />
+              <line
+                x1={x(point.step)}
+                x2={x(point.step)}
+                y1={MARGIN.top}
+                y2={y(0)}
+                stroke="var(--color-ink)"
+              />
+              <circle
+                cx={x(point.step)}
+                cy={y(point.loss)}
+                r={4}
+                fill="var(--color-line-strong)"
+                stroke="var(--color-page)"
+                strokeWidth={2}
+              />
             </g>
           )}
         </svg>
@@ -133,8 +193,12 @@ export function LossChart() {
         <table className="mt-2 border-collapse text-[13px] tabular-nums">
           <thead>
             <tr>
-              <th scope="col" className="border border-line px-2 py-1 text-left">Step</th>
-              <th scope="col" className="border border-line px-2 py-1 text-left">Loss</th>
+              <th scope="col" className="border border-line px-2 py-1 text-left">
+                Step
+              </th>
+              <th scope="col" className="border border-line px-2 py-1 text-left">
+                Loss
+              </th>
             </tr>
           </thead>
           <tbody>

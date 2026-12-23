@@ -27,6 +27,8 @@ export interface Answer {
   error?: string;
   missing?: { table: string | null; column: string } | null;
   uses?: Uses;
+  /** [table, column, table, column] for each pair of columns the query sets equal. */
+  joins?: [string, string, string, string][];
   result?: Result;
 }
 

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/standard.css";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource-variable/figtree";
 @import "@fontsource/commit-mono/400.css";
 @import "@fontsource/commit-mono/700.css";
 
@@ -9,6 +11,8 @@
 
   --color-page: #f1f4f3;
   --color-surface: #ffffff;
+  --color-on-ink: #ffffff;
+  --color-on-lit: #16211e;
   --color-ink: #16211e;
   --color-muted: #52605b;
   --color-line: #d3dad7;
@@ -20,6 +24,13 @@
 
   /* What a query touches in the schema. */
   --color-lit: #ffe27a;
+
+  /* Squares both models got right, and the two lanes of the race. */
+  --color-both: #8fa29a;
+  --color-base-field: #ff7a33;
+  --color-on-base-field: #1a0d05;
+  --color-tuned-field: #1f4fd8;
+  --color-on-tuned-field: #ffffff;
 
   --color-correct: #17693a;
   --color-wrong: #b3261e;
@@ -86,4 +97,63 @@ dd {
   ::after {
     transition-duration: 0s !important;
   }
+}
+
+@theme {
+  --radius-card: 0px;
+}
+
+:root {
+  --title-weight: 720;
+  --title-width: 115%;
+}
+
+[data-look="b"] {
+  color-scheme: dark;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --title-weight: 600;
+  --title-width: 100%;
+  --radius-card: 6px;
+  --color-page: #0f1419;
+  --color-surface: #171e25;
+  --color-ink: #e8edf1;
+  --color-on-ink: #0f1419;
+  --color-muted: #9fadb8;
+  --color-line: #2c3741;
+  --color-line-strong: #72828f;
+  --color-base-model: #d9702f;
+  --color-tuned-model: #5b86f5;
+  --color-lit: #ffd95a;
+  --color-correct: #6cd08d;
+  --color-wrong: #ff8f85;
+  --color-wrong-wash: #35191a;
+}
+
+[data-look="c"] {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --title-weight: 850;
+  --title-width: 100%;
+  --radius-card: 12px;
+  --color-page: #ffffff;
+  --color-surface: #ffffff;
+  --color-ink: #15130f;
+  --color-on-ink: #ffffff;
+  --color-muted: #5d5a54;
+  --color-line: #dedbd5;
+  --color-line-strong: #8a867e;
+}
+
+[data-look] {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.section-title {
+  font-stretch: var(--title-width);
+}
+
+.map-ground {
+  background-image: radial-gradient(var(--color-line) 1px, transparent 1px);
+  background-size: 16px 16px;
 }

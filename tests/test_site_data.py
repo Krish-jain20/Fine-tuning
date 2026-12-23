@@ -5,7 +5,8 @@ import json
 import pytest
 
 from scripts.build_site_data import (
-    DATABASES, SCORES, SITE_DATA, build_results, columns_named, missing_column,
+    DATABASES, SCORES, SITE_DATA, build_results, build_outcomes,
+    columns_named, joined_columns, missing_column,
 )  # fmt: skip
 from text2sql.files import read_examples, read_jsonl
 
@@ -17,6 +18,15 @@ TABLES = [
 
 def test_site_numbers_match_the_results_files():
     assert json.loads((SITE_DATA / "results.json").read_text("utf-8")) == build_results()
+
+
+def test_every_square_of_the_grid_is_a_real_test_question():
+    scores = {name: {row["id"]: row for row in read_jsonl(p)} for name, p in SCORES.items()}
+    shown = json.loads((SITE_DATA / "outcomes.json").read_text("utf-8"))
+    assert shown == build_outcomes(read_examples("test"), scores)
+    accuracy = build_results()["test"]["accuracy"]
+    assert sum(row[2] for row in shown) == accuracy["untrained_simple"]["correct"]
+    assert sum(row[3] for row in shown) == accuracy["fine_tuned"]["correct"]
 
 
 @pytest.mark.parametrize("db_id", DATABASES)
@@ -46,6 +56,11 @@ def test_a_rejected_query_still_shows_the_columns_it_names():
         "table": "Concert",
         "column": "Name",
     }
+
+
+def test_joins_are_the_columns_a_query_sets_equal():
+    sql = "SELECT T1.Name FROM singer AS T1 JOIN concert AS T2 ON T1.singer_id = T2.Singer_ID WHERE T1.Age = T1.Age"
+    assert joined_columns(sql, TABLES) == [["Singer", "Singer_ID", "Concert", "Singer_ID"]]
 
 
 def test_a_missing_column_has_no_table_when_that_is_unclear():
