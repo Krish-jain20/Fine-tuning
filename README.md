@@ -2,7 +2,11 @@
 
 Measuring how much QLoRA fine-tuning improves a small open model at turning questions into SQL.
 
-**Status:** the data and the baseline are done. Fine-tuned model: not measured yet.
+**Status:** the first fine-tuned model is trained. Its test score: not measured yet.
+
+On the validation set (538 questions), fine-tuning with LoRA rank 16 raised correct answers from
+69.7% to 79.6%, a gain of 9.9 points (95% interval 4.6 to 13.8). Source:
+[`results/finetuned/comparison.json`](results/finetuned/comparison.json).
 
 | Qwen2.5-Coder 1.5B on the test set (1,034 questions) | Correct | 95% interval |
 |---|---|---|
@@ -58,6 +62,7 @@ python -m scripts.train --rank 16   # run it again to continue after an interrup
 python -m scripts.run_model --split validation --prompt simple \
     --adapter runs/rank16/adapter --out results/finetuned/rank16
 python -m scripts.score_answers results/finetuned/rank16/simple_validation.answers.jsonl
+python -m scripts.compare_ranks
 ```
 
 ## Run the tests

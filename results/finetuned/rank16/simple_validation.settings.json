@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "split": "validation",
+  "prompt": "simple",
+  "questions": 538,
+  "prompts_sha256": "dccad3f8fbfe4dd7e974ee29691b615e78bdeeea14a07ceb504f9655fe9fd744",
+  "max_new_tokens": 256,
+  "batch_size": 16,
+  "dtype": "float16",
+  "gpu": "Tesla T4",
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.27.1"
+  },
+  "adapter": {
+    "rank": 16,
+    "sha256": "193a06d5f7d344b7301283d5a132942aa3759a734b29233421a77a1aad177df3"
+  },
+  "git_commit": "dcafb5bba91940fb1e78b4ea0373cc7247fa6f81"
+}

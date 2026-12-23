@@ -1,0 +1,538 @@
+{"id": "train-00016", "output": "SELECT count(*) FROM farm", "cut_off": false}
+{"id": "train-00017", "output": "SELECT count(*) FROM farm", "cut_off": false}
+{"id": "train-00018", "output": "SELECT Total_Horses FROM farm ORDER BY Total_Horses ASC", "cut_off": false}
+{"id": "train-00019", "output": "SELECT total_horses FROM farm ORDER BY total_horses ASC", "cut_off": false}
+{"id": "train-00020", "output": "SELECT hosts FROM farm_competition WHERE theme != \"Aliens\"", "cut_off": false}
+{"id": "train-00021", "output": "SELECT hosts FROM farm_competition WHERE theme != 'Aliens'", "cut_off": false}
+{"id": "train-00022", "output": "SELECT Theme FROM farm_competition ORDER BY YEAR", "cut_off": false}
+{"id": "train-00023", "output": "SELECT Theme FROM farm_competition ORDER BY YEAR", "cut_off": false}
+{"id": "train-00024", "output": "SELECT avg(Total_Horses) FROM farm WHERE Total_Horses > 5000", "cut_off": false}
+{"id": "train-00025", "output": "SELECT avg(Total_Horses) FROM farm WHERE Total_Horses > 5000", "cut_off": false}
+{"id": "train-00026", "output": "SELECT max(cows) , min(cows) FROM farm", "cut_off": false}
+{"id": "train-00027", "output": "SELECT max(cows) , min(cows) FROM farm", "cut_off": false}
+{"id": "train-00028", "output": "SELECT count(DISTINCT Status) FROM city", "cut_off": false}
+{"id": "train-00029", "output": "SELECT count(DISTINCT Status) FROM city", "cut_off": false}
+{"id": "train-00030", "output": "SELECT Official_Name FROM city ORDER BY Population DESC", "cut_off": false}
+{"id": "train-00031", "output": "SELECT Official_Name FROM city ORDER BY Population DESC", "cut_off": false}
+{"id": "train-00032", "output": "SELECT Official_Name , Status FROM city ORDER BY Population DESC LIMIT 1", "cut_off": false}
+{"id": "train-00033", "output": "SELECT Official_Name , Status FROM city ORDER BY Population DESC LIMIT 1", "cut_off": false}
+{"id": "train-00034", "output": "SELECT T1.year , T2.Official_Name FROM farm_competition AS T1 JOIN city AS T2 ON T1.Host_city_ID = T2.City_ID", "cut_off": false}
+{"id": "train-00035", "output": "SELECT T1.year , T2.Official_Name FROM farm_competition AS T1 JOIN city AS T2 ON T1.Host_city_ID = T2.City_ID", "cut_off": false}
+{"id": "train-00036", "output": "SELECT T1.Official_Name FROM city AS T1 JOIN farm_competition AS T2 ON T1.city_id = T2.host_city_id GROUP BY T1.city_id HAVING count(*) > 1", "cut_off": false}
+{"id": "train-00037", "output": "SELECT T1.Official_Name FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID = T2.Host_city_ID GROUP BY T1.City_ID HAVING COUNT(*) > 1", "cut_off": false}
+{"id": "train-00038", "output": "SELECT T1.Official_Name FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID = T2.Host_city_ID GROUP BY T2.Host_city_ID ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-00039", "output": "SELECT T1.Status FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID = T2.Host_city_ID GROUP BY T2.Host_city_ID ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-00040", "output": "SELECT T2.Theme FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID = T2.Host_city_ID WHERE T1.Population > 1000", "cut_off": false}
+{"id": "train-00041", "output": "SELECT T2.Theme FROM city AS T1 JOIN farm_competition AS T2 ON T1.City_ID = T2.Host_city_ID WHERE T1.Population > 1000", "cut_off": false}
+{"id": "train-00042", "output": "SELECT status , avg(population) FROM city GROUP BY status", "cut_off": false}
+{"id": "train-00043", "output": "SELECT Status , avg(Population) FROM city GROUP BY Status", "cut_off": false}
+{"id": "train-00044", "output": "SELECT Status FROM city GROUP BY Status ORDER BY COUNT(*)", "cut_off": false}
+{"id": "train-00045", "output": "SELECT Status FROM city GROUP BY Status ORDER BY COUNT(*) ASC", "cut_off": false}
+{"id": "train-00046", "output": "SELECT Status FROM city GROUP BY Status ORDER BY COUNT(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-00047", "output": "SELECT Status FROM city GROUP BY Status ORDER BY COUNT(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-00048", "output": "SELECT Official_Name FROM city WHERE city_id NOT IN (SELECT host_city_id FROM farm_competition)", "cut_off": false}
+{"id": "train-00049", "output": "SELECT Official_Name FROM city WHERE city_id NOT IN (SELECT host_city_id FROM farm_competition)", "cut_off": false}
+{"id": "train-00050", "output": "SELECT status FROM city WHERE population > 1500 INTERSECT SELECT status FROM city WHERE population < 500", "cut_off": false}
+{"id": "train-00051", "output": "SELECT Status FROM city WHERE Population > 1500 INTERSECT SELECT Status FROM city WHERE Population < 500", "cut_off": false}
+{"id": "train-00052", "output": "SELECT Official_Name FROM city WHERE Population > 1500 OR Population < 500", "cut_off": false}
+{"id": "train-00053", "output": "SELECT Official_Name FROM city WHERE Population > 1500 OR Population < 500", "cut_off": false}
+{"id": "train-00054", "output": "SELECT Census_Ranking FROM city WHERE Status != \"Village\"", "cut_off": false}
+{"id": "train-00055", "output": "SELECT Census_Ranking FROM city WHERE Status != \"Village\"", "cut_off": false}
+{"id": "train-00274", "output": "SELECT email FROM user_profiles WHERE name = \"Mary\"", "cut_off": false}
+{"id": "train-00275", "output": "SELECT partitionid FROM user_profiles WHERE name = \"Iron Man\"", "cut_off": false}
+{"id": "train-00276", "output": "SELECT count(*) FROM user_profiles", "cut_off": false}
+{"id": "train-00277", "output": "SELECT name , followers FROM user_profiles", "cut_off": false}
+{"id": "train-00278", "output": "SELECT count(*) , uid FROM user_profiles GROUP BY uid", "cut_off": false}
+{"id": "train-00279", "output": "SELECT count(*) FROM tweets", "cut_off": false}
+{"id": "train-00280", "output": "SELECT count(DISTINCT uid) FROM tweets", "cut_off": false}
+{"id": "train-00281", "output": "SELECT name , email FROM user_profiles WHERE name LIKE '%Swift%'", "cut_off": false}
+{"id": "train-00282", "output": "SELECT name FROM user_profiles WHERE email LIKE '%superstar%' OR email LIKE '%edu%'", "cut_off": false}
+{"id": "train-00283", "output": "SELECT text FROM tweets WHERE text LIKE '%intern%'", "cut_off": false}
+{"id": "train-00284", "output": "SELECT name , email FROM user_profiles WHERE followers > 1000", "cut_off": false}
+{"id": "train-00285", "output": "SELECT name FROM user_profiles WHERE followers > (SELECT followers FROM user_profiles WHERE name = \"Tyler Swift\")", "cut_off": false}
+{"id": "train-00286", "output": "SELECT name , email FROM user_profiles WHERE followers > 1", "cut_off": false}
+{"id": "train-00287", "output": "SELECT T1.name FROM user_profiles AS T1 JOIN tweets AS T2 ON T1.uid = T2.uid GROUP BY T1.uid HAVING count(*) > 1", "cut_off": false}
+{"id": "train-00288", "output": "SELECT DISTINCT T1.id FROM user_profiles AS T1 JOIN follows AS T2 ON T1.uid = T2.f1 WHERE T2.f2 = (SELECT uid FROM user_profiles WHERE name = 'Mary') INTERSECT SELECT DISTINCT T1.id FROM user_profiles AS T1 JOIN follows AS T2 ON T1.uid = T2.f1 WHERE T2.f2 = (SELECT uid FROM user_profiles WHERE name = 'Susan')", "cut_off": false}
+{"id": "train-00289", "output": "SELECT DISTINCT T1.id FROM user_profiles AS T1 JOIN follows AS T2 ON T1.uid = T2.f1 WHERE T2.f2 = (SELECT uid FROM user_profiles WHERE name = 'Mary') OR T2.f2 = (SELECT uid FROM user_profiles WHERE name = 'Susan')", "cut_off": false}
+{"id": "train-00290", "output": "SELECT name FROM user_profiles ORDER BY followers DESC LIMIT 1", "cut_off": false}
+{"id": "train-00291", "output": "SELECT T1.name , T1.email FROM user_profiles AS T1 JOIN follows AS T2 ON T1.uid = T2.f1 GROUP BY T1.uid ORDER BY count(*) ASC LIMIT 1", "cut_off": false}
+{"id": "train-00292", "output": "SELECT name , followers FROM user_profiles ORDER BY followers DESC", "cut_off": false}
+{"id": "train-00293", "output": "SELECT T1.name FROM user_profiles AS T1 JOIN follows AS T2 ON T1.uid = T2.f1 GROUP BY T1.uid ORDER BY count(*) DESC LIMIT 5", "cut_off": false}
+{"id": "train-00294", "output": "SELECT text FROM tweets ORDER BY createdate", "cut_off": false}
+{"id": "train-00295", "output": "SELECT T2.name , count(*) FROM tweets AS T1 JOIN user_profiles AS T2 ON T1.uid = T2.uid GROUP BY T1.uid", "cut_off": false}
+{"id": "train-00296", "output": "SELECT T1.name , T1.partitionid FROM user_profiles AS T1 JOIN tweets AS T2 ON T1.uid = T2.uid GROUP BY T1.uid HAVING count(*) < 2", "cut_off": false}
+{"id": "train-00297", "output": "SELECT T1.name , count(*) FROM user_profiles AS T1 JOIN tweets AS T2 ON T1.uid = T2.uid GROUP BY T1.name HAVING count(*) > 1", "cut_off": false}
+{"id": "train-00298", "output": "SELECT avg(followers) FROM user_profiles WHERE uid NOT IN (SELECT uid FROM tweets)", "cut_off": false}
+{"id": "train-00299", "output": "SELECT avg(T2.followers) FROM tweets AS T1 JOIN user_profiles AS T2 ON T1.uid = T2.uid", "cut_off": false}
+{"id": "train-00300", "output": "SELECT max(followers) , sum(followers) FROM user_profiles", "cut_off": false}
+{"id": "train-01110", "output": "SELECT count(*) FROM climber", "cut_off": false}
+{"id": "train-01111", "output": "SELECT count(*) FROM climber", "cut_off": false}
+{"id": "train-01112", "output": "SELECT Name FROM climber ORDER BY Points DESC", "cut_off": false}
+{"id": "train-01113", "output": "SELECT Name FROM climber ORDER BY Points DESC", "cut_off": false}
+{"id": "train-01114", "output": "SELECT Name FROM climber WHERE Country != 'Switzerland'", "cut_off": false}
+{"id": "train-01115", "output": "SELECT name FROM climber WHERE country != 'Switzerland'", "cut_off": false}
+{"id": "train-01116", "output": "SELECT max(Points) FROM climber WHERE Country = 'United Kingdom'", "cut_off": false}
+{"id": "train-01117", "output": "SELECT max(Points) FROM climber WHERE Country = \"United Kingdom\"", "cut_off": false}
+{"id": "train-01118", "output": "SELECT count(DISTINCT country) FROM climber", "cut_off": false}
+{"id": "train-01119", "output": "SELECT count(DISTINCT country) FROM climber", "cut_off": false}
+{"id": "train-01120", "output": "SELECT Name FROM mountain ORDER BY Name ASC", "cut_off": false}
+{"id": "train-01121", "output": "SELECT Name FROM mountain ORDER BY Name", "cut_off": false}
+{"id": "train-01122", "output": "SELECT Country FROM mountain WHERE Height > 5000", "cut_off": false}
+{"id": "train-01123", "output": "SELECT Country FROM mountain WHERE Height > 5000", "cut_off": false}
+{"id": "train-01124", "output": "SELECT Name FROM mountain ORDER BY Height DESC LIMIT 1", "cut_off": false}
+{"id": "train-01125", "output": "SELECT Name FROM mountain ORDER BY Height DESC LIMIT 1", "cut_off": false}
+{"id": "train-01126", "output": "SELECT DISTINCT RANGE FROM mountain ORDER BY Prominence DESC LIMIT 3", "cut_off": false}
+{"id": "train-01127", "output": "SELECT DISTINCT RANGE FROM mountain ORDER BY Prominence DESC LIMIT 3", "cut_off": false}
+{"id": "train-01128", "output": "SELECT T1.Name , T2.Name FROM climber AS T1 JOIN mountain AS T2 ON T1.Mountain_ID = T2.Mountain_ID", "cut_off": false}
+{"id": "train-01129", "output": "SELECT T1.Name , T2.Name FROM climber AS T1 JOIN mountain AS T2 ON T1.Mountain_ID = T2.Mountain_ID", "cut_off": false}
+{"id": "train-01130", "output": "SELECT T2.Name , T1.Height FROM mountain AS T1 JOIN climber AS T2 ON T1.Mountain_ID = T2.Mountain_ID", "cut_off": false}
+{"id": "train-01131", "output": "SELECT T2.Name , T1.Height FROM mountain AS T1 JOIN climber AS T2 ON T1.Mountain_ID = T2.Mountain_ID", "cut_off": false}
+{"id": "train-01132", "output": "SELECT T1.Height FROM mountain AS T1 JOIN climber AS T2 ON T1.Mountain_ID = T2.Mountain_ID ORDER BY T2.Points DESC LIMIT 1", "cut_off": false}
+{"id": "train-01133", "output": "SELECT T1.Height FROM mountain AS T1 JOIN climber AS T2 ON T1.Mountain_ID = T2.Mountain_ID ORDER BY T2.Points DESC LIMIT 1", "cut_off": false}
+{"id": "train-01134", "output": "SELECT DISTINCT T1.Name FROM mountain AS T1 JOIN climber AS T2 ON T1.Mountain_ID = T2.Mountain_ID WHERE T2.Country = \"West Germany\"", "cut_off": false}
+{"id": "train-01135", "output": "SELECT DISTINCT T1.Name FROM mountain AS T1 JOIN climber AS T2 ON T1.Mountain_ID = T2.Mountain_ID WHERE T2.Country = 'West Germany'", "cut_off": false}
+{"id": "train-01136", "output": "SELECT TIME FROM climber WHERE Country = 'Uganda'", "cut_off": false}
+{"id": "train-01137", "output": "SELECT TIME FROM climber WHERE Mountain_ID IN (SELECT Mountain_ID FROM mountain WHERE Country = 'Uganda')", "cut_off": false}
+{"id": "train-01138", "output": "SELECT country , count(*) FROM climber GROUP BY country", "cut_off": false}
+{"id": "train-01139", "output": "SELECT country , count(*) FROM climber GROUP BY country", "cut_off": false}
+{"id": "train-01140", "output": "SELECT Country FROM mountain GROUP BY Country HAVING COUNT(*) > 1", "cut_off": false}
+{"id": "train-01141", "output": "SELECT Country FROM mountain GROUP BY Country HAVING COUNT(*) > 1", "cut_off": false}
+{"id": "train-01142", "output": "SELECT Name FROM mountain WHERE Mountain_ID NOT IN (SELECT Mountain_ID FROM climber)", "cut_off": false}
+{"id": "train-01143", "output": "SELECT Name FROM mountain WHERE Mountain_ID NOT IN (SELECT Mountain_ID FROM climber)", "cut_off": false}
+{"id": "train-01144", "output": "SELECT Country FROM mountain WHERE Height > 5600 OR Height < 5200", "cut_off": false}
+{"id": "train-01145", "output": "SELECT Country FROM mountain WHERE Height > 5600 INTERSECT SELECT Country FROM mountain WHERE Height < 5200", "cut_off": false}
+{"id": "train-01146", "output": "SELECT Range FROM mountain GROUP BY Range ORDER BY COUNT(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-01147", "output": "SELECT Range FROM mountain GROUP BY Range ORDER BY COUNT(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-01148", "output": "SELECT Name FROM mountain WHERE Height > 5000 OR Prominence > 1000", "cut_off": false}
+{"id": "train-01149", "output": "SELECT Name FROM mountain WHERE Height > 5000 OR Prominence > 1000", "cut_off": false}
+{"id": "train-01150", "output": "SELECT count(*) FROM body_builder", "cut_off": false}
+{"id": "train-01151", "output": "SELECT Total FROM body_builder ORDER BY Total ASC", "cut_off": false}
+{"id": "train-01152", "output": "SELECT Snatch , Clean_Jerk FROM body_builder ORDER BY Snatch ASC", "cut_off": false}
+{"id": "train-01153", "output": "SELECT avg(Snatch) FROM body_builder", "cut_off": false}
+{"id": "train-01154", "output": "SELECT Clean_Jerk , Snatch FROM body_builder ORDER BY Total DESC LIMIT 1", "cut_off": false}
+{"id": "train-01155", "output": "SELECT Birth_Date FROM people ORDER BY Height ASC", "cut_off": false}
+{"id": "train-01156", "output": "SELECT T2.Name FROM body_builder AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID", "cut_off": false}
+{"id": "train-01157", "output": "SELECT T2.Name FROM body_builder AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID WHERE T1.Total > 300", "cut_off": false}
+{"id": "train-01158", "output": "SELECT T2.Name FROM body_builder AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T2.Weight DESC LIMIT 1", "cut_off": false}
+{"id": "train-01159", "output": "SELECT T2.Birth_Date , T2.Birth_Place FROM body_builder AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T1.Total DESC LIMIT 1", "cut_off": false}
+{"id": "train-01160", "output": "SELECT T2.Height FROM body_builder AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID WHERE T1.Total < 315", "cut_off": false}
+{"id": "train-01161", "output": "SELECT avg(Total) FROM body_builder WHERE Height > 200", "cut_off": false}
+{"id": "train-01162", "output": "SELECT T2.Name FROM body_builder AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T1.Total DESC", "cut_off": false}
+{"id": "train-01163", "output": "SELECT Birth_Place , COUNT(*) FROM people GROUP BY Birth_Place", "cut_off": false}
+{"id": "train-01164", "output": "SELECT Birth_Place FROM people GROUP BY Birth_Place ORDER BY COUNT(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-01165", "output": "SELECT Birth_Place FROM people GROUP BY Birth_Place HAVING COUNT(*) >= 2", "cut_off": false}
+{"id": "train-01166", "output": "SELECT Height , Weight FROM people ORDER BY Height DESC", "cut_off": false}
+{"id": "train-01167", "output": "SELECT * FROM body_builder", "cut_off": false}
+{"id": "train-01168", "output": "SELECT Name , Birth_Place FROM people WHERE People_ID NOT IN (SELECT People_ID FROM body_builder)", "cut_off": false}
+{"id": "train-01169", "output": "SELECT count(DISTINCT Birth_Place) FROM people", "cut_off": false}
+{"id": "train-01170", "output": "SELECT count(*) FROM people WHERE people_id NOT IN (SELECT people_id FROM body_builder)", "cut_off": false}
+{"id": "train-01171", "output": "SELECT T2.Weight FROM body_builder AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID WHERE T1.Snatch > 140 OR T2.Height > 200", "cut_off": false}
+{"id": "train-01172", "output": "SELECT sum(Total) FROM body_builder AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID WHERE T2.Birth_Date LIKE \"%January%\"", "cut_off": false}
+{"id": "train-01173", "output": "SELECT min(Snatch) FROM body_builder", "cut_off": false}
+{"id": "train-01293", "output": "SELECT name FROM country UNION SELECT name FROM league", "cut_off": false}
+{"id": "train-01294", "output": "SELECT count(*) FROM league AS T1 JOIN country AS T2 ON T1.country_id = T2.id WHERE T2.name = \"England\"", "cut_off": false}
+{"id": "train-01295", "output": "SELECT avg(weight) FROM Player", "cut_off": false}
+{"id": "train-01296", "output": "SELECT max(height) , min(height) FROM Player", "cut_off": false}
+{"id": "train-01297", "output": "SELECT player_name FROM Player_Attributes WHERE overall_rating > (SELECT avg(overall_rating) FROM Player_Attributes)", "cut_off": false}
+{"id": "train-01298", "output": "SELECT T1.player_name FROM Player AS T1 JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id ORDER BY T2.dribbling DESC LIMIT 1", "cut_off": false}
+{"id": "train-01299", "output": "SELECT T1.player_name FROM Player AS T1 JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id WHERE T2.crossing > 90 AND T2.preferred_foot = 'right'", "cut_off": false}
+{"id": "train-01300", "output": "SELECT T1.player_name FROM Player AS T1 JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id WHERE T2.preferred_foot = \"left\" AND T2.overall_rating BETWEEN 85 AND 90", "cut_off": false}
+{"id": "train-01301", "output": "SELECT avg(overall_rating) FROM Player_Attributes WHERE preferred_foot = 'right' UNION SELECT avg(overall_rating) FROM Player_Attributes WHERE preferred_foot = 'left'", "cut_off": false}
+{"id": "train-01302", "output": "SELECT count(*) FROM Player_Attributes WHERE overall_rating > 80 AND preferred_foot = 'right' UNION SELECT count(*) FROM Player_Attributes WHERE overall_rating > 80 AND preferred_foot = 'left'", "cut_off": false}
+{"id": "train-01303", "output": "SELECT player_api_id FROM Player_Attributes WHERE height >= 180 AND overall_rating > 85", "cut_off": false}
+{"id": "train-01304", "output": "SELECT T1.id FROM Player_Attributes AS T1 JOIN Player AS T2 ON T1.player_api_id = T2.player_api_id WHERE T2.height BETWEEN 180 AND 190 AND T1.preferred_foot = \"left\"", "cut_off": false}
+{"id": "train-01305", "output": "SELECT player_name FROM Player ORDER BY overall_rating DESC LIMIT 3", "cut_off": false}
+{"id": "train-01306", "output": "SELECT player_name , birthday FROM Player ORDER BY potential DESC LIMIT 5", "cut_off": false}
+{"id": "train-01884", "output": "SELECT count(*) FROM school", "cut_off": false}
+{"id": "train-01885", "output": "SELECT count(*) FROM school", "cut_off": false}
+{"id": "train-01886", "output": "SELECT school_name FROM school ORDER BY school_name", "cut_off": false}
+{"id": "train-01887", "output": "SELECT school_name , LOCATION , mascot FROM school", "cut_off": false}
+{"id": "train-01888", "output": "SELECT sum(enrollment) , avg(enrollment) FROM school", "cut_off": false}
+{"id": "train-01889", "output": "SELECT mascot FROM school WHERE enrollment > (SELECT avg(enrollment) FROM school)", "cut_off": false}
+{"id": "train-01890", "output": "SELECT school_name FROM school ORDER BY enrollment LIMIT 1", "cut_off": false}
+{"id": "train-01891", "output": "SELECT avg(enrollment) , max(enrollment) , min(enrollment) FROM school", "cut_off": false}
+{"id": "train-01892", "output": "SELECT county , count(*) , sum(enrollment) FROM school GROUP BY county", "cut_off": false}
+{"id": "train-01893", "output": "SELECT count(*) FROM endowment AS T1 JOIN school AS T2 ON T1.school_id = T2.school_id WHERE T2.school_name = \"Glenn\"", "cut_off": false}
+{"id": "train-01894", "output": "SELECT donator_name , amount FROM endowment ORDER BY amount DESC", "cut_off": false}
+{"id": "train-01895", "output": "SELECT school_name FROM school WHERE school_id NOT IN (SELECT school_id FROM endowment)", "cut_off": false}
+{"id": "train-01896", "output": "SELECT T1.school_name FROM school AS T1 JOIN endowment AS T2 ON T1.school_id = T2.school_id WHERE T2.amount <= 10", "cut_off": false}
+{"id": "train-01897", "output": "SELECT donator_name FROM endowment WHERE school_id = (SELECT school_id FROM school WHERE school_name = \"Glenn\") INTERSECT SELECT donator_name FROM endowment WHERE school_id = (SELECT school_id FROM school WHERE school_name = \"Triton\")", "cut_off": false}
+{"id": "train-01898", "output": "SELECT donator_name FROM endowment WHERE amount >= 9", "cut_off": false}
+{"id": "train-01899", "output": "SELECT amount , donator_name FROM endowment ORDER BY amount DESC LIMIT 1", "cut_off": false}
+{"id": "train-01900", "output": "SELECT count(*) FROM budget WHERE budgeted > 3000 AND YEAR <= 2001", "cut_off": false}
+{"id": "train-01901", "output": "SELECT count(*) FROM budget WHERE YEAR <= 2001 AND budgeted > 3000", "cut_off": false}
+{"id": "train-01902", "output": "SELECT T1.school_name , T2.budgeted , T2.invested FROM school AS T1 JOIN budget AS T2 ON T1.school_id = T2.school_id WHERE T2.year >= 2002", "cut_off": false}
+{"id": "train-01903", "output": "SELECT DISTINCT donator_name FROM endowment", "cut_off": false}
+{"id": "train-01904", "output": "SELECT count(*) FROM budget WHERE budgeted < invested", "cut_off": false}
+{"id": "train-01905", "output": "SELECT sum(T1.budgeted) FROM budget AS T1 JOIN school AS T2 ON T1.school_id = T2.school_id WHERE T2.school_name = \"Glenn\"", "cut_off": false}
+{"id": "train-01906", "output": "SELECT T1.school_name FROM school AS T1 JOIN budget AS T2 ON T1.school_id = T2.school_id WHERE total_budget_percent_budgeted > 100 OR total_budget_percent_invested > 10", "cut_off": false}
+{"id": "train-01907", "output": "SELECT T1.school_name FROM school AS T1 JOIN endowment AS T2 ON T1.school_id = T2.school_id WHERE T2.amount > 8.5 GROUP BY T1.school_name HAVING count(*) > 1", "cut_off": false}
+{"id": "train-01908", "output": "SELECT count(*) FROM endowment WHERE amount < 8.5 GROUP BY school_id HAVING count(*) > 1", "cut_off": false}
+{"id": "train-01909", "output": "SELECT T1.school_name , T1.IHSAA_Football_Class , T1.Mascot FROM school AS T1 JOIN budget AS T2 ON T1.school_id = T2.school_id WHERE T2.budgeted > 6000 OR T1.IHSAA_Football_Class = \"Football\" AND T1.enrollment < 2003 ORDER BY T2.total_budget_percent_invested , T2.budgeted", "cut_off": false}
+{"id": "train-01910", "output": "SELECT count(*) FROM building", "cut_off": false}
+{"id": "train-01911", "output": "SELECT name , street_address , floors FROM building ORDER BY floors", "cut_off": false}
+{"id": "train-01912", "output": "SELECT name FROM building ORDER BY height_feet DESC LIMIT 1", "cut_off": false}
+{"id": "train-01913", "output": "SELECT avg(floors) , max(floors) , min(floors) FROM building", "cut_off": false}
+{"id": "train-01914", "output": "SELECT count(*) FROM building WHERE height_feet > (SELECT avg(height_feet) FROM building) OR floors > (SELECT avg(floors) FROM building)", "cut_off": false}
+{"id": "train-01915", "output": "SELECT name FROM building WHERE height_feet >= 200 AND floors >= 20", "cut_off": false}
+{"id": "train-01916", "output": "SELECT institution , LOCATION FROM institution WHERE founded > 1990 AND TYPE = \"Private\"", "cut_off": false}
+{"id": "train-01917", "output": "SELECT TYPE , count(*) , sum(Enrollment) FROM institution GROUP BY TYPE", "cut_off": false}
+{"id": "train-01918", "output": "SELECT TYPE FROM institution GROUP BY TYPE ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-01919", "output": "SELECT TYPE FROM institution WHERE founded > 1990 INTERSECT SELECT TYPE FROM institution WHERE enrollment >= 1000", "cut_off": false}
+{"id": "train-01920", "output": "SELECT name FROM building WHERE building_id NOT IN (SELECT building_id FROM institution)", "cut_off": false}
+{"id": "train-01921", "output": "SELECT name FROM building WHERE building_id NOT IN (SELECT building_id FROM institution WHERE founded = 2003)", "cut_off": false}
+{"id": "train-01922", "output": "SELECT T1.Name , count(*) FROM building AS T1 JOIN institution AS T2 ON T1.building_id = T2.building_id GROUP BY T1.building_id", "cut_off": false}
+{"id": "train-01923", "output": "SELECT T1.Name , T1.Height_feet FROM building AS T1 JOIN institution AS T2 ON T1.building_id = T2.building_id WHERE T2.founded > 1880 GROUP BY T1.building_id HAVING COUNT(*) >= 2", "cut_off": false}
+{"id": "train-01924", "output": "SELECT DISTINCT TYPE FROM institution", "cut_off": false}
+{"id": "train-01925", "output": "SELECT T2.institution , count(*) FROM protein AS T1 JOIN institution AS T2 ON T1.institution_id = T2.institution_id GROUP BY T2.institution", "cut_off": false}
+{"id": "train-01926", "output": "SELECT count(*) FROM protein AS T1 JOIN institution AS T2 ON T1.institution_id = T2.institution_id WHERE T2.founded > 1880 OR T2.type = \"Private\"", "cut_off": false}
+{"id": "train-01927", "output": "SELECT T1.common_name , T2.institution FROM protein AS T1 JOIN institution AS T2 ON T1.institution_id = T2.institution_id", "cut_off": false}
+{"id": "train-01928", "output": "SELECT count(*) FROM protein AS T1 JOIN institution AS T2 ON T1.institution_id = T2.institution_id JOIN building AS T3 ON T2.building_id = T3.building_id WHERE T3.floors >= 20", "cut_off": false}
+{"id": "train-01929", "output": "SELECT count(*) FROM institution WHERE institution_id NOT IN (SELECT institution_id FROM protein)", "cut_off": false}
+{"id": "train-03728", "output": "SELECT name FROM channel WHERE owner != 'CCTV'", "cut_off": false}
+{"id": "train-03729", "output": "SELECT name FROM channel WHERE owner != 'CCTV'", "cut_off": false}
+{"id": "train-03730", "output": "SELECT name FROM channel ORDER BY rating_in_percent DESC", "cut_off": false}
+{"id": "train-03731", "output": "SELECT name FROM channel ORDER BY Rating_in_percent DESC", "cut_off": false}
+{"id": "train-03732", "output": "SELECT owner FROM channel ORDER BY rating_in_percent DESC LIMIT 1", "cut_off": false}
+{"id": "train-03733", "output": "SELECT owner FROM channel ORDER BY rating_in_percent DESC LIMIT 1", "cut_off": false}
+{"id": "train-03734", "output": "SELECT count(*) FROM program", "cut_off": false}
+{"id": "train-03735", "output": "SELECT count(*) FROM program", "cut_off": false}
+{"id": "train-03736", "output": "SELECT name FROM program ORDER BY launch", "cut_off": false}
+{"id": "train-03737", "output": "SELECT name FROM program ORDER BY launch", "cut_off": false}
+{"id": "train-03738", "output": "SELECT name , origin , owner FROM program", "cut_off": false}
+{"id": "train-03739", "output": "SELECT name , origin , owner FROM program", "cut_off": false}
+{"id": "train-03740", "output": "SELECT name FROM program ORDER BY launch DESC LIMIT 1", "cut_off": false}
+{"id": "train-03741", "output": "SELECT name FROM program ORDER BY launch DESC LIMIT 1", "cut_off": false}
+{"id": "train-03742", "output": "SELECT sum(T1.Share_in_percent) FROM channel AS T1 JOIN program AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T1.Owner = 'CCTV'", "cut_off": false}
+{"id": "train-03743", "output": "SELECT sum(T1.Share_in_percent) FROM channel AS T1 JOIN program AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T1.Owner = 'CCTV'", "cut_off": false}
+{"id": "train-03744", "output": "SELECT T2.Name FROM broadcast AS T1 JOIN channel AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T1.Time_of_day = \"Morning\"", "cut_off": false}
+{"id": "train-03745", "output": "SELECT T2.Name FROM broadcast AS T1 JOIN channel AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T1.Time_of_day = \"Morning\"", "cut_off": false}
+{"id": "train-03746", "output": "SELECT T1.Name FROM channel AS T1 JOIN broadcast AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T2.Time_of_day = \"Morning\" INTERSECT SELECT T1.Name FROM channel AS T1 JOIN broadcast AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T2.Time_of_day = \"Night\"", "cut_off": false}
+{"id": "train-03747", "output": "SELECT T2.Name FROM broadcast AS T1 JOIN channel AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T1.Time_of_day = \"Morning\" INTERSECT SELECT T2.Name FROM broadcast AS T1 JOIN channel AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T1.Time_of_day = \"Night\"", "cut_off": false}
+{"id": "train-03748", "output": "SELECT count(*) , TIME_OF_day FROM broadcast GROUP BY TIME_OF_day", "cut_off": false}
+{"id": "train-03749", "output": "SELECT count(*) , TIME_OF_day FROM broadcast GROUP BY TIME_OF_day", "cut_off": false}
+{"id": "train-03750", "output": "SELECT count(DISTINCT T1.name) FROM program AS T1 JOIN broadcast AS T2 ON T1.program_id = T2.program_id WHERE T2.time_of_day = \"Night\"", "cut_off": false}
+{"id": "train-03751", "output": "SELECT count(DISTINCT program_id) FROM broadcast WHERE TIME_OF_day = \"Night\"", "cut_off": false}
+{"id": "train-03752", "output": "SELECT name FROM program WHERE program_id NOT IN (SELECT program_id FROM broadcast WHERE TIME_OF_DAY = \"Morning\")", "cut_off": false}
+{"id": "train-03753", "output": "SELECT name FROM program WHERE program_id NOT IN (SELECT program_id FROM broadcast WHERE TIME_OF_DAY = \"Morning\")", "cut_off": false}
+{"id": "train-03754", "output": "SELECT T1.Owner FROM program AS T1 JOIN broadcast AS T2 ON T1.Program_ID = T2.Program_ID WHERE T2.Time_of_day = \"Morning\" INTERSECT SELECT T1.Owner FROM program AS T1 JOIN broadcast AS T2 ON T1.Program_ID = T2.Program_ID WHERE T2.Time_of_day = \"Night\"", "cut_off": false}
+{"id": "train-03755", "output": "SELECT T1.Owner FROM program AS T1 JOIN broadcast AS T2 ON T1.Program_ID = T2.Program_ID WHERE T2.Time_of_day = \"Morning\" INTERSECT SELECT T1.Owner FROM program AS T1 JOIN broadcast AS T2 ON T1.Program_ID = T2.Program_ID WHERE T2.Time_of_day = \"Night\"", "cut_off": false}
+{"id": "train-03756", "output": "SELECT Origin FROM program ORDER BY Origin ASC", "cut_off": false}
+{"id": "train-03757", "output": "SELECT Origin FROM program ORDER BY Origin ASC", "cut_off": false}
+{"id": "train-03758", "output": "SELECT count(DISTINCT owner) FROM channel", "cut_off": false}
+{"id": "train-03759", "output": "SELECT count(DISTINCT owner) FROM channel", "cut_off": false}
+{"id": "train-03760", "output": "SELECT name FROM program WHERE origin != 'Beijing'", "cut_off": false}
+{"id": "train-03761", "output": "SELECT name FROM program WHERE origin != \"Beijing\"", "cut_off": false}
+{"id": "train-03762", "output": "SELECT name FROM channel WHERE owner = 'CCTV' OR owner = 'HBS'", "cut_off": false}
+{"id": "train-03763", "output": "SELECT name FROM channel WHERE owner = 'CCTV' OR owner = 'HBS'", "cut_off": false}
+{"id": "train-03764", "output": "SELECT sum(T2.Rating_in_percent) , T1.Owner FROM channel AS T1 JOIN program AS T2 ON T1.Owner = T2.Owner GROUP BY T1.Owner", "cut_off": false}
+{"id": "train-03765", "output": "SELECT sum(T1.Rating_in_percent) , T1.Owner FROM channel AS T1 JOIN program AS T2 ON T1.Channel_ID = T2.Channel_ID GROUP BY T1.Owner", "cut_off": false}
+{"id": "train-03766", "output": "SELECT T2.Name FROM broadcast AS T1 JOIN program AS T2 ON T1.Program_ID = T2.Program_ID GROUP BY T1.Program_ID ORDER BY COUNT(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-03767", "output": "SELECT T2.Name FROM broadcast AS T1 JOIN program AS T2 ON T1.Program_ID = T2.Program_ID GROUP BY T1.Program_ID ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-03768", "output": "SELECT count(*) FROM courses", "cut_off": false}
+{"id": "train-03769", "output": "SELECT count(*) FROM courses", "cut_off": false}
+{"id": "train-03770", "output": "SELECT course_description FROM courses WHERE course_name = \"database\"", "cut_off": false}
+{"id": "train-03771", "output": "SELECT course_description FROM courses WHERE course_name = \"database\"", "cut_off": false}
+{"id": "train-03772", "output": "SELECT address_line_1 FROM course_authors_and_tutors WHERE personal_name = \"Cathrine\"", "cut_off": false}
+{"id": "train-03773", "output": "SELECT address_line_1 FROM course_authors_and_tutors WHERE personal_name = \"Cathrine\"", "cut_off": false}
+{"id": "train-03774", "output": "SELECT address_line_1 FROM course_authors_and_tutors", "cut_off": false}
+{"id": "train-03775", "output": "SELECT address_line_1 FROM course_authors_and_tutors", "cut_off": false}
+{"id": "train-03776", "output": "SELECT login_name , family_name FROM course_authors_and_tutors", "cut_off": false}
+{"id": "train-03777", "output": "SELECT login_name , family_name FROM course_authors_and_tutors", "cut_off": false}
+{"id": "train-03778", "output": "SELECT date_of_enrolment , date_of_completion FROM student_course_enrolment", "cut_off": false}
+{"id": "train-03779", "output": "SELECT date_of_enrolment , date_of_completion FROM student_course_enrolment", "cut_off": false}
+{"id": "train-03780", "output": "SELECT count(DISTINCT student_id) FROM student_course_enrolment", "cut_off": false}
+{"id": "train-03781", "output": "SELECT count(DISTINCT student_id) FROM student_course_enrolment", "cut_off": false}
+{"id": "train-03782", "output": "SELECT count(DISTINCT course_id) FROM student_course_enrolment", "cut_off": false}
+{"id": "train-03783", "output": "SELECT count(DISTINCT course_id) FROM student_course_enrolment", "cut_off": false}
+{"id": "train-03784", "output": "SELECT T1.date_test_taken FROM student_tests_taken AS T1 JOIN student_course_enrolment AS T2 ON T1.registration_id = T2.registration_id WHERE T1.test_result = \"Pass\"", "cut_off": false}
+{"id": "train-03785", "output": "SELECT date_test_taken FROM Student_Tests_Taken WHERE test_result = \"Pass\"", "cut_off": false}
+{"id": "train-03786", "output": "SELECT count(*) FROM student_tests_taken WHERE test_result = \"Fail\"", "cut_off": false}
+{"id": "train-03787", "output": "SELECT count(*) FROM student_tests_taken WHERE test_result = \"Fail\"", "cut_off": false}
+{"id": "train-03788", "output": "SELECT login_name FROM students WHERE family_name = \"Ward\"", "cut_off": false}
+{"id": "train-03789", "output": "SELECT login_name FROM students WHERE family_name = \"Ward\"", "cut_off": false}
+{"id": "train-03790", "output": "SELECT date_of_latest_logon FROM students WHERE family_name = \"Jaskolski\" OR family_name = \"Langosh\"", "cut_off": false}
+{"id": "train-03791", "output": "SELECT date_of_latest_logon FROM students WHERE family_name = \"Jaskolski\" OR family_name = \"Langosh\" ORDER BY date_of_latest_logon DESC LIMIT 1", "cut_off": false}
+{"id": "train-03792", "output": "SELECT count(*) FROM students WHERE personal_name LIKE \"%son%\"", "cut_off": false}
+{"id": "train-03793", "output": "SELECT count(*) FROM students WHERE personal_name LIKE \"%son%\"", "cut_off": false}
+{"id": "train-03794", "output": "SELECT subject_name FROM subjects", "cut_off": false}
+{"id": "train-03795", "output": "SELECT subject_name FROM subjects", "cut_off": false}
+{"id": "train-03796", "output": "SELECT * FROM course_authors_and_tutors ORDER BY personal_name", "cut_off": false}
+{"id": "train-03797", "output": "SELECT personal_name FROM course_authors_and_tutors ORDER BY personal_name", "cut_off": false}
+{"id": "train-03798", "output": "SELECT personal_name , family_name FROM students ORDER BY family_name", "cut_off": false}
+{"id": "train-03799", "output": "SELECT personal_name , family_name FROM students ORDER BY family_name", "cut_off": false}
+{"id": "train-03800", "output": "SELECT test_result , count(*) FROM Student_Tests_Taken GROUP BY test_result ORDER BY count(*) DESC", "cut_off": false}
+{"id": "train-03801", "output": "SELECT test_result , count(*) FROM Student_Tests_Taken GROUP BY test_result", "cut_off": false}
+{"id": "train-03802", "output": "SELECT T1.login_name FROM course_authors_and_tutors AS T1 JOIN courses AS T2 ON T1.author_id = T2.author_id WHERE T2.course_name = \"advanced database\"", "cut_off": false}
+{"id": "train-03803", "output": "SELECT T1.login_name FROM course_authors_and_tutors AS T1 JOIN courses AS T2 ON T1.author_id = T2.author_id WHERE T2.course_name = \"advanced database\"", "cut_off": false}
+{"id": "train-03804", "output": "SELECT T1.address_line_1 FROM course_authors_and_tutors AS T1 JOIN courses AS T2 ON T1.author_id = T2.author_id WHERE T2.course_name = \"operating system\" OR T2.course_name = \"data structure\"", "cut_off": false}
+{"id": "train-03805", "output": "SELECT T1.address_line_1 FROM course_authors_and_tutors AS T1 JOIN courses AS T2 ON T1.author_id = T2.author_id WHERE T2.course_name = \"operating system\" OR T2.course_name = \"data structure\"", "cut_off": false}
+{"id": "train-03806", "output": "SELECT T1.personal_name , T1.family_name , T1.author_id FROM course_authors_and_tutors AS T1 JOIN courses AS T2 ON T1.author_id = T2.author_id GROUP BY T1.author_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-03807", "output": "SELECT T1.personal_name , T1.family_name , T1.author_id FROM course_authors_and_tutors AS T1 JOIN courses AS T2 ON T1.author_id = T2.author_id GROUP BY T1.author_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-03808", "output": "SELECT T1.address_line_1 , T1.author_id FROM course_authors_and_tutors AS T1 JOIN courses AS T2 ON T1.author_id = T2.author_id GROUP BY T1.author_id HAVING count(*) >= 2", "cut_off": false}
+{"id": "train-03809", "output": "SELECT T1.address_line_1 , T1.author_id FROM course_authors_and_tutors AS T1 JOIN courses AS T2 ON T1.author_id = T2.author_id GROUP BY T1.author_id HAVING count(*) >= 2", "cut_off": false}
+{"id": "train-03810", "output": "SELECT T1.course_name FROM courses AS T1 JOIN course_authors_and_tutors AS T2 ON T1.author_id = T2.author_id WHERE T2.personal_name = \"Julio\"", "cut_off": false}
+{"id": "train-03811", "output": "SELECT T1.course_name FROM courses AS T1 JOIN course_authors_and_tutors AS T2 ON T1.author_id = T2.author_id WHERE T2.personal_name = \"Julio\"", "cut_off": false}
+{"id": "train-03812", "output": "SELECT T1.course_name , T1.course_description FROM courses AS T1 JOIN subjects AS T2 ON T1.subject_id = T2.subject_id WHERE T2.subject_name = \"Computer Science\"", "cut_off": false}
+{"id": "train-03813", "output": "SELECT course_name , course_description FROM courses AS T1 JOIN subjects AS T2 ON T1.subject_id = T2.subject_id WHERE T2.subject_name = \"Computer Science\"", "cut_off": false}
+{"id": "train-03814", "output": "SELECT T1.subject_id , T1.subject_name , count(*) FROM subjects AS T1 JOIN courses AS T2 ON T1.subject_id = T2.subject_id GROUP BY T1.subject_id", "cut_off": false}
+{"id": "train-03815", "output": "SELECT T1.subject_id , T1.subject_name , count(*) FROM subjects AS T1 JOIN courses AS T2 ON T1.subject_id = T2.subject_id GROUP BY T1.subject_id", "cut_off": false}
+{"id": "train-03816", "output": "SELECT T1.subject_id , T1.subject_name , count(*) FROM subjects AS T1 JOIN courses AS T2 ON T1.subject_id = T2.subject_id GROUP BY T1.subject_id ORDER BY count(*) ASC", "cut_off": false}
+{"id": "train-03817", "output": "SELECT T1.subject_id , T1.subject_name , count(*) FROM subjects AS T1 JOIN courses AS T2 ON T1.subject_id = T2.subject_id GROUP BY T1.subject_id ORDER BY count(*) ASC", "cut_off": false}
+{"id": "train-03818", "output": "SELECT T1.date_of_enrolment FROM student_course_enrolment AS T1 JOIN courses AS T2 ON T1.course_id = T2.course_id WHERE T2.course_name = \"Spanish\"", "cut_off": false}
+{"id": "train-03819", "output": "SELECT T1.date_of_enrolment FROM student_course_enrolment AS T1 JOIN courses AS T2 ON T1.course_id = T2.course_id WHERE T2.course_name = \"Spanish\"", "cut_off": false}
+{"id": "train-03820", "output": "SELECT T1.course_name FROM courses AS T1 JOIN student_course_enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-03821", "output": "SELECT T1.course_name FROM courses AS T1 JOIN student_course_enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-03822", "output": "SELECT T1.course_name FROM courses AS T1 JOIN student_course_enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_id HAVING count(*) = 1", "cut_off": false}
+{"id": "train-03823", "output": "SELECT T1.course_name FROM courses AS T1 JOIN student_course_enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_id HAVING count(*) = 1", "cut_off": false}
+{"id": "train-03824", "output": "SELECT T1.course_description , T1.course_name FROM courses AS T1 JOIN student_course_enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_id HAVING count(*) > 2", "cut_off": false}
+{"id": "train-03825", "output": "SELECT T1.course_description , T1.course_name FROM courses AS T1 JOIN student_course_enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_id HAVING count(*) > 2", "cut_off": false}
+{"id": "train-03826", "output": "SELECT T1.course_name , count(*) FROM courses AS T1 JOIN student_course_enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name", "cut_off": false}
+{"id": "train-03827", "output": "SELECT T1.course_name , count(*) FROM courses AS T1 JOIN student_course_enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name", "cut_off": false}
+{"id": "train-03828", "output": "SELECT T1.date_of_enrolment FROM student_course_enrolment AS T1 JOIN student_tests_taken AS T2 ON T1.registration_id = T2.registration_id WHERE T2.test_result = \"Pass\"", "cut_off": false}
+{"id": "train-03829", "output": "SELECT T1.date_of_enrolment FROM student_course_enrolment AS T1 JOIN student_tests_taken AS T2 ON T1.registration_id = T2.registration_id WHERE T2.test_result = \"Pass\"", "cut_off": false}
+{"id": "train-03830", "output": "SELECT T1.date_of_completion FROM student_course_enrolment AS T1 JOIN student_tests_taken AS T2 ON T1.registration_id = T2.registration_id WHERE T2.test_result = \"Fail\"", "cut_off": false}
+{"id": "train-03831", "output": "SELECT T1.date_of_completion FROM student_course_enrolment AS T1 JOIN student_tests_taken AS T2 ON T1.registration_id = T2.registration_id WHERE T2.test_result = \"Fail\"", "cut_off": false}
+{"id": "train-03832", "output": "SELECT T2.date_of_enrolment , T2.date_of_completion FROM students AS T1 JOIN student_course_enrolment AS T2 ON T1.student_id = T2.student_id WHERE T1.personal_name = \"Karson\"", "cut_off": false}
+{"id": "train-03833", "output": "SELECT T1.date_of_enrolment , T1.date_of_completion FROM student_course_enrolment AS T1 JOIN students AS T2 ON T1.student_id = T2.student_id WHERE T2.personal_name = \"Karson\"", "cut_off": false}
+{"id": "train-03834", "output": "SELECT T1.date_of_enrolment , T1.date_of_completion FROM student_course_enrolment AS T1 JOIN students AS T2 ON T1.student_id = T2.student_id WHERE T2.family_name = \"Zieme\" AND T2.personal_name = \"Bernie\"", "cut_off": false}
+{"id": "train-03835", "output": "SELECT T1.date_of_enrolment , T1.date_of_completion FROM student_course_enrolment AS T1 JOIN students AS T2 ON T1.student_id = T2.student_id WHERE T2.family_name = \"Zieme\" AND T2.personal_name = \"Bernie\"", "cut_off": false}
+{"id": "train-03836", "output": "SELECT T1.student_id , T1.login_name FROM students AS T1 JOIN student_course_enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-03837", "output": "SELECT T1.student_id , T1.login_name FROM students AS T1 JOIN student_course_enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-03838", "output": "SELECT T1.student_id , T1.personal_name FROM students AS T1 JOIN student_course_enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id HAVING count(*) >= 2", "cut_off": false}
+{"id": "train-03839", "output": "SELECT T1.student_id , T1.personal_name FROM students AS T1 JOIN student_course_enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id HAVING count(*) >= 2", "cut_off": false}
+{"id": "train-03840", "output": "SELECT T1.student_id , T1.middle_name FROM students AS T1 JOIN student_course_enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id HAVING count(*) <= 2", "cut_off": false}
+{"id": "train-03841", "output": "SELECT T1.student_id , T1.middle_name FROM students AS T1 JOIN student_course_enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id HAVING count(*) <= 2", "cut_off": false}
+{"id": "train-03842", "output": "SELECT personal_name FROM students WHERE student_id NOT IN (SELECT student_id FROM student_course_enrolment)", "cut_off": false}
+{"id": "train-03843", "output": "SELECT personal_name FROM students WHERE student_id NOT IN (SELECT student_id FROM student_course_enrolment)", "cut_off": false}
+{"id": "train-03844", "output": "SELECT count(*) FROM students WHERE student_id NOT IN (SELECT student_id FROM student_course_enrolment)", "cut_off": false}
+{"id": "train-03845", "output": "SELECT count(*) FROM students WHERE student_id NOT IN (SELECT student_id FROM student_course_enrolment)", "cut_off": false}
+{"id": "train-03846", "output": "SELECT login_name FROM course_authors_and_tutors INTERSECT SELECT login_name FROM students", "cut_off": false}
+{"id": "train-03847", "output": "SELECT login_name FROM course_authors_and_tutors INTERSECT SELECT login_name FROM students", "cut_off": false}
+{"id": "train-03848", "output": "SELECT personal_name FROM course_authors_and_tutors INTERSECT SELECT personal_name FROM students", "cut_off": false}
+{"id": "train-03849", "output": "SELECT personal_name FROM course_authors_and_tutors INTERSECT SELECT personal_name FROM students", "cut_off": false}
+{"id": "train-04320", "output": "SELECT DISTINCT T1.grant_amount FROM grants AS T1 JOIN documents AS T2 ON T1.grant_id = T2.grant_id WHERE T2.sent_date < \"1986-08-26 20:49:27\" AND T1.grant_end_date > \"1989-03-16 18:27:16\"", "cut_off": false}
+{"id": "train-04321", "output": "SELECT DISTINCT grant_amount FROM grants AS T1 JOIN documents AS T2 ON T1.grant_id = T2.grant_id WHERE T1.grant_start_date < \"1986-08-26 20:49:27\" AND T1.grant_end_date > \"1989-03-16 18:27:16\"", "cut_off": false}
+{"id": "train-04322", "output": "SELECT T1.project_details FROM projects AS T1 JOIN project_outcomes AS T2 ON T1.project_id = T2.project_id JOIN research_outcomes AS T3 ON T2.outcome_code = T3.outcome_code WHERE T3.outcome_description = \"Patent\" INTERSECT SELECT T1.project_details FROM projects AS T1 JOIN project_outcomes AS T2 ON T1.project_id = T2.project_id JOIN research_outcomes AS T3 ON T2.outcome_code = T3.outcome_code WHERE T3.outcome_description = \"Paper\"", "cut_off": false}
+{"id": "train-04323", "output": "SELECT T1.project_details FROM projects AS T1 JOIN project_outcomes AS T2 ON T1.project_id = T2.project_id JOIN research_outcomes AS T3 ON T2.outcome_code = T3.outcome_code WHERE T3.outcome_description = \"patents\" INTERSECT SELECT T1.project_details FROM projects AS T1 JOIN project_outcomes AS T2 ON T1.project_id = T2.project_id JOIN research_outcomes AS T3 ON T2.outcome_code = T3.outcome_code WHERE T3.outcome_description = \"papers\"", "cut_off": false}
+{"id": "train-04324", "output": "SELECT sum(T1.grant_amount) FROM grants AS T1 JOIN organisations AS T2 ON T1.organisation_id = T2.organisation_id WHERE T2.organisation_type = \"Research Organisation\"", "cut_off": false}
+{"id": "train-04325", "output": "SELECT sum(grant_amount) FROM grants WHERE organisation_id IN (SELECT organisation_id FROM projects WHERE project_id IN (SELECT project_id FROM research_staff))", "cut_off": false}
+{"id": "train-04326", "output": "SELECT T1.date_from , T1.date_to FROM project_staff AS T1 JOIN projects AS T2 ON T1.project_id = T2.project_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04327", "output": "SELECT T1.date_from , T1.date_to FROM project_staff AS T1 JOIN projects AS T2 ON T1.project_id = T2.project_id WHERE T1.role_code = 'leader' ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04328", "output": "SELECT organisation_id , organisation_details FROM organisations", "cut_off": false}
+{"id": "train-04329", "output": "SELECT T1.organisation_id , T1.organisation_details FROM organisations AS T1 JOIN grants AS T2 ON T1.organisation_id = T2.organisation_id WHERE T2.grant_amount > 6000", "cut_off": false}
+{"id": "train-04330", "output": "SELECT T1.organisation_type , T1.organisation_id FROM organisations AS T1 JOIN research_staff AS T2 ON T1.organisation_id = T2.employer_organisation_id GROUP BY T1.organisation_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04331", "output": "SELECT T1.organisation_type , T1.organisation_id FROM organisations AS T1 JOIN research_staff AS T2 ON T1.organisation_id = T2.employer_organisation_id GROUP BY T1.organisation_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04332", "output": "SELECT T1.organisation_type FROM organisations AS T1 JOIN research_staff AS T2 ON T1.organisation_id = T2.employer_organisation_id GROUP BY T1.organisation_type ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04333", "output": "SELECT T1.organisation_type FROM organisations AS T1 JOIN research_staff AS T2 ON T1.organisation_id = T2.employer_organisation_id GROUP BY T1.organisation_type ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04334", "output": "SELECT T1.sent_date FROM Documents AS T1 JOIN Grants AS T2 ON T1.grant_id = T2.grant_id JOIN Organisations AS T3 ON T2.organisation_id = T3.organisation_id WHERE T3.organisation_type_description = \"Government\" AND T2.grant_amount > 5000", "cut_off": false}
+{"id": "train-04335", "output": "SELECT T1.sent_date FROM Documents AS T1 JOIN Grants AS T2 ON T1.grant_id = T2.grant_id WHERE T2.grant_amount > 5000 AND T1.document_type_code = \"Research\"", "cut_off": false}
+{"id": "train-04336", "output": "SELECT T1.response_received_date FROM Documents AS T1 JOIN Document_Types AS T2 ON T1.document_type_code = T2.document_type_code WHERE T2.document_description = 'Regular' OR T1.grant_id IN (SELECT grant_id FROM Grants WHERE grant_amount > 100)", "cut_off": false}
+{"id": "train-04337", "output": "SELECT T2.response_received_date FROM Documents AS T1 JOIN Documents AS T2 ON T1.document_id = T2.document_id JOIN Document_Types AS T3 ON T1.document_type_code = T3.document_type_code WHERE T3.document_description = \"Regular\" AND T1.grant_id IN (SELECT grant_id FROM Grants WHERE grant_amount > 100)", "cut_off": false}
+{"id": "train-04338", "output": "SELECT project_details FROM projects WHERE project_id NOT IN (SELECT project_id FROM project_staff WHERE role_code = \"researcher\")", "cut_off": false}
+{"id": "train-04339", "output": "SELECT project_details FROM projects WHERE project_id NOT IN (SELECT project_id FROM research_staff)", "cut_off": false}
+{"id": "train-04340", "output": "SELECT T1.task_details , T1.task_id , T1.project_id FROM tasks AS T1 JOIN projects AS T2 ON T1.project_id = T2.project_id WHERE T2.project_details = 'omnis' OR count(*) > 2", "cut_off": false}
+{"id": "train-04341", "output": "SELECT T1.task_details , T1.task_id , T1.project_id FROM tasks AS T1 JOIN projects AS T2 ON T1.project_id = T2.project_id WHERE T2.project_details = 'omnis' OR count(*) >= 3", "cut_off": false}
+{"id": "train-04342", "output": "SELECT date_from , date_to FROM Staff_Roles AS T1 JOIN Research_Staff AS T2 ON T1.role_code = T2.employer_organisation_id WHERE T1.role_code = \"Researcher\"", "cut_off": false}
+{"id": "train-04343", "output": "SELECT T1.staff_start_date , T1.staff_stop_date FROM Research_Staff AS T1 JOIN Staff_Roles AS T2 ON T1.staff_id = T2.staff_id WHERE T2.role_code = \"Researcher\"", "cut_off": false}
+{"id": "train-04344", "output": "SELECT count(*) FROM Staff_Roles", "cut_off": false}
+{"id": "train-04345", "output": "SELECT count(DISTINCT role_code) FROM project_staff", "cut_off": false}
+{"id": "train-04346", "output": "SELECT sum(grant_amount) , organisation_id FROM grants GROUP BY organisation_id", "cut_off": false}
+{"id": "train-04347", "output": "SELECT sum(grant_amount) , organisation_id FROM Grants GROUP BY organisation_id", "cut_off": false}
+{"id": "train-04348", "output": "SELECT T1.project_details FROM projects AS T1 JOIN project_outcomes AS T2 ON T1.project_id = T2.project_id JOIN research_outcomes AS T3 ON T2.outcome_code = T3.outcome_code WHERE T3.outcome_description LIKE '%Published%'", "cut_off": false}
+{"id": "train-04349", "output": "SELECT T1.project_details FROM projects AS T1 JOIN project_outcomes AS T2 ON T1.project_id = T2.project_id JOIN research_outcomes AS T3 ON T2.outcome_code = T3.outcome_code WHERE T3.outcome_description = \"Published\"", "cut_off": false}
+{"id": "train-04350", "output": "SELECT project_id , count(*) FROM project_staff GROUP BY project_id ORDER BY project_id", "cut_off": false}
+{"id": "train-04351", "output": "SELECT project_id , count(*) FROM project_staff GROUP BY project_id ORDER BY count(*)", "cut_off": false}
+{"id": "train-04352", "output": "SELECT role_description FROM Staff_Roles WHERE role_code = \"researcher\"", "cut_off": false}
+{"id": "train-04353", "output": "SELECT T2.role_description FROM staff_roles AS T1 JOIN staff_roles AS T2 ON T1.role_code = T2.role_code WHERE T1.role_code = \"Researcher\"", "cut_off": false}
+{"id": "train-04354", "output": "SELECT min(date_from) FROM project_staff", "cut_off": false}
+{"id": "train-04355", "output": "SELECT date_from FROM project_staff ORDER BY date_from ASC LIMIT 1", "cut_off": false}
+{"id": "train-04356", "output": "SELECT T1.project_details , T1.project_id FROM projects AS T1 JOIN project_outcomes AS T2 ON T1.project_id = T2.project_id GROUP BY T1.project_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04357", "output": "SELECT T1.project_details , T1.project_id FROM projects AS T1 JOIN project_outcomes AS T2 ON T1.project_id = T2.project_id GROUP BY T1.project_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04358", "output": "SELECT project_details FROM projects EXCEPT SELECT T1.project_details FROM projects AS T1 JOIN project_outcomes AS T2 ON T1.project_id = T2.project_id", "cut_off": false}
+{"id": "train-04359", "output": "SELECT project_details FROM projects WHERE project_id NOT IN (SELECT project_id FROM project_outcomes)", "cut_off": false}
+{"id": "train-04360", "output": "SELECT T1.organisation_id , T1.organisation_type , T1.organisation_details FROM organisations AS T1 JOIN research_staff AS T2 ON T1.organisation_id = T2.employer_organisation_id GROUP BY T1.organisation_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04361", "output": "SELECT T1.organisation_id , T1.organisation_type , T1.organisation_details FROM organisations AS T1 JOIN research_staff AS T2 ON T1.organisation_id = T2.employer_organisation_id GROUP BY T1.organisation_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04362", "output": "SELECT T1.role_description , T2.project_id FROM staff_roles AS T1 JOIN project_staff AS T2 ON T1.role_code = T2.role_code GROUP BY T2.project_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04363", "output": "SELECT T1.staff_details , T2.role_description FROM staff AS T1 JOIN staff_roles AS T2 ON T1.role_code = T2.role_code GROUP BY T1.staff_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04364", "output": "SELECT document_type_code FROM Document_Types WHERE document_description LIKE 'Initial%'", "cut_off": false}
+{"id": "train-04365", "output": "SELECT document_type_code FROM Document_Types WHERE document_description LIKE 'Initial%'", "cut_off": false}
+{"id": "train-04366", "output": "SELECT T1.grant_start_date FROM grants AS T1 JOIN documents AS T2 ON T1.grant_id = T2.grant_id WHERE T2.document_type_code = 'Regular' INTERSECT SELECT T1.grant_start_date FROM grants AS T1 JOIN documents AS T2 ON T1.grant_id = T2.grant_id WHERE T2.document_type_code = 'Initial Application'", "cut_off": false}
+{"id": "train-04367", "output": "SELECT grant_start_date FROM grants WHERE other_details = \"Regular Application\" OR other_details = \"Initial Application\"", "cut_off": false}
+{"id": "train-04368", "output": "SELECT grant_id , count(*) FROM Documents GROUP BY grant_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04369", "output": "SELECT grant_id , count(*) FROM Documents GROUP BY grant_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04370", "output": "SELECT T2.organisation_type_description FROM organisations AS T1 JOIN organisation_types AS T2 ON T1.organisation_type = T2.organisation_type WHERE T1.organisation_details = 'quo'", "cut_off": false}
+{"id": "train-04371", "output": "SELECT organisation_type_description FROM organisation_types WHERE organisation_type = 'quo'", "cut_off": false}
+{"id": "train-04372", "output": "SELECT organisation_details FROM organisations WHERE organisation_type = 'Sponsor' ORDER BY organisation_details ASC", "cut_off": false}
+{"id": "train-04373", "output": "SELECT organisation_details FROM organisations WHERE organisation_type = \"Sponsor\" ORDER BY organisation_details ASC", "cut_off": false}
+{"id": "train-04374", "output": "SELECT count(*) FROM project_outcomes AS T1 JOIN research_outcomes AS T2 ON T1.outcome_code = T2.outcome_code WHERE T2.outcome_description = \"Patent\"", "cut_off": false}
+{"id": "train-04375", "output": "SELECT count(*) FROM project_outcomes AS T1 JOIN research_outcomes AS T2 ON T1.outcome_code = T2.outcome_code WHERE T2.outcome_description = \"patent\"", "cut_off": false}
+{"id": "train-04376", "output": "SELECT count(*) FROM project_staff WHERE role_code = \"Leader\" OR date_from < \"1989-04-24 23:51:54\"", "cut_off": false}
+{"id": "train-04377", "output": "SELECT count(*) FROM project_staff WHERE role_code = \"Leader\" OR date_from < \"1989-04-24 23:51:54\"", "cut_off": false}
+{"id": "train-04378", "output": "SELECT max(date_to) FROM project_staff", "cut_off": false}
+{"id": "train-04379", "output": "SELECT max(date_to) FROM project_staff", "cut_off": false}
+{"id": "train-04380", "output": "SELECT T1.outcome_description FROM research_outcomes AS T1 JOIN project_outcomes AS T2 ON T1.outcome_code = T2.outcome_code JOIN projects AS T3 ON T3.project_id = T2.project_id WHERE T3.project_details = 'sint'", "cut_off": false}
+{"id": "train-04381", "output": "SELECT T1.outcome_description FROM research_outcomes AS T1 JOIN project_outcomes AS T2 ON T1.outcome_code = T2.outcome_code JOIN projects AS T3 ON T2.project_id = T3.project_id WHERE T3.project_details = 'sint'", "cut_off": false}
+{"id": "train-04382", "output": "SELECT organisation_id , count(*) FROM project_outcomes GROUP BY organisation_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04383", "output": "SELECT T1.organisation_id , count(*) FROM organisations AS T1 JOIN project_outcomes AS T2 ON T1.organisation_id = T2.project_id GROUP BY T1.organisation_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04384", "output": "SELECT T1.project_details FROM projects AS T1 JOIN organisations AS T2 ON T1.organisation_id = T2.organisation_id WHERE T2.organisation_details = \"University of Technology Sydney\"", "cut_off": false}
+{"id": "train-04385", "output": "SELECT T1.project_details FROM projects AS T1 JOIN organisations AS T2 ON T1.organisation_id = T2.organisation_id GROUP BY T2.organisation_id ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04386", "output": "SELECT staff_details FROM Research_Staff ORDER BY staff_details ASC", "cut_off": false}
+{"id": "train-04387", "output": "SELECT staff_details FROM research_staff ORDER BY staff_details ASC", "cut_off": false}
+{"id": "train-04388", "output": "SELECT count(*) FROM tasks", "cut_off": false}
+{"id": "train-04389", "output": "SELECT count(*) FROM tasks", "cut_off": false}
+{"id": "train-04390", "output": "SELECT count(*) , project_details FROM projects AS T1 JOIN tasks AS T2 ON T1.project_id = T2.project_id GROUP BY T1.project_details", "cut_off": false}
+{"id": "train-04391", "output": "SELECT project_id , count(*) FROM tasks GROUP BY project_id", "cut_off": false}
+{"id": "train-04392", "output": "SELECT role_code FROM staff_roles", "cut_off": false}
+{"id": "train-04393", "output": "SELECT role_code FROM staff_roles WHERE role_code IN (SELECT role_code FROM project_staff WHERE date_from >= '2003-04-19 15:06:20' AND date_to <= '2016-03-15 00:33:18')", "cut_off": false}
+{"id": "train-04394", "output": "SELECT outcome_description FROM project_outcomes", "cut_off": false}
+{"id": "train-04395", "output": "SELECT T1.outcome_description FROM project_outcomes AS T1 JOIN projects AS T2 ON T1.project_id = T2.project_id", "cut_off": false}
+{"id": "train-04396", "output": "SELECT role_code FROM staff_roles GROUP BY role_code ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04397", "output": "SELECT role_code FROM staff_roles GROUP BY role_code ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04797", "output": "SELECT count(*) FROM Aircraft", "cut_off": false}
+{"id": "train-04798", "output": "SELECT count(*) FROM Aircraft", "cut_off": false}
+{"id": "train-04799", "output": "SELECT Description FROM Aircraft", "cut_off": false}
+{"id": "train-04800", "output": "SELECT Description FROM Aircraft", "cut_off": false}
+{"id": "train-04801", "output": "SELECT avg(International_Passengers) FROM airport", "cut_off": false}
+{"id": "train-04802", "output": "SELECT avg(International_Passengers) FROM airport", "cut_off": false}
+{"id": "train-04803", "output": "SELECT International_Passengers , Domestic_Passengers FROM airport WHERE Airport_Name = \"London Heathrow\"", "cut_off": false}
+{"id": "train-04804", "output": "SELECT International_Passengers , Domestic_Passengers FROM airport WHERE Airport_Name = \"London Heathrow\"", "cut_off": false}
+{"id": "train-04805", "output": "SELECT sum(Domestic_Passengers) FROM airport WHERE Airport_Name LIKE \"%London%\"", "cut_off": false}
+{"id": "train-04806", "output": "SELECT sum(domestic_passengers) FROM airport WHERE airport_name = 'London'", "cut_off": false}
+{"id": "train-04807", "output": "SELECT max(Transit_Passengers) , min(Transit_Passengers) FROM airport", "cut_off": false}
+{"id": "train-04808", "output": "SELECT max(Transit_Passengers) , min(Transit_Passengers) FROM airport", "cut_off": false}
+{"id": "train-04809", "output": "SELECT Name FROM pilot WHERE Age >= 25", "cut_off": false}
+{"id": "train-04810", "output": "SELECT Name FROM pilot WHERE Age >= 25", "cut_off": false}
+{"id": "train-04811", "output": "SELECT Name FROM pilot ORDER BY Name ASC", "cut_off": false}
+{"id": "train-04812", "output": "SELECT Name FROM pilot ORDER BY Name", "cut_off": false}
+{"id": "train-04813", "output": "SELECT Name FROM pilot WHERE Age <= 30 ORDER BY Name DESC", "cut_off": false}
+{"id": "train-04814", "output": "SELECT Name FROM pilot WHERE Age >= 30 ORDER BY Name DESC", "cut_off": false}
+{"id": "train-04815", "output": "SELECT T3.Aircraft FROM airport AS T1 JOIN airport_aircraft AS T2 ON T1.Airport_ID = T2.Airport_ID JOIN aircraft AS T3 ON T2.Aircraft_ID = T3.Aircraft_ID WHERE T1.Airport_Name = \"London Gatwick\"", "cut_off": false}
+{"id": "train-04816", "output": "SELECT T3.Aircraft FROM airport AS T1 JOIN airport_aircraft AS T2 ON T1.Airport_ID = T2.Airport_ID JOIN aircraft AS T3 ON T2.Aircraft_ID = T3.Aircraft_ID WHERE T1.Airport_Name = \"London Gatwick\"", "cut_off": false}
+{"id": "train-04817", "output": "SELECT T1.Aircraft , T1.Description FROM Aircraft AS T1 JOIN airport_aircraft AS T2 ON T1.Aircraft_ID = T2.Aircraft_ID JOIN airport AS T3 ON T2.Airport_ID = T3.Airport_ID WHERE T3.Total_Passengers > 10000000", "cut_off": false}
+{"id": "train-04818", "output": "SELECT T1.Aircraft , T1.Description FROM Aircraft AS T1 JOIN airport_aircraft AS T2 ON T1.Aircraft_ID = T2.Aircraft_ID JOIN airport AS T3 ON T2.Airport_ID = T3.Airport_ID WHERE T3.Total_Passengers > 10000000", "cut_off": false}
+{"id": "train-04819", "output": "SELECT avg(T1.Total_Passengers) FROM airport AS T1 JOIN airport_aircraft AS T2 ON T1.Airport_ID = T2.Airport_ID JOIN aircraft AS T3 ON T2.Aircraft_ID = T3.Aircraft_ID WHERE T3.Aircraft = \"Robinson R-22\"", "cut_off": false}
+{"id": "train-04820", "output": "SELECT avg(T2.Total_Passengers) FROM airport_aircraft AS T1 JOIN airport AS T2 ON T1.Airport_ID = T2.Airport_ID WHERE T1.Aircraft_ID = (SELECT Aircraft_ID FROM Aircraft WHERE Aircraft = \"Robinson R-22\")", "cut_off": false}
+{"id": "train-04821", "output": "SELECT LOCATION , Winning_Aircraft FROM MATCH", "cut_off": false}
+{"id": "train-04822", "output": "SELECT LOCATION , Winning_Aircraft FROM MATCH", "cut_off": false}
+{"id": "train-04823", "output": "SELECT Winning_Aircraft FROM MATCH GROUP BY Winning_Aircraft ORDER BY COUNT(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04824", "output": "SELECT Winning_Aircraft FROM MATCH GROUP BY Winning_Aircraft ORDER BY COUNT(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04825", "output": "SELECT T2.Aircraft , COUNT(*) FROM match AS T1 JOIN aircraft AS T2 ON T1.Winning_Aircraft = T2.Aircraft_ID GROUP BY T2.Aircraft", "cut_off": false}
+{"id": "train-04826", "output": "SELECT T2.Aircraft , COUNT(*) FROM match AS T1 JOIN aircraft AS T2 ON T1.Winning_Aircraft = T2.Aircraft_ID GROUP BY T2.Aircraft", "cut_off": false}
+{"id": "train-04827", "output": "SELECT Name FROM pilot ORDER BY Age DESC", "cut_off": false}
+{"id": "train-04828", "output": "SELECT Name FROM pilot ORDER BY Age DESC", "cut_off": false}
+{"id": "train-04829", "output": "SELECT T2.Aircraft FROM match AS T1 JOIN aircraft AS T2 ON T1.Winning_Aircraft = T2.Aircraft_ID GROUP BY T1.Winning_Aircraft HAVING COUNT(*) >= 2", "cut_off": false}
+{"id": "train-04830", "output": "SELECT T2.Aircraft FROM match AS T1 JOIN aircraft AS T2 ON T1.Winning_Aircraft = T2.Aircraft_ID GROUP BY T1.Winning_Aircraft HAVING COUNT(*) >= 2", "cut_off": false}
+{"id": "train-04831", "output": "SELECT Aircraft FROM Aircraft WHERE Aircraft_ID NOT IN (SELECT Winning_Aircraft FROM MATCH)", "cut_off": false}
+{"id": "train-04832", "output": "SELECT Aircraft FROM Aircraft WHERE Aircraft_ID NOT IN (SELECT Winning_Aircraft FROM MATCH)", "cut_off": false}
+{"id": "train-04833", "output": "SELECT T1.Aircraft FROM aircraft AS T1 JOIN airport_aircraft AS T2 ON T1.Aircraft_ID = T2.Aircraft_ID JOIN airport AS T3 ON T2.Airport_ID = T3.Airport_ID WHERE T3.Airport_Name = \"London Heathrow\" INTERSECT SELECT T1.Aircraft FROM aircraft AS T1 JOIN airport_aircraft AS T2 ON T1.Aircraft_ID = T2.Aircraft_ID JOIN airport AS T3 ON T2.Airport_ID = T3.Airport_ID WHERE T3.Airport_Name = \"London Gatwick\"", "cut_off": false}
+{"id": "train-04834", "output": "SELECT T1.Aircraft FROM airport AS T1 JOIN airport_aircraft AS T2 ON T1.Airport_ID = T2.Airport_ID JOIN airport AS T3 ON T3.Airport_ID = T2.Airport_ID WHERE T1.Airport_Name = \"London Heathrow\" AND T3.Airport_Name = \"Gatwick\"", "cut_off": false}
+{"id": "train-04835", "output": "SELECT * FROM airport ORDER BY International_Passengers DESC LIMIT 1", "cut_off": false}
+{"id": "train-04836", "output": "SELECT * FROM airport ORDER BY International_Passengers DESC LIMIT 1", "cut_off": false}
+{"id": "train-04837", "output": "SELECT T1.Name , T1.age FROM pilot AS T1 JOIN match AS T2 ON T1.Pilot_ID = T2.Winning_Pilot WHERE T1.age < 30 GROUP BY T1.Pilot_ID ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04838", "output": "SELECT name , age FROM pilot WHERE age < 30 ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-04839", "output": "SELECT T1.Name , T1.age FROM pilot AS T1 JOIN match AS T2 ON T1.Pilot_ID = T2.Winning_Pilot ORDER BY T1.age LIMIT 1", "cut_off": false}
+{"id": "train-04840", "output": "SELECT max(age) , name FROM pilot WHERE pilot_id = (SELECT Winning_Pilot FROM match ORDER BY date ASC LIMIT 1)", "cut_off": false}
+{"id": "train-04841", "output": "SELECT name FROM pilot EXCEPT SELECT T1.Winning_Pilot FROM match AS T1 JOIN pilot AS T2 ON T1.Winning_Pilot = T2.Pilot_Id WHERE T1.Country = 'Australia'", "cut_off": false}
+{"id": "train-04842", "output": "SELECT Name FROM pilot WHERE Pilot_id NOT IN (SELECT Winning_Pilot FROM MATCH WHERE Country = 'Australia')", "cut_off": false}
+{"id": "train-05814", "output": "SELECT count(*) FROM submission", "cut_off": false}
+{"id": "train-05815", "output": "SELECT count(*) FROM submission", "cut_off": false}
+{"id": "train-05816", "output": "SELECT Author FROM submission ORDER BY Scores ASC", "cut_off": false}
+{"id": "train-05817", "output": "SELECT author FROM submission ORDER BY scores ASC", "cut_off": false}
+{"id": "train-05818", "output": "SELECT Author , College FROM submission", "cut_off": false}
+{"id": "train-05819", "output": "SELECT Author , College FROM submission", "cut_off": false}
+{"id": "train-05820", "output": "SELECT Author FROM submission WHERE College = \"Florida\" OR College = \"Temple\"", "cut_off": false}
+{"id": "train-05821", "output": "SELECT Author FROM submission WHERE College = \"Florida\" OR College = \"Temple\"", "cut_off": false}
+{"id": "train-05822", "output": "SELECT avg(Scores) FROM submission", "cut_off": false}
+{"id": "train-05823", "output": "SELECT avg(Scores) FROM submission", "cut_off": false}
+{"id": "train-05824", "output": "SELECT Author FROM submission ORDER BY Scores DESC LIMIT 1", "cut_off": false}
+{"id": "train-05825", "output": "SELECT author FROM submission ORDER BY scores DESC LIMIT 1", "cut_off": false}
+{"id": "train-05826", "output": "SELECT college , count(*) FROM submission GROUP BY college", "cut_off": false}
+{"id": "train-05827", "output": "SELECT college , count(*) FROM submission GROUP BY college", "cut_off": false}
+{"id": "train-05828", "output": "SELECT college FROM submission GROUP BY college ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-05829", "output": "SELECT College FROM submission GROUP BY College ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-05830", "output": "SELECT College FROM submission WHERE Scores > 90 INTERSECT SELECT College FROM submission WHERE Scores < 80", "cut_off": false}
+{"id": "train-05831", "output": "SELECT College FROM submission WHERE Scores > 90 INTERSECT SELECT College FROM submission WHERE Scores < 80", "cut_off": false}
+{"id": "train-05832", "output": "SELECT T2.Author , T1.Result FROM ACCEPTANCE AS T1 JOIN submission AS T2 ON T1.Submission_ID = T2.Submission_ID", "cut_off": false}
+{"id": "train-05833", "output": "SELECT T1.Author , T2.Result FROM submission AS T1 JOIN acceptance AS T2 ON T1.Submission_ID = T2.Submission_ID", "cut_off": false}
+{"id": "train-05834", "output": "SELECT RESULT FROM ACCEPTANCE WHERE Submission_ID = (SELECT Submission_ID FROM submission ORDER BY Scores DESC LIMIT 1)", "cut_off": false}
+{"id": "train-05835", "output": "SELECT RESULT FROM ACCEPTANCE ORDER BY SCORES DESC LIMIT 1", "cut_off": false}
+{"id": "train-05836", "output": "SELECT author , count(*) FROM submission GROUP BY author", "cut_off": false}
+{"id": "train-05837", "output": "SELECT author , count(*) FROM submission GROUP BY author", "cut_off": false}
+{"id": "train-05838", "output": "SELECT author FROM submission GROUP BY author HAVING count(*) > 1", "cut_off": false}
+{"id": "train-05839", "output": "SELECT Author FROM submission GROUP BY Author HAVING COUNT(*) > 1", "cut_off": false}
+{"id": "train-05840", "output": "SELECT Date , Venue FROM workshop ORDER BY Venue ASC", "cut_off": false}
+{"id": "train-05841", "output": "SELECT Date , Venue FROM workshop ORDER BY Venue", "cut_off": false}
+{"id": "train-05842", "output": "SELECT author FROM submission EXCEPT SELECT author FROM acceptance", "cut_off": false}
+{"id": "train-05843", "output": "SELECT author FROM submission EXCEPT SELECT author FROM acceptance", "cut_off": false}
+{"id": "train-06220", "output": "SELECT count(DISTINCT Rank) FROM captain", "cut_off": false}
+{"id": "train-06221", "output": "SELECT count(DISTINCT Rank) FROM captain", "cut_off": false}
+{"id": "train-06222", "output": "SELECT rank , count(*) FROM captain GROUP BY rank", "cut_off": false}
+{"id": "train-06223", "output": "SELECT rank , count(*) FROM captain GROUP BY rank", "cut_off": false}
+{"id": "train-06224", "output": "SELECT rank , count(*) FROM captain WHERE age < 50 GROUP BY rank", "cut_off": false}
+{"id": "train-06225", "output": "SELECT rank , count(*) FROM captain WHERE age < 50 GROUP BY rank", "cut_off": false}
+{"id": "train-06226", "output": "SELECT Name FROM captain ORDER BY age", "cut_off": false}
+{"id": "train-06227", "output": "SELECT Name FROM captain ORDER BY age DESC", "cut_off": false}
+{"id": "train-06228", "output": "SELECT Name , CLASS , Rank FROM captain", "cut_off": false}
+{"id": "train-06229", "output": "SELECT Name , CLASS , Rank FROM captain", "cut_off": false}
+{"id": "train-06230", "output": "SELECT Rank FROM captain GROUP BY Rank ORDER BY COUNT(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-06231", "output": "SELECT Rank FROM captain GROUP BY Rank ORDER BY count(*) ASC LIMIT 1", "cut_off": false}
+{"id": "train-06232", "output": "SELECT CLASS FROM captain GROUP BY CLASS HAVING count(*) > 2", "cut_off": false}
+{"id": "train-06233", "output": "SELECT CLASS FROM captain GROUP BY CLASS HAVING count(*) > 2", "cut_off": false}
+{"id": "train-06234", "output": "SELECT Name FROM captain WHERE Rank = \"Midshipman\" OR Rank = \"Lieutenant\"", "cut_off": false}
+{"id": "train-06235", "output": "SELECT Name FROM captain WHERE Rank = \"Midshipman\" OR Rank = \"Lieutenant\"", "cut_off": false}
+{"id": "train-06236", "output": "SELECT avg(age) , min(age) , CLASS FROM captain GROUP BY CLASS", "cut_off": false}
+{"id": "train-06237", "output": "SELECT avg(age) , min(age) , CLASS FROM captain GROUP BY CLASS", "cut_off": false}
+{"id": "train-06238", "output": "SELECT Rank FROM captain WHERE CLASS = 'Cutter' INTERSECT SELECT Rank FROM captain WHERE CLASS = 'Armed Schooner'", "cut_off": false}
+{"id": "train-06239", "output": "SELECT Rank FROM captain WHERE CLASS = 'Cutter' INTERSECT SELECT Rank FROM captain WHERE CLASS = 'Armed Schooner'", "cut_off": false}
+{"id": "train-06240", "output": "SELECT rank FROM captain WHERE ship_id NOT IN (SELECT ship_id FROM ship WHERE CLASS = 'Third-rate ship of the line')", "cut_off": false}
+{"id": "train-06241", "output": "SELECT rank FROM captain EXCEPT SELECT T2.rank FROM ship AS T1 JOIN captain AS T2 ON T1.ship_id = T2.ship_id WHERE T1.class = 'Third-rate ship of the line'", "cut_off": false}
+{"id": "train-06242", "output": "SELECT Name FROM captain ORDER BY age LIMIT 1", "cut_off": false}
+{"id": "train-06243", "output": "SELECT Name FROM captain ORDER BY age LIMIT 1", "cut_off": false}
+{"id": "train-06244", "output": "SELECT count(*) FROM ship", "cut_off": false}
+{"id": "train-06245", "output": "SELECT count(*) FROM ship", "cut_off": false}
+{"id": "train-06246", "output": "SELECT name , TYPE , flag FROM ship ORDER BY built_year DESC LIMIT 1", "cut_off": false}
+{"id": "train-06247", "output": "SELECT name , TYPE , flag FROM ship ORDER BY built_year DESC LIMIT 1", "cut_off": false}
+{"id": "train-06248", "output": "SELECT flag , count(*) FROM ship GROUP BY flag", "cut_off": false}
+{"id": "train-06249", "output": "SELECT flag , count(*) FROM ship GROUP BY flag", "cut_off": false}
+{"id": "train-06250", "output": "SELECT flag FROM ship GROUP BY flag ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-06251", "output": "SELECT flag FROM ship GROUP BY flag ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-06252", "output": "SELECT Name FROM Ship ORDER BY Built_Year , CLASS", "cut_off": false}
+{"id": "train-06253", "output": "SELECT Name FROM Ship ORDER BY Built_Year , CLASS", "cut_off": false}
+{"id": "train-06254", "output": "SELECT TYPE FROM ship WHERE flag = 'Panama' INTERSECT SELECT TYPE FROM ship WHERE flag = 'Malta'", "cut_off": false}
+{"id": "train-06255", "output": "SELECT TYPE FROM Ship WHERE Flag = 'Panama' INTERSECT SELECT TYPE FROM Ship WHERE Flag = 'Malta'", "cut_off": false}
+{"id": "train-06256", "output": "SELECT Built_Year FROM Ship GROUP BY Built_Year ORDER BY COUNT(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-06257", "output": "SELECT Built_Year FROM Ship GROUP BY Built_Year ORDER BY COUNT(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-06258", "output": "SELECT T2.Name FROM captain AS T1 JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID GROUP BY T1.Ship_ID HAVING COUNT(*) > 1", "cut_off": false}
+{"id": "train-06259", "output": "SELECT T2.Name FROM captain AS T1 JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID GROUP BY T1.Ship_ID HAVING COUNT(*) > 1", "cut_off": false}
+{"id": "train-06260", "output": "SELECT name , CLASS FROM ship WHERE ship_id NOT IN (SELECT ship_id FROM captain)", "cut_off": false}
+{"id": "train-06261", "output": "SELECT name , CLASS FROM ship WHERE ship_id NOT IN (SELECT ship_id FROM captain)", "cut_off": false}
+{"id": "train-06262", "output": "SELECT T2.Name FROM captain AS T1 JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID ORDER BY T1.age LIMIT 1", "cut_off": false}
+{"id": "train-06263", "output": "SELECT T2.Name FROM captain AS T1 JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T1.age = (SELECT min(age) FROM captain)", "cut_off": false}
+{"id": "train-06264", "output": "SELECT name , flag FROM ship WHERE ship_id NOT IN (SELECT ship_id FROM captain WHERE rank = 'Midshipman')", "cut_off": false}
+{"id": "train-06265", "output": "SELECT name , flag FROM ship WHERE ship_id NOT IN (SELECT ship_id FROM captain WHERE rank = 'Midshipman')", "cut_off": false}
+{"id": "train-06266", "output": "SELECT T2.Name FROM captain AS T1 JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T1.Rank = \"Midshipman\" INTERSECT SELECT T2.Name FROM captain AS T1 JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T1.Rank = \"Lieutenant\"", "cut_off": false}
+{"id": "train-06267", "output": "SELECT T2.Name FROM captain AS T1 JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T1.Rank = \"Midshipman\" INTERSECT SELECT T2.Name FROM captain AS T1 JOIN ship AS T2 ON T1.Ship_ID = T2.Ship_ID WHERE T1.Rank = \"Lieutenant\"", "cut_off": false}
+{"id": "train-06599", "output": "SELECT count(*) FROM station", "cut_off": false}
+{"id": "train-06600", "output": "SELECT name , LOCATION , Number_of_Platforms FROM station", "cut_off": false}
+{"id": "train-06601", "output": "SELECT DISTINCT LOCATION FROM station", "cut_off": false}
+{"id": "train-06602", "output": "SELECT name , total_passengers FROM station WHERE LOCATION != 'London'", "cut_off": false}
+{"id": "train-06603", "output": "SELECT T1.Name , T1.Main_Services FROM station AS T1 JOIN train_station AS T2 ON T1.Station_ID = T2.Station_ID GROUP BY T1.Station_ID ORDER BY T1.Total_Passengers DESC LIMIT 3", "cut_off": false}
+{"id": "train-06604", "output": "SELECT avg(total_passengers) , max(total_passengers) FROM station WHERE LOCATION = 'London' OR LOCATION = 'Glasgow'", "cut_off": false}
+{"id": "train-06605", "output": "SELECT LOCATION , sum(Number_of_Platforms) , sum(Total_Passengers) FROM station GROUP BY LOCATION", "cut_off": false}
+{"id": "train-06606", "output": "SELECT T1.Location FROM station AS T1 JOIN train_station AS T2 ON T1.Station_ID = T2.Station_ID GROUP BY T1.Location HAVING count(*) >= 15 INTERSECT SELECT T1.Location FROM station AS T1 JOIN train_station AS T2 ON T1.Station_ID = T2.Station_ID GROUP BY T1.Location HAVING sum(T1.Total_Passengers) >= 25", "cut_off": false}
+{"id": "train-06607", "output": "SELECT LOCATION FROM station WHERE Number_of_Platforms < 15", "cut_off": false}
+{"id": "train-06608", "output": "SELECT LOCATION FROM station GROUP BY LOCATION ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-06609", "output": "SELECT name , TIME , service FROM train", "cut_off": false}
+{"id": "train-06610", "output": "SELECT count(*) FROM train", "cut_off": false}
+{"id": "train-06611", "output": "SELECT name , service FROM train ORDER BY TIME", "cut_off": false}
+{"id": "train-06612", "output": "SELECT T1.Name , count(*) FROM station AS T1 JOIN train_station AS T2 ON T1.Station_ID = T2.Station_ID GROUP BY T1.Station_ID", "cut_off": false}
+{"id": "train-06613", "output": "SELECT T3.Name , T2.Name FROM train_station AS T1 JOIN station AS T2 ON T1.Station_ID = T2.Station_ID JOIN train AS T3 ON T1.Train_ID = T3.Train_ID", "cut_off": false}
+{"id": "train-06614", "output": "SELECT T2.Name , T2.Time FROM station AS T1 JOIN train_station AS T2 ON T1.Station_ID = T2.Station_ID WHERE T1.Location = \"London\" ORDER BY T2.Time DESC", "cut_off": false}
+{"id": "train-06615", "output": "SELECT T2.Name FROM train_station AS T1 JOIN station AS T2 ON T1.Station_ID = T2.Station_ID GROUP BY T1.Station_ID ORDER BY count(*) DESC LIMIT 1", "cut_off": false}
+{"id": "train-06616", "output": "SELECT T2.name FROM train_station AS T1 JOIN station AS T2 ON T1.station_id = T2.station_id GROUP BY T1.station_id HAVING count(*) >= 2", "cut_off": false}
+{"id": "train-06617", "output": "SELECT LOCATION FROM station GROUP BY LOCATION HAVING count(*) = 1", "cut_off": false}
+{"id": "train-06618", "output": "SELECT name FROM station WHERE station_id NOT IN (SELECT station_id FROM train_station)", "cut_off": false}
+{"id": "train-06619", "output": "SELECT T1.Name FROM station AS T1 JOIN train_station AS T2 ON T1.Station_ID = T2.Station_ID JOIN train AS T3 ON T2.Train_ID = T3.Train_ID WHERE T3.Name = \"Ananthapuri Express\" INTERSECT SELECT T1.Name FROM station AS T1 JOIN train_station AS T2 ON T1.Station_ID = T2.Station_ID JOIN train AS T3 ON T2.Train_ID = T3.Train_ID WHERE T3.Name = \"Guruvayur Express\"", "cut_off": false}
+{"id": "train-06620", "output": "SELECT name FROM train WHERE train_id NOT IN (SELECT train_id FROM train_station WHERE station_id IN (SELECT station_id FROM station WHERE LOCATION = 'London'))", "cut_off": false}
+{"id": "train-06621", "output": "SELECT name , LOCATION FROM station ORDER BY Annual_entry_exit , Annual_interchanges", "cut_off": false}

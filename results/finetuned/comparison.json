@@ -1,0 +1,30 @@
+{
+  "rank16": {
+    "questions": 538,
+    "accuracy": {
+      "value": 0.7955,
+      "interval_95": [
+        0.6861,
+        0.8877
+      ]
+    },
+    "gain_over_simple_prompt": {
+      "value": 0.0985,
+      "interval_95": [
+        0.0461,
+        0.1379
+      ],
+      "fixed": 75,
+      "broken": 22
+    },
+    "gain_over_strong_prompt": {
+      "value": 0.132,
+      "interval_95": [
+        0.0877,
+        0.1767
+      ],
+      "fixed": 93,
+      "broken": 22
+    }
+  }
+}
