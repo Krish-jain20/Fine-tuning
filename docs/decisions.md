@@ -192,16 +192,23 @@ with 95% intervals. The test set has not been used.
 Training took 114 minutes on one T4 and 5.9 GB of its memory
 ([`training.json`](../results/finetuned/rank16/training.json)).
 
-## Step 4: Compare ranks
+## Step 4: Rank comparison skipped
 
-### Change only the rank
-The rank is the size of the added matrices: a higher rank can learn more, but makes a bigger file and
-can memorize more easily. Ranks 8, 16 and 32 use the same data, settings and random seed, and LoRA
-alpha is always twice the rank.
+The plan was to compare LoRA ranks 8, 16 and 32. Krish chose to skip it, to save 4 to 5 hours of GPU
+time, and to test rank 16. **Cost:** 16 is a common middle value, not one we showed to be best, and
+another rank might score higher. If ranks are compared later, use the validation set only and leave
+the final test result as it is.
 
-### Choose the winner by a rule written in advance
-This was written before ranks 8 and 32 were trained. The rank with the most correct validation
-answers goes to the final test, and a tie goes to the smaller rank. Only that one model is scored on
-the test set.
-**Cost:** each rank is trained once. If two ranks score close together, another random seed could
-change the order, so we will report the interval of the difference and not call it a clear win.
+## Step 5: Final test
+
+### Test one model, once
+These rules were written before the test was run:
+- The rank 16 model answers all 1,034 test questions once, with the simple prompt it was trained on.
+- It is compared, question by question, with the untrained model using the simple prompt (the effect
+  of training alone) and using the strong prompt (the best we got without training).
+- Nothing is changed because of the result: not the model, the prompts or the scoring.
+- We also report the score without `pets_1`, which shares a table with training databases, and the 49
+  questions whose correct answer is empty.
+
+The notebook checks the model file's fingerprint, so the tested model is the one that was validated.
+Intervals come from redrawing whole databases 10,000 times.
