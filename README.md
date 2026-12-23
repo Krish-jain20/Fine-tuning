@@ -2,19 +2,22 @@
 
 Measuring how much QLoRA fine-tuning improves a small open model at turning questions into SQL.
 
-**Status:** the first fine-tuned model is trained. Its test score: not measured yet.
+**Result:** on 1,034 test questions on 20 databases kept out of training, the fine-tuned model answered
+72.1% correctly, up from 65.2% before training. The gain is 7.0 points (95% interval 3.1 to 11.6).
 
-On the validation set (538 questions), fine-tuning with LoRA rank 16 raised correct answers from
-69.7% to 79.6%, a gain of 9.9 points (95% interval 4.6 to 13.8). Source:
-[`results/finetuned/comparison.json`](results/finetuned/comparison.json).
-
-| Qwen2.5-Coder 1.5B on the test set (1,034 questions) | Correct | 95% interval |
+| Qwen2.5-Coder 1.5B on the test set | Correct | 95% interval |
 |---|---|---|
 | Untrained, simple prompt | 65.2% | 57.3 to 73.7 |
 | Untrained, strong prompt with six examples | 66.4% | 58.9 to 74.6 |
+| **Fine-tuned with QLoRA, rank 16** | **72.1%** | 63.0 to 82.2 |
 
-"Correct" means the query returns the right result. Source:
-[`results/baseline/comparison.json`](results/baseline/comparison.json).
+"Correct" means the query returns the right result. Compared question by question, the fine-tuned
+model also beats the strong prompt, by 5.7 points (0.9 to 11.0). Source:
+[`results/final/report.json`](results/final/report.json).
+
+**Limits:** only LoRA rank 16 was trained, so another rank might do better. The base model may have
+seen Spider before we trained it. [20 random failures, explained](docs/failures.md) shows where the
+fine-tuned model still goes wrong.
 
 ## Data
 

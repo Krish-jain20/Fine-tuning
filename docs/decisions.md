@@ -212,3 +212,35 @@ These rules were written before the test was run:
 
 The notebook checks the model file's fingerprint, so the tested model is the one that was validated.
 Intervals come from redrawing whole databases 10,000 times.
+
+### Result: a real gain of 7 points
+Numbers from [`results/final/report.json`](../results/final/report.json), with 95% intervals.
+
+| Model | Correct on the test (1,034) | Without `pets_1` (992) |
+|---|---|---|
+| Untrained, simple prompt | 65.2% (57.3 to 73.7) | 65.5% |
+| Untrained, strong prompt | 66.4% (58.9 to 74.6) | 66.6% |
+| **Fine-tuned** | **72.1% (63.0 to 82.2)** | **72.9%** |
+
+| Gain from fine-tuning | Points | Fixed | Broken |
+|---|---|---|---|
+| Over the simple prompt | +7.0 (3.1 to 11.6) | 137 | 65 |
+| Over the strong prompt | +5.7 (0.9 to 11.0) | 144 | 85 |
+
+- **The gain is more than chance.** The three scores have overlapping intervals, but that is the wrong
+  comparison: some databases are hard for every model. Comparing the same questions removes that, and
+  both gains stay above zero.
+- **The lead over the strong prompt is less certain.** Its interval starts just above zero.
+- **The shared `pets_1` table didn't inflate the score.** Without it the score is slightly higher.
+- **The gain is smaller than on validation** (9.9 points).
+- **Fewer broken queries, but not fewer wrong ones.** SQL errors fell from 155 to 77. Queries that run
+  and return the wrong result went from 204 to 211.
+- **Empty answers:** of the 49 questions whose correct answer is empty, 40 were marked correct (42 and
+  39 for the untrained prompts). Some of those may be right by luck.
+
+### What the failures show
+We read 20 failures drawn at random: [`failures.md`](failures.md). Seven use a column that isn't in the
+table, five guess a stored value the prompt doesn't show, four miss part of the question, and four have a
+debatable question or reference. So a perfect score isn't realistic on this test.
+Showing the model a few stored values is the most promising next step. We haven't tried it: this test
+set is now used, so a new version should be judged on data it hasn't touched.
